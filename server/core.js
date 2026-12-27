@@ -1,4 +1,3 @@
-
 /* ---------- Tricks ----------
    k = Flips (+ Kickflip, - Heelflip), m = halbe Drehungen (+ backside, - frontside), p = Überschlag in Grad */
 const MULT=['','','Double ','Triple '],FC=[0,100,350,800],SC=[0,80,250,500,850];
@@ -131,7 +130,7 @@ function howTo(t,goofy){
 
 /* ---------- Punkte, Elo, Boards: gemeinsam für Spiel und Server ---------- */
 const REP=[1,.8,.6,.4];
-const ptsFor=(t,q,n,nollie)=>Math.round(t.v*(.5+.5*clamp(q,0,1))*REP[Math.min(3,n)]*(nollie?1.2:1)/5)*5;
+const ptsFor=(t,q,n,nollie,c=1)=>Math.round(t.v*(.5+.5*clamp(q,0,1))*REP[Math.min(3,n)]*(nollie?1.2:1)*comboMul(c)/5)*5;
 const eloNew=(a,b,s,k=32)=>Math.max(100,Math.round(a+k*(s-1/(1+10**((b-a)/400)))));
 const N1=['Turbo','Wilder','Goldener','Flotter','Stiller','Cooler','Mutiger','Frecher','Schneller','Lässiger','Rasender','Grüner'],N2=['Otter','Dachs','Falke','Igel','Luchs','Panda','Rabe','Tiger','Wal','Fuchs','Gecko','Biber'];
 const nameOf=n=>`${N1[(n>>>0)%12]} ${N2[((n>>>0)/12|0)%12]} ${((n>>>0)/144|0)%90+10}`;
@@ -142,27 +141,69 @@ function cleanBoard(b,free){
   for(const k of['c1','c2','c3','cg','cw'])o[k]=/^#[0-9a-f]{6}$/i.test(s(b[k],7))?b[k]:'#1489c4';
   o.nm=free?s(b.nm,12).replace(/[<>&"]/g,''):'';o.art=free&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s(b.art,400000))?b.art:'';return o}
 
-/* ---------- Finger-Steuerung: zwei Finger = Ollie, wischen = Flip, kreisen = Shove-it ---------- */
+/* ---------- Finger-Steuerung wie auf dem echten Board ----------
+   Hinterer Finger (h) auf dem Tail: antippen = Pop, seitlich ziehen = Shove-it (kurz 180°, weit 360°), nach unten = Impossible.
+   Vorderer Finger (v) auf der Nose: hochschieben = Ollie, seitlich wischen = je ein Flip, nach unten = Überschlag nach vorn.
+   Jede Berührung ist genau ein Strich. Längen sind Anteile der Bildschirmbreite. */
+const LONG=.28,TIP=.07;
+const strokeVal=s=>{const l=s.len>=LONG;
+  if(s.w=='v')return s.ax=='x'?[360*s.dir,0,0]:s.dir>0?[0,0,l?-360:-180]:[0,0,0];
+  return s.ax=='x'?[0,(l?360:180)*s.dir,0]:s.dir>0?[0,0,360]:[0,0,0]};
+/* Güte .5..1 aus Länge, Richtung und Rhythmus der Striche */
+function strokeQ(a,mixed){
+  let e=a.some(s=>s.w=='v'||s.ax=='x'||s.dir>0)?0:.35;const f=a.find(s=>s.w=='v');
+  for(const s of a){const side=s.ax=='x',two=s.w=='h'?side:!side&&s.dir>0;
+    const d=two?(s.len>=LONG?Math.max(0,.36-s.len)*2.5:Math.max(0,Math.abs(s.len-.17)-.07)*3):Math.max(0,.13-s.len)*2.5;
+    e=Math.max(e,d+Math.max(0,s.dev-25)/45*.25)}
+  if(f)e+=clamp((f.t-.65)*.6,0,.25);if(mixed)e+=.25;return clamp(1-e,.5,1)}
 class Fingers{
-  constructor(cb){this.cb=cb;this.goofy=false;this.W=390;this.air=1.25;this.reset()}
-  reset(){this.p=new Map();this.st='idle';this.sum=[0,0,0];this.grp=[];this.tap=-1e9;this.t0=0}
-  pop(t){this.st='air';this.t0=t;this.sum=[0,0,0];this.grp=[];for(const s of this.p.values()){this.begin(s,s.x,s.y);this.grp.push(s)}}
-  begin(s,x,y){Object.assign(s,{x,y,x0:x,y0:y,lx:x,ly:y,dir:null,turn:0})}
-  down(id,x,y,t){const s={};this.begin(s,x,y);this.p.set(id,s);if(this.st=='air')this.grp.push(s);else if(t-this.t0>300&&(this.p.size>=2||t-this.tap<320))this.pop(t);this.tap=t}
-  move(id,x,y){const s=this.p.get(id);if(!s)return;s.x=x;s.y=y;const dx=x-s.lx,dy=y-s.ly,m=this.W*.022;if(dx*dx+dy*dy<m*m)return;
-    const a=Math.atan2(dy,dx);if(s.dir!==null){let d=a-s.dir;d-=2*Math.PI*Math.round(d/(2*Math.PI));if(Math.abs(d)<2.1)s.turn+=d;else if(Math.abs(s.turn)<1.7){this.commitOne(s);this.begin(s,s.lx,s.ly);this.grp.push(s)}}s.dir=a;s.lx=x;s.ly=y}
-  commitOne(s){const v=this.val(s);for(let i=0;i<3;i++)this.sum[i]+=v[i];this.grp=this.grp.filter(q=>q!==s)}
-  /* [F,S,P] eines Strichs in Grad: F um die lange Achse, S von oben, P längs */
-  val(s){if(Math.abs(s.turn)>1.75)return[0,-s.turn*D*1.07,0];const dx=s.x-s.x0,dy=s.y-s.y0,k=360/(this.W*.33);return Math.hypot(dx,dy)<this.W*.05?[0,0,0]:Math.abs(dx)>=Math.abs(dy)?[dx*k,0,0]:[0,0,dy*k]}
-  up(id){const s=this.p.get(id);this.p.delete(id);if(this.st!='air'||!s)return;if(![...this.p.values()].some(q=>this.grp.includes(q)))this.commit()}
-  commit(){const m=this.cur();for(let i=0;i<3;i++)this.sum[i]+=m[i];this.grp=[];for(const s of this.p.values()){this.begin(s,s.x,s.y);this.grp.push(s)}}
-  cur(){const m=[0,0,0];for(const s of this.grp)this.val(s).forEach((v,i)=>{if(Math.abs(v)>Math.abs(m[i]))m[i]=v});return m}
-  total(){const m=this.cur();return this.sum.map((v,i)=>v+m[i])}
-  tick(t){if(this.st!='air'||t-this.t0<this.air*1000)return;const pull=(v,n)=>v+(Math.round(v/n)*n-v)*.35;let[F,S,P]=this.total();
-    const flip=Math.abs(P)>110&&Math.abs(P)>Math.abs(F)*1.1&&Math.abs(P)>Math.abs(S);F=pull(F,360);S=pull(S,180);P=pull(P,P>0?360:180);
-    this.st='idle';this.t0=t;this.grp=[];this.last=[F,S,P];const g=this.goofy?1:-1;this.cb({f:F*g,s:S*g,p:P,flip,air:this.air,nollie:false})}
+  constructor(cb){this.cb=cb;this.goofy=false;this.W=390;this.mid=430;this.air=1.25;this.can=()=>true;this.reset()}
+  reset(){this.p=new Map();this.st='idle';this.done=[];this.t0=-1e9}
+  begin(s,x,y,t){Object.assign(s,{x,y,x0:x,y0:y,dx:0,dy:0,t})}
+  pop(t){this.st='air';this.t0=t;this.done=[];for(const s of this.p.values())this.begin(s,s.x,s.y,t);this.onpop?.()}
+  down(id,x,y,t){const h=[...this.p.values()].find(q=>q.w=='h'),s={w:y<this.mid||h&&y<h.y-this.W*.15?'v':'h',b:t};this.begin(s,x,y,t);this.p.set(id,s);
+    if(this.st=='idle'&&s.w=='h'&&t-this.t0>60&&this.can())this.pop(t)}
+  move(id,x,y){const s=this.p.get(id);if(!s)return;s.x=x;s.y=y;const dx=x-s.x0,dy=y-s.y0;if(dx*dx+dy*dy>s.dx*s.dx+s.dy*s.dy){s.dx=dx;s.dy=dy}}
+  /* Strich einer Berührung; null = nur getippt. Der Flick vorn darf schräg nach vorn gehen wie der echte Fuß. */
+  stroke(s){const len=Math.hypot(s.dx,s.dy)/this.W;if(len<TIP)return null;const x=Math.abs(s.dx),y=Math.abs(s.dy),side=x>=y*(s.w=='v'?.6:1),a=Math.atan2(side?y:x,side?x:y)*D;
+    return{w:s.w,ax:side?'x':'y',dir:Math.sign(side?s.dx:s.dy),len,dev:Math.max(0,a-(side&&s.w=='v'?20:0)),t:(s.t-this.t0)/1000}}
+  up(id){const s=this.p.get(id);this.p.delete(id);if(!s)return;const k=this.stroke(s);if(!k)return;if(this.st=='air')this.done.push(k);else if(!s.old&&s.w=='v')this.onmiss?.()}
+  /* laufende Drehung [F,S,P] für die Anzeige, folgt dem Finger */
+  total(){const o=[0,0,0],add=v=>v.forEach((x,i)=>o[i]+=x);this.done.forEach(s=>add(strokeVal(s)));
+    for(const q of this.p.values()){const s=this.stroke(q);if(!s)continue;const v=strokeVal(s),k=clamp(s.len/.15,0,1);add(v.map(x=>x*k))}return o}
+  tick(t){if(this.st!='air'||t-this.t0<this.air*1000)return;let next=null;
+    for(const s of this.p.values()){const k=this.stroke(s);if(k)this.done.push(k);else if(s.w=='h'&&t-s.b<300&&s.b>this.t0+50)next=s;s.old=true;this.begin(s,s.x,s.y,t)}
+    const a=this.last=this.done;let[F,S,P]=this.total();const flip=!!P,k=strokeQ(a,flip&&!!(F||S)),g=this.goofy?1:-1;
+    this.st='idle';this.t0=t;this.done=[];this.cb({f:F*g,s:S*g,p:P,flip,air:this.air,nollie:false,k});
+    if(next&&this.st=='idle'&&this.can())this.pop(t)} // kurz vor der Landung getippt: sofort weiter
 }
-function howFinger(t,goofy){const o=[];if(t.p)return t.p>0?`Nach unten wischen${t.p>360?', doppelt so lang':''}`:t.p==-180?'Kurz nach oben wischen':'Weit nach oben wischen';
-  const a=Math.abs(t.f)/360;if(a)o.push((a==.5?'Kurz ':a>1?a+'× ':'')+`nach ${(t.f>0)!=goofy?'links':'rechts'} wischen`);
-  if(t.s){const k=Math.abs(t.s)/360;o.push(`${k==.5?'einen halben Kreis':k==1?'einen Kreis':String(k).replace('.',',')+' Kreise'} ${(t.s>0)!=goofy?'im':'gegen den'} Uhrzeigersinn ziehen`)}
-  const s=o.join(' und ');return s?s[0].toUpperCase()+s.slice(1):'Nur mit zwei Fingern tippen'}
+/* Striche für einen Trick, mit Startzeit t und Dauer d in Sekunden: Grundlage für Vorführung, Text und Tests */
+function fingerPlan(t,goofy){
+  const g=goofy?1:-1,H=[],V=[],S=Math.sign(t.s*g),n=Math.abs(t.s)/180;
+  for(let i=0;i<n>>1;i++)H.push({ax:'x',dir:S,len:.38,d:.2});if(n%2)H.push({ax:'x',dir:S,len:.17,d:.14});
+  for(let i=0;i<t.p/360;i++)H.push({ax:'y',dir:1,len:.25,d:.18});
+  if(!H.length)H.push({ax:'',dir:0,len:0,d:.1});
+  for(let i=0;i<Math.abs(t.f)/360;i++)V.push({ax:'x',dir:Math.sign(t.f*g),len:.25,d:.15});
+  if(t.p<0){for(let i=0;i<-t.p>>0;i+=360)V.push({ax:'y',dir:1,len:t.p==-180?.17:.38,d:.2})}
+  if(!t.f&&!t.s&&!t.p)V.push({ax:'y',dir:-1,len:.22,d:.22});
+  let a=0;for(const s of H){s.w='h';s.t=a;a+=s.d+.12}a=.24;for(const s of V){s.w='v';s.t=a;a+=s.d+.12}return[...H,...V]}
+/* Anleitung in Schritten: erst hinten, dann vorn */
+function fingerSteps(t,goofy){
+  const P=fingerPlan(t,goofy),o=[],lr=s=>s.dir<0?'links':'rechts';
+  for(const w of['h','v']){const a=P.filter(s=>s.w==w);if(!a.length)continue;const s=a[0],x=a.length>1?a.length+'× ':'',l=a.filter(q=>q.len>=LONG).length;
+    o.push({w,s:(w=='h'?'Hinten ':'Vorn ')+(!s.ax?'antippen':w=='v'?s.ax=='x'?`${x}nach ${lr(s)} wischen`:s.dir<0?'nach oben schieben':`${x}${l?'weit':'kurz'} nach unten wischen`:
+      s.ax=='y'?`${x}nach unten ziehen`:l&&l<a.length?`weit, dann kurz nach ${lr(s)} wischen`:`${x}${l?'weit':'kurz'} nach ${lr(s)} wischen`)})}
+  return o}
+const howFinger=(t,goofy)=>fingerSteps(t,goofy).map(s=>s.s).join(', dann ').replace(', dann Vorn',', dann vorn');
+/* Welcher Schritt war falsch? */
+function fingerHint(t,a,goofy){
+  const key=l=>l.filter(s=>s.ax&&!(s.ax=='y'&&s.dir<0)).map(s=>s.ax+s.dir+(s.ax=='x'&&s.w=='v'||s.ax=='y'&&s.w=='h'?'':s.len>=LONG)).sort().join(),P=fingerPlan(t,goofy);
+  return fingerSteps(t,goofy).find(q=>key(P.filter(s=>s.w==q.w))!=key(a.filter(s=>s.w==q.w)))?.s
+    ||(a.some(s=>s.w=='h')&&!P.some(s=>s.w=='h'&&s.ax)?'Hinten nur antippen':'Vorn nichts machen')}
+
+/* ---------- Kombos: verschiedene Tricks direkt hintereinander ---------- */
+const COMBO_MS={finger:1400,wurf:4500};
+const comboMul=n=>[1,1,1.2,1.4,1.6,2][Math.min(5,n)],comboCoins=n=>n<2?0:5*Math.min(4,n-1);
+/* c={n,ids}; gap = ms zwischen letzter Landung und neuem Absprung. Liefert die neue Kombo-Länge. */
+function comboStep(c,id,q,gap,inp){const ok=q>=.5,on=ok&&c.n>0&&typeof gap=='number'&&gap>-500&&gap<=COMBO_MS[inp]&&!c.ids.includes(id);
+  c.ids=on?[...c.ids,id]:ok?[id]:[];return c.n=c.ids.length}

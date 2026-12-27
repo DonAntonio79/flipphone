@@ -17,7 +17,7 @@ Bitte nur über Bett oder Sofa werfen und mit Hülle.
 | `app/` | Android-Hülle, lässt sich in Android Studio öffnen |
 | `server/` | Server für Online-Duelle, siehe `server/README.md` |
 | `signiert/` | Die zuletzt veröffentlichte App |
-| `tests/` | Prüft die Trick-Erkennung und ob Server und Spiel gleich zählen |
+| `tests/` | Prüft die Trick-Erkennung, die Fingeranleitung, Kombos und ob Server und Spiel gleich zählen |
 
 `server/core.js` ist eine Kopie des Blocks `<script id="core">` aus dem Spiel. Beides immer zusammen ändern.
 
