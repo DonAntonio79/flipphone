@@ -156,24 +156,35 @@ function strokeQ(a,mixed){
     const d=two?(s.len>=LONG?Math.max(0,.36-s.len)*2.5:Math.max(0,Math.abs(s.len-.17)-.07)*3):Math.max(0,.13-s.len)*2.5;
     e=Math.max(e,d+Math.max(0,s.dev-25)/45*.25)}
   if(f)e+=clamp((f.t-.65)*.6,0,.25);if(mixed)e+=.25;return clamp(1-e,.5,1)}
+/* Supersprung: full = Punkte bis die Dose voll ist, air = Flugzeit in s, gap = Pause in ms, die einen Trick in der Luft abschließt */
+const SJUMP={full:3000,air:4.2,gap:380,mul:1.5,throws:3};
+const chargeAdd=(c,pts)=>Math.min(1,c+pts/SJUMP.full),sjPts=p=>Math.round(p*SJUMP.mul/5)*5;
 class Fingers{
   constructor(cb){this.cb=cb;this.goofy=false;this.W=390;this.mid=430;this.air=1.25;this.can=()=>true;this.reset()}
-  reset(){this.p=new Map();this.st='idle';this.done=[];this.t0=-1e9}
-  begin(s,x,y,t){Object.assign(s,{x,y,x0:x,y0:y,dx:0,dy:0,t})}
-  pop(t){this.st='air';this.t0=t;this.done=[];for(const s of this.p.values())this.begin(s,s.x,s.y,t);this.onpop?.()}
+  reset(){this.p=new Map();this.st='idle';this.done=[];this.t0=-1e9;this.sup=false;this.base=[0,0,0];this.now=0}
+  begin(s,x,y,t){Object.assign(s,{x,y,x0:x,y0:y,dx:0,dy:0,t,e:t})}
+  pop(t,sup=false){this.st='air';this.t0=t;this.done=[];this.sup=sup;this.base=[0,0,0];this.fly=[0,0,0];for(const s of this.p.values()){this.begin(s,s.x,s.y,t);s.old=sup}this.onpop?.(sup)}
+  dur(){return(this.sup?SJUMP.air:this.air)*1000}
   down(id,x,y,t){const h=[...this.p.values()].find(q=>q.w=='h'),s={w:y<this.mid||h&&y<h.y-this.W*.15?'v':'h',b:t};this.begin(s,x,y,t);this.p.set(id,s);
     if(this.st=='idle'&&s.w=='h'&&t-this.t0>60&&this.can())this.pop(t)}
-  move(id,x,y){const s=this.p.get(id);if(!s)return;s.x=x;s.y=y;const dx=x-s.x0,dy=y-s.y0;if(dx*dx+dy*dy>s.dx*s.dx+s.dy*s.dy){s.dx=dx;s.dy=dy}}
+  move(id,x,y){const s=this.p.get(id);if(!s)return;s.x=x;s.y=y;const dx=x-s.x0,dy=y-s.y0;if(dx*dx+dy*dy>s.dx*s.dx+s.dy*s.dy){s.dx=dx;s.dy=dy;s.e=this.now}}
   /* Strich einer Berührung; null = nur getippt. Der Flick vorn darf schräg nach vorn gehen wie der echte Fuß. */
   stroke(s){const len=Math.hypot(s.dx,s.dy)/this.W;if(len<TIP)return null;const x=Math.abs(s.dx),y=Math.abs(s.dy),side=x>=y*(s.w=='v'?.6:1),a=Math.atan2(side?y:x,side?x:y)*D;
-    return{w:s.w,ax:side?'x':'y',dir:Math.sign(side?s.dx:s.dy),len,dev:Math.max(0,a-(side&&s.w=='v'?20:0)),t:(s.t-this.t0)/1000}}
-  up(id){const s=this.p.get(id);this.p.delete(id);if(!s)return;const k=this.stroke(s);if(!k)return;if(this.st=='air')this.done.push(k);else if(!s.old&&s.w=='v')this.onmiss?.()}
+    return{w:s.w,ax:side?'x':'y',dir:Math.sign(side?s.dx:s.dy),len,dev:Math.max(0,a-(side&&s.w=='v'?20:0)),t:(s.t-this.t0)/1000,e:s.e}}
+  up(id){const s=this.p.get(id);this.p.delete(id);if(!s)return;const k=this.stroke(s);if(!k)return;if(this.st=='air'){if(!this.sup||!s.old)this.done.push(k)}else if(!s.old&&s.w=='v')this.onmiss?.()}
   /* laufende Drehung [F,S,P] für die Anzeige, folgt dem Finger */
-  total(){const o=[0,0,0],add=v=>v.forEach((x,i)=>o[i]+=x);this.done.forEach(s=>add(strokeVal(s)));
-    for(const q of this.p.values()){const s=this.stroke(q);if(!s)continue;const v=strokeVal(s),k=clamp(s.len/.15,0,1);add(v.map(x=>x*k))}return o}
-  tick(t){if(this.st!='air'||t-this.t0<this.air*1000)return;let next=null;
+  total(){const o=[...this.base],add=v=>v.forEach((x,i)=>o[i]+=x);this.done.forEach(s=>add(strokeVal(s)));
+    for(const q of this.p.values()){const s=!(this.sup&&q.old)&&this.stroke(q);if(!s)continue;const v=strokeVal(s),k=clamp(s.len/.15,0,1);add(v.map(x=>x*k))}return o}
+  /* Supersprung: Jeder Trick endet nach einer kurzen Pause, der nächste beginnt mit dem nächsten Wisch, ohne neuen Absprung. */
+  tickSuper(t){
+    const held=[...this.p.values()].filter(s=>!s.old&&this.stroke(s)),end=t-this.t0>=this.dur(),last=Math.max(...this.done.map(s=>s.e),...held.map(s=>s.e));
+    if((this.done.length||held.length)&&(end||t-last>SJUMP.gap)){for(const s of held){this.done.push(this.stroke(s));s.old=true}
+      const t1=Math.min(...this.done.map(s=>s.t)),a=this.last=this.done.map(s=>({...s,t:s.t-t1}));this.base=[0,0,0];const v=[0,0,0];a.forEach(s=>strokeVal(s).forEach((x,i)=>v[i]+=x));this.fly=this.fly.map((x,i)=>x+v[i]);this.base=[...this.fly];this.done=[];
+      const[F,S,P]=v,flip=!!P,g=this.goofy?1:-1;this.cb({f:F*g,s:S*g,p:P,flip,air:0,nollie:false,k:strokeQ(a,flip&&!!(F||S)),sj:true})}
+    if(end&&this.st=='air'){this.st='idle';this.t0=t;this.sup=false;this.base=[0,0,0];for(const s of this.p.values()){s.old=true;this.begin(s,s.x,s.y,t)}this.onland?.()}}
+  tick(t){this.now=t;if(this.st!='air')return;if(this.sup)return this.tickSuper(t);if(t-this.t0<this.dur())return;let next=null;
     for(const s of this.p.values()){const k=this.stroke(s);if(k)this.done.push(k);else if(s.w=='h'&&t-s.b<300&&s.b>this.t0+50)next=s;s.old=true;this.begin(s,s.x,s.y,t)}
-    const a=this.last=this.done;let[F,S,P]=this.total();const flip=!!P,k=strokeQ(a,flip&&!!(F||S)),g=this.goofy?1:-1;
+    const a=this.last=this.done;this.p.forEach(s=>{if(!s.old||s!==next)s.old=true});let[F,S,P]=this.total();const flip=!!P,k=strokeQ(a,flip&&!!(F||S)),g=this.goofy?1:-1;
     this.st='idle';this.t0=t;this.done=[];this.cb({f:F*g,s:S*g,p:P,flip,air:this.air,nollie:false,k});
     if(next&&this.st=='idle'&&this.can())this.pop(t)} // kurz vor der Landung getippt: sofort weiter
 }
@@ -207,3 +218,14 @@ const comboMul=n=>[1,1,1.2,1.4,1.6,2][Math.min(5,n)],comboCoins=n=>n<2?0:5*Math.
 /* c={n,ids}; gap = ms zwischen letzter Landung und neuem Absprung. Liefert die neue Kombo-Länge. */
 function comboStep(c,id,q,gap,inp){const ok=q>=.5,on=ok&&c.n>0&&typeof gap=='number'&&gap>-500&&gap<=COMBO_MS[inp]&&!c.ids.includes(id);
   c.ids=on?[...c.ids,id]:ok?[id]:[];return c.n=c.ids.length}
+
+/* ---------- Super-Kombo: zehn vorgegebene Tricks in fester Reihenfolge ----------
+   Gleicher seed = gleiche Folge, im Duell haben deshalb beide Spieler dieselben Bilder. */
+const SUPER={n:10,pts:3000,coins:100};
+const SPOOL=TRICKS.filter(t=>t.id[0]!='c'&&Math.abs(t.f)<=720&&Math.abs(t.s)<=540&&Math.abs(t.p)<=360).sort((a,b)=>a.v-b.v);
+function superSeq(seed,round){
+  let s=round*7919+1;for(const c of String(seed))s=(s*31+c.charCodeAt(0))%2147483646;s=s%2147483646+1;const rnd=()=>(s=s*16807%2147483647)/2147483647;rnd();rnd();
+  const a=SPOOL.slice(0,14+Math.min(5,round)*4),o=[];while(o.length<SUPER.n)o.push(a.splice(rnd()*a.length|0,1)[0]);return o}
+const superAt=(seed,i)=>superSeq(seed,i/SUPER.n|0)[i%SUPER.n];
+/* s={ok:{},done:0}; i = laufende Nummer des Bildes. true, wenn damit eine Super-Kombo voll ist. Reihenfolge der Meldungen egal. */
+function superHit(s,seed,i,id,q){if(!Number.isInteger(i)||i<0||i>=200||!(q>=.5)||superAt(seed,i).id!=id)return false;const r=i/SUPER.n|0,k=s.ok[r]??=[];if(k.includes(i))return false;k.push(i);if(k.length<SUPER.n)return false;s.done++;return true}
