@@ -18,6 +18,7 @@ Bitte nur über Bett oder Sofa werfen und mit Hülle.
 | `app/src/main/assets/sammlung.js`, `sammlung.css` | Sammelboards „Die Schrägen“ und ihre Bildschirme |
 | `app/src/main/assets/stimme.js` | Aufnahmen für die Trickansage |
 | `app/` | Android-Hülle, lässt sich in Android Studio öffnen |
+| `rennen/` | Testversion des Rennens gegen den Computer, eine eigene App. Regeln und Gegner in `regeln.js`, veröffentlicht über `rennen.yml` als Vorabversion |
 | `server/` | Server für Online-Duelle, siehe `server/README.md` |
 | `signiert/` | Die zuletzt veröffentlichte App |
 | `lizenzen/` | Lizenzen der beiden Spielschriften. Die Ansage ist mit Kokoro-82M (Apache-2.0) erzeugt. |

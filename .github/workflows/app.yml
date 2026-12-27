@@ -24,7 +24,7 @@ jobs:
       - run: node tests/erkennung.js
       - run: node tests/finger.js
       - run: node tests/sammlung.js
-      - run: ./gradlew --no-daemon assembleRelease
+      - run: ./gradlew --no-daemon :app:assembleRelease
       # Legt für eine neue Version einen Entwurf an. Öffentlich wird er erst,
       # wenn die signierte App in signiert/ liegt (siehe veroeffentlichen.yml).
       - name: Entwurf mit unsignierter APK anlegen

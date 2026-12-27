@@ -1,0 +1,22 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Testversion des Rennens. Eigene App-Kennung, damit sie neben Flip Phone installiert wird und dessen Spielstand nicht berührt.
+android {
+    namespace 'de.flipphone.rennen'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'de.flipphone.rennen'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '0.1'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
