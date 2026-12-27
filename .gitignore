@@ -1,0 +1,14 @@
+.gradle/
+.idea/
+build/
+local.properties
+node_modules/
+server/data/
+
+# Signaturschlüssel dürfen nie in dieses öffentliche Repository
+*.jks
+*.keystore
+*.p12
+*.pem
+*.apk
+*.idsig
