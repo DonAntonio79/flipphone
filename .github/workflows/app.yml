@@ -3,7 +3,7 @@ name: App bauen
 on: [push, workflow_dispatch]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   bauen:
@@ -20,8 +20,18 @@ jobs:
       - run: node tests/server-core.js
       - run: node tests/erkennung.js
       - run: ./gradlew --no-daemon assembleRelease
-      - uses: actions/upload-artifact@v4
-        with:
-          name: FlipPhone-unsigniert
-          path: app/build/outputs/apk/release/app-release-unsigned.apk
-          if-no-files-found: error
+      # Legt für eine neue Version einen Entwurf an. Öffentlich wird er erst,
+      # wenn die signierte FlipPhone.apk hochgeladen und der Entwurf veröffentlicht ist.
+      - name: Entwurf mit unsignierter APK anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" app/build.gradle)"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk FlipPhone-unsigniert.apk
+          if [ "$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null)" = false ]; then
+            echo "$tag ist schon veröffentlicht. Für eine neue App versionCode und versionName erhöhen."
+            exit 0
+          fi
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Flip Phone ${tag#v}" --notes ""
+          gh release edit "$tag" --draft --target "$GITHUB_SHA"
+          gh release upload "$tag" FlipPhone-unsigniert.apk --clobber

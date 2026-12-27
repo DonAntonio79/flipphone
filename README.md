@@ -23,7 +23,11 @@ Bitte nur über Bett oder Sofa werfen und mit Hülle.
 ## Neue Version veröffentlichen
 
 1. In `app/build.gradle` `versionCode` um 1 erhöhen und `versionName` anpassen.
-2. Pushen. GitHub prüft das Spiel und baut eine unsignierte APK.
-3. Die APK mit dem Schlüssel von Flip Phone signieren und als Release-Datei `FlipPhone.apk` hochladen.
+2. Pushen. GitHub prüft das Spiel und legt unter Releases einen Entwurf mit `FlipPhone-unsigniert.apk` an.
+3. Diese APK mit dem Schlüssel von Flip Phone signieren:
+
+       apksigner sign --ks flipphone.p12 --ks-pass file:passwort.txt --out FlipPhone.apk FlipPhone-unsigniert.apk
+
+4. `FlipPhone.apk` in den Entwurf hochladen, die unsignierte Datei dort löschen und den Entwurf veröffentlichen. Der Dateiname muss gleich bleiben, sonst bricht der feste Link.
 
 Der Schlüssel liegt nicht in diesem Repository. Ohne ihn kann niemand Updates für die installierte App bauen.
