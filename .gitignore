@@ -11,4 +11,5 @@ server/data/
 *.p12
 *.pem
 *.apk
+!signiert/FlipPhone.apk
 *.idsig

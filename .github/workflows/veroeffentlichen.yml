@@ -1,0 +1,35 @@
+name: App veröffentlichen
+
+on:
+  push:
+    paths: ['signiert/FlipPhone.apk']
+
+permissions:
+  contents: write
+
+jobs:
+  veroeffentlichen:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APK: signiert/FlipPhone.apk
+      # Fingerabdruck des Schlüssels von Flip Phone. Mit einem anderen Schlüssel
+      # ließe sich das Update nicht über die installierte App installieren.
+      SCHLUESSEL: 886d14bcc8ed9324e1b5302cf2a073b3ab9dab8c0724d762ecc587a1001c09a4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Signatur, Version und Inhalt prüfen
+        run: |
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          "$tools/apksigner" verify --print-certs "$APK" | tee zertifikat.txt
+          grep -q "certificate SHA-256 digest: $SCHLUESSEL" zertifikat.txt
+          version="$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" app/build.gradle)"
+          code="$(sed -n "s/.*versionCode \([0-9]*\).*/\1/p" app/build.gradle)"
+          "$tools/aapt2" dump badging "$APK" | grep "versionCode='$code' versionName='$version'"
+          unzip -p "$APK" assets/index.html | cmp - app/src/main/assets/index.html
+          echo "TAG=v$version" >> "$GITHUB_ENV"
+      - name: Als neueste Version veröffentlichen
+        run: |
+          gh release upload "$TAG" "$APK" --clobber
+          gh release delete-asset "$TAG" FlipPhone-unsigniert.apk --yes || true
+          gh release edit "$TAG" --draft=false --latest --target "$GITHUB_SHA"

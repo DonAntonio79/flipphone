@@ -16,6 +16,7 @@ Bitte nur über Bett oder Sofa werfen und mit Hülle.
 | `app/src/main/assets/index.html` | Das ganze Spiel |
 | `app/` | Android-Hülle, lässt sich in Android Studio öffnen |
 | `server/` | Server für Online-Duelle, siehe `server/README.md` |
+| `signiert/` | Die zuletzt veröffentlichte App |
 | `tests/` | Prüft die Trick-Erkennung und ob Server und Spiel gleich zählen |
 
 `server/core.js` ist eine Kopie des Blocks `<script id="core">` aus dem Spiel. Beides immer zusammen ändern.
@@ -28,6 +29,6 @@ Bitte nur über Bett oder Sofa werfen und mit Hülle.
 
        apksigner sign --ks flipphone.p12 --ks-pass file:passwort.txt --out FlipPhone.apk FlipPhone-unsigniert.apk
 
-4. `FlipPhone.apk` in den Entwurf hochladen, die unsignierte Datei dort löschen und den Entwurf veröffentlichen. Der Dateiname muss gleich bleiben, sonst bricht der feste Link.
+4. Die signierte Datei als `signiert/FlipPhone.apk` einchecken und pushen. GitHub prüft Signatur, Version und Inhalt und veröffentlicht sie. Der feste Link lädt danach die neue App.
 
 Der Schlüssel liegt nicht in diesem Repository. Ohne ihn kann niemand Updates für die installierte App bauen.
