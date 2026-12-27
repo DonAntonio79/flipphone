@@ -1,7 +1,7 @@
 /* Flip-Phone-Server: Gegnersuche, Punkte, Elo, Board-Einsatz. Braucht nur Node, keine Pakete. */
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const core=new Function(fs.readFileSync(path.join(__dirname,'core.js'),'utf8')+';return{TRICKS,ptsFor,eloNew,cleanBoard,nameOf}')();
-const DIR=process.env.DATA_DIR||path.join(__dirname,'data'),FILE=path.join(DIR,'daten.json'),PORT=process.env.PORT||8080,SPEED=+process.env.TEST_SPEED||1;
+const DIR=process.env.DATA_DIR||process.env.RAILWAY_VOLUME_MOUNT_PATH||path.join(__dirname,'data'),FILE=path.join(DIR,'daten.json'),PORT=process.env.PORT||8080,SPEED=+process.env.TEST_SPEED||1;
 fs.mkdirSync(DIR,{recursive:true});
 let db={users:{}};try{db=JSON.parse(fs.readFileSync(FILE,'utf8'))}catch{}
 let dirty=false;const flush=()=>{if(!dirty)return;dirty=false;const t=FILE+'.tmp';fs.writeFileSync(t,JSON.stringify(db));fs.renameSync(t,FILE)};

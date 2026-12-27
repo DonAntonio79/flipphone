@@ -3,19 +3,11 @@
 Gegnersuche, Punkte, Elo, Rangliste und Board-Einsatz für Online-Duelle.
 Braucht nur Node 18 oder neuer, keine weiteren Pakete.
 
-## Auf Railway starten (PC, Terminal in diesem Ordner)
+## Auf Railway starten
 
-    npm i -g @railway/cli
-    railway login
-    railway init
-    railway up
-    railway volume add --mount-path /data
-    railway variable set DATA_DIR=/data
-    railway domain
-
-Der letzte Befehl zeigt die Adresse (https://...). Im Browser geöffnet meldet sie
-"Flip-Phone-Server läuft". Diese Adresse im Spiel eintragen:
-Menü (drei Striche) > Online-Server.
+1. Neues Projekt aus diesem GitHub-Repository anlegen. Railway nimmt das `Dockerfile` im Hauptordner.
+2. Ein Volume mit dem Pfad `/data` anhängen. Der Server findet es von selbst.
+3. Unter Networking eine Domain erzeugen. Im Browser geöffnet meldet sie "Flip-Phone-Server läuft".
 
 Ohne das Volume gehen Elo-Werte bei jedem Neustart verloren.
 Nur eine Instanz laufen lassen, laufende Duelle liegen im Arbeitsspeicher.
