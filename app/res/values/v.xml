@@ -1,0 +1,2 @@
+<resources><string name="app">König K.O.</string><color name="ink">#0f2b2b</color><color name="sky">#1f9bb0</color>
+<style name="T" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/sky</item><item name="android:statusBarColor">@color/ink</item><item name="android:navigationBarColor">@color/ink</item></style></resources>
