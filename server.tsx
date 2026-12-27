@@ -147,3 +147,21 @@ Bun.serve({
   }
 });
 console.log("König K.O. läuft");
+
+// Selbsttest nach dem Start: Zwei Testspieler verbinden sich über die öffentliche Adresse und treffen sich in einem Raum.
+const HOST = Bun.env.KO_TEST_HOST || (Bun.env.RAILWAY_PUBLIC_DOMAIN ? "wss://" + Bun.env.RAILWAY_PUBLIC_DOMAIN : "");
+if (HOST) setTimeout(() => {
+  const toks = [0, 1].map(() => crypto.randomUUID() + "-test"), W = toks.map(() => new WebSocket(HOST + "/ws"));
+  const end = (m: string) => { clearTimeout(t); console.log("Selbsttest: " + m); for (const w of W) w.close(); setTimeout(() => { for (const k of toks) { leave(hash(k)); db.run("DELETE FROM p WHERE tok=?", [hash(k)]); } }, 1000); };
+  const t = setTimeout(() => end("FEHLER, keine Verbindung"), 15000), put = (i: number, o: any) => W[i].send(JSON.stringify(o));
+  let up = 0;
+  W.forEach((w, i) => {
+    w.onopen = () => put(i, { t: "hi", tok: toks[i], name: "Test" });
+    w.onmessage = e => {
+      const m = JSON.parse(String(e.data));
+      if (m.t === "me" && ++up === 2) put(0, { t: "open", mode: "standard", ab: "sheriff" });
+      if (m.t === "room" && i === 0 && m.list.length === 1) put(1, { t: "join", code: m.code, ab: "pharao" });
+      if (m.t === "room" && i === 1 && m.list.length === 2) end("Raum mit Code funktioniert");
+    };
+  });
+}, 20000);
