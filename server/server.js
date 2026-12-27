@@ -1,6 +1,6 @@
 /* Flip-Phone-Server: Gegnersuche, Punkte, Elo, Board-Einsatz. Braucht nur Node, keine Pakete. */
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
-const core=new Function(fs.readFileSync(path.join(__dirname,'core.js'),'utf8')+';return{TRICKS,ptsFor,comboStep,COMBO_MS,eloNew,cleanBoard,nameOf}')();
+const core=new Function(fs.readFileSync(path.join(__dirname,'core.js'),'utf8')+';return{TRICKS,ptsFor,comboStep,COMBO_MS,superHit,SUPER,chargeAdd,sjPts,SJUMP,eloNew,cleanBoard,nameOf}')();
 const DIR=process.env.DATA_DIR||process.env.RAILWAY_VOLUME_MOUNT_PATH||path.join(__dirname,'data'),FILE=path.join(DIR,'daten.json'),PORT=process.env.PORT||8080,SPEED=+process.env.TEST_SPEED||1;
 fs.mkdirSync(DIR,{recursive:true});
 let db={users:{}};try{db=JSON.parse(fs.readFileSync(FILE,'utf8'))}catch{}
@@ -10,9 +10,9 @@ const byId=new Map(core.TRICKS.map(t=>[t.id,t])),hash=s=>crypto.createHash('sha2
 const queue=[],matches=new Map(),inMatch=new Map(),LEN={elo:60000/SPEED,board:180000/SPEED},LEAD=5000/SPEED,GRACE=3500/SPEED;
 const err=(m,c=400)=>Object.assign(Error(m),{c});
 const elo=(u,i)=>u.elo[i]??1000;
-const pub=(m,k)=>{const o=m.p[1-k],now=Date.now();return{st:'match',mid:m.id,type:m.type,inp:m.p[k].inp,startIn:m.t0-now,left:m.t0+m.len-now,len:m.len,opp:{name:o.name,elo:o.elo,board:o.board,score:o.score,combo:o.combo.n},score:m.p[k].score}};
+const pub=(m,k)=>{const o=m.p[1-k],now=Date.now();return{st:'match',mid:m.id,type:m.type,inp:m.p[k].inp,startIn:m.t0-now,left:m.t0+m.len-now,len:m.len,opp:{name:o.name,elo:o.elo,board:o.board,score:o.score,combo:o.combo.n,sup:Object.values(o.sup.ok).reduce((a,x)=>a+x.length,0)},score:m.p[k].score}};
 function pair(a,b){
-  const free=!!a.code,m={id:crypto.randomUUID(),type:a.type,len:LEN[a.type],t0:Date.now()+LEAD,done:false,p:[a,b].map(q=>{const u=db.users[q.id];return{id:q.id,inp:q.inp,name:core.nameOf(u.name),elo:elo(u,q.inp),board:core.cleanBoard(q.board,free),bid:q.bid,score:0,rep:{},combo:{n:0,ids:[]},at:0,n:0,end:false}})};
+  const free=!!a.code,m={id:crypto.randomUUID(),type:a.type,len:LEN[a.type],t0:Date.now()+LEAD,done:false,p:[a,b].map(q=>{const u=db.users[q.id];return{id:q.id,inp:q.inp,name:core.nameOf(u.name),elo:elo(u,q.inp),board:core.cleanBoard(q.board,free),bid:q.bid,score:0,rep:{},combo:{n:0,ids:[]},sup:{ok:{},done:0},ch:0,sju:0,at:0,n:0,end:false}})};
   matches.set(m.id,m);inMatch.set(a.id,m.id);inMatch.set(b.id,m.id);for(const q of[a,b]){const i=queue.indexOf(q);if(i>=0)queue.splice(i,1)}}
 function matchmake(){
   const now=Date.now();for(let i=queue.length-1;i>=0;i--)if(now-queue[i].seen>12000)queue.splice(i,1);
@@ -39,7 +39,13 @@ const A={
     if(!t||typeof d.q!='number'||!(d.q>=0&&d.q<=1))throw err('Ungültiger Trick');if(now<m.t0-800||now>m.t0+m.len+GRACE)throw err('Außerhalb der Zeit',409);if(q.n>=(now-m.t0+1500)*SPEED/650+2)throw err('Zu schnell',429);
     q.n++;const c=q.rep[t.id]||0;q.rep[t.id]=c+1;
     /* Pause zwischen zwei Tricks meldet die App; deutlich länger auseinander liegende Treffer sind nie eine Kombo */
-    const gap=q.at&&now-q.at<core.COMBO_MS[q.inp]+5000?d.gap:NaN;q.at=now;q.score+=core.ptsFor(t,d.q,c,!!d.nollie,core.comboStep(q.combo,t.id,d.q,gap,q.inp));return pub(m,m.p.indexOf(q))},
+    const gap=q.at&&now-q.at<core.COMBO_MS[q.inp]+5000?d.gap:NaN;q.at=now;
+    let pts=core.ptsFor(t,d.q,c,!!d.nollie,core.comboStep(q.combo,t.id,d.q,gap,q.inp));
+    /* Supersprung nur, wenn die Dose nach Zählung des Servers (fast) voll war */
+    if(d.sj&&q.ch>=.85){q.ch=0;q.sju=now+(q.inp=='wurf'?60000:7000)/SPEED;q.sjn=q.inp=='wurf'?core.SJUMP.throws:8}
+    if(d.sj&&now<q.sju&&q.sjn-->0)pts=core.sjPts(pts);else q.ch=core.chargeAdd(q.ch,pts);q.score+=pts;
+    /* si und sj schickt erst Version 3.3; ältere Apps spielen ohne Super-Kombo weiter */
+    if(d.si!=null&&core.superHit(q.sup,m.id,d.si,t.id,d.q))q.score+=core.SUPER.pts;return pub(m,m.p.indexOf(q))},
   ack:(u,d)=>{u.box=u.box.filter(r=>r.mid!=d.mid);dirty=true;return{ok:1}},
   top:(u,d)=>{const i=d.inp=='finger'?'finger':'wurf';return{top:Object.values(db.users).filter(x=>x.elo[i]!=null&&x.w+x.l+x.d>0).sort((a,b)=>b.elo[i]-a.elo[i]).slice(0,20).map(x=>({name:core.nameOf(x.name),elo:x.elo[i],w:x.w,l:x.l,me:x===u}))}},
 };

@@ -14,9 +14,12 @@ Bitte nur über Bett oder Sofa werfen und mit Hülle.
 | Ordner | Inhalt |
 |---|---|
 | `app/src/main/assets/index.html` | Das ganze Spiel |
+| `app/src/main/assets/graffiti.css` | Graffiti-Look und Schriften |
+| `app/src/main/assets/stimme.js` | Aufnahmen für die Trickansage |
 | `app/` | Android-Hülle, lässt sich in Android Studio öffnen |
 | `server/` | Server für Online-Duelle, siehe `server/README.md` |
 | `signiert/` | Die zuletzt veröffentlichte App |
+| `lizenzen/` | Lizenzen der beiden Graffiti-Schriften. Die Ansage ist mit Kokoro-82M (Apache-2.0) erzeugt. |
 | `tests/` | Prüft die Trick-Erkennung, die Fingeranleitung, Kombos und ob Server und Spiel gleich zählen |
 
 `server/core.js` ist eine Kopie des Blocks `<script id="core">` aus dem Spiel. Beides immer zusammen ändern.
