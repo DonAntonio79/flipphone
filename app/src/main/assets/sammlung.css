@@ -15,3 +15,4 @@ button.lv{text-align:left;font:inherit;color:#fff}#hV{position:absolute;left:0;r
 #home .chip.lv span{font-size:13.5px;line-height:1.2}
 .facts .ab{background:#fff7d6;border:0;border-radius:14px;padding:8px 12px;margin-bottom:4px;line-height:1.35}.ab b{font:400 17px/1.2 var(--tag)}.ab .x{margin-top:7px;width:100%}.ab .x:disabled{background:#8797a1}
 @media(max-height:760px){#det #eT{font-size:15px}}
+.tq{max-height:min(34vh,290px);overflow-y:auto}.tq p{margin:2px 0 4px;font-size:14px;line-height:1.35}.tq p b{display:block;font-size:16px}.tq .row{padding:8px 0}.tq .row .x{min-width:84px;flex:none}.tq .row .x:disabled{background:#8797a1}.tq small{font-size:13.5px}.pip{display:flex;gap:4px;margin:4px 0}.pip u{width:26px;height:7px;border-radius:4px;background:#c3dbe7}.pip u.y{background:var(--violet)}

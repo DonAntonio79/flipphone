@@ -112,3 +112,10 @@ const backP=id=>Math.max(250,SKV[id]/2);
 const TOASTS=25;
 /* Training: Stufe -> [Trainingspunkte insgesamt, Münzen] für die nächste Stufe. 100 Punkte im Spiel = 1 Trainingspunkt */
 const ABT={1:[50,200],2:[150,400],3:[300,800],4:[600,1500]};
+/* Technik, angelehnt an echte Boards: s = Teile je Stufe, w = wozu es gut ist, f = Wirkung im Spiel (Formeln im core-Block) */
+const TQLV=[0,1,3,5],TECH=[
+ {n:'Deck',s:['Birke','Ahorn, 7 Lagen','Harter Ahorn, Epoxid','Ahorn mit Carbon'],w:'Hartes Holz springt besser ab.',f:l=>`schwere Tricks +${l*2} %`},
+ {n:'Kugellager',s:['Ungeölter Stahl','Skate-Lager, geölt','Titan-Lager','Keramik-Lager'],w:'Gute Lager rollen länger.',f:l=>`${l*5} % mehr Zeit für Kombos`},
+ {n:'Rollen',s:['Einfacher Kunststoff','Polyurethan','Hartes Street-PU','Profi-PU ohne Platten'],w:'Gute Rollen fangen Landungen ab.',f:l=>`wackelige Landungen +${l*3} %`},
+ {n:'Achsen',s:['Einfacher Guss','Gehärtetes Alu','Hohle Achsen','Titan-Achsen'],w:'Leichte Achsen bringen dich höher.',f:l=>`Sprühdose füllt sich ${l*5} % schneller`},
+ {n:'Griptape',s:['Abgenutzt','Fein','Grob','Profi-Grip'],w:'Mehr Halt gibt mehr Kontrolle.',f:l=>`saubere Tricks +${l} %`}];

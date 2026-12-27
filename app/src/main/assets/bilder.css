@@ -1,0 +1,18 @@
+/* Profilbilder: Startseite, Profilseite, Foto zuschneiden, Duelle */
+.av{display:block;border-radius:50%;border:3px solid var(--ink);background:#e6f3f9;object-fit:cover}
+#hA{position:relative;flex:none;padding:0;width:54px;height:54px;background:none;border-radius:50%}#hA .av{width:54px;height:54px;border-color:var(--sun)}#hA b{position:absolute;right:-5px;bottom:-4px;min-width:23px;font:400 15px/19px var(--head);background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:9px;padding:0 4px;text-align:center}
+#home .top{align-items:center}
+.pfT{position:sticky;top:calc(66px + var(--st));z-index:1;margin:0 -16px;padding:14px 16px 12px;background:#fff;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;box-shadow:0 8px 10px -8px rgba(10,34,51,.25)}
+.pfT .av{width:116px;height:116px;border-width:4px}.pfT h2{margin:0 0 2px;font-size:25px;color:var(--ink)}.pfT p{margin:0 0 8px;font-size:15px;line-height:1.3}.pfT .go{grid-column:1/-1;margin-top:8px}.pfT .x{min-height:44px}
+.pfG{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px}
+.pf{position:relative;background:#e6f3f9;border:3px solid transparent;border-radius:18px;padding:8px 4px 9px;text-align:center;font-size:14px;line-height:1.2;font-weight:700}.pf .av{width:78px;height:78px;margin:0 auto 6px}.pf[aria-pressed=true]{border-color:var(--violet);background:#f0eafc}.pf.lock .av{filter:saturate(.35) brightness(.72)}.pf .coin{font-size:14px}
+.pf s{position:absolute;right:5px;top:5px;text-decoration:none;font:700 12px/18px Roboto,sans-serif;background:#1f8a4c;color:#fff;border-radius:9px;padding:0 7px}
+.pfF{display:flex;gap:12px;align-items:center;background:#e6f3f9;border-radius:18px;padding:10px 12px;margin-top:14px;line-height:1.35;font-size:15px}.pfF .av{width:64px;height:64px;flex:none}.pfF .two{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}.pfF .x{min-height:44px}
+#crop{position:fixed;inset:0;z-index:9;background:#123a55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(12px + var(--st)) 16px calc(16px + var(--sb));color:#fff;text-align:center}#crop[hidden]{display:none}#crop canvas{touch-action:none;width:min(86vw,58vh);height:min(86vw,58vh);border-radius:22px}#crop p{margin:0}#crop .two{width:100%;max-width:440px}
+/* Duelle */
+.elo .av{width:64px;height:64px;border-color:var(--sun)}.elo>div{flex:1}
+#dT .row .av{width:40px;height:40px;flex:none}
+#vsA,#rAv{display:flex;align-items:center;justify-content:center;gap:14px}#vsA[hidden],#rAv[hidden]{display:none}#vsA .av{width:96px;height:96px;border-color:#fff}#vsA .av:first-child{border-color:var(--sun)}#vsA i,#rAv i{font:400 34px/1 var(--wet);color:var(--sun);text-shadow:var(--out3)}
+#rAv{margin:4px 0}#rAv .av{width:60px;height:60px;border-color:#fff}#rAv .w{border-color:var(--sun);box-shadow:0 0 0 4px rgba(255,210,63,.45)}#rAv i{font-size:22px}
+.vs .av{display:inline-block;width:26px;height:26px;border-width:2px;border-color:#fff;vertical-align:-8px;margin-right:6px}
+.it.big canvas{width:46px;height:132px;border-radius:23px}

@@ -16,6 +16,7 @@ Bitte nur über Bett oder Sofa werfen und mit Hülle.
 | `app/src/main/assets/index.html` | Das ganze Spiel |
 | `app/src/main/assets/graffiti.css` | Gestaltung und Schriften |
 | `app/src/main/assets/sammlung.js`, `sammlung.css` | Sammelboards „Die Schrägen“ und ihre Bildschirme |
+| `app/src/main/assets/bilder.js`, `bilder.css` | Profilfiguren, Comic-Motive für Boards und die Profilseite |
 | `app/src/main/assets/stimme.js` | Aufnahmen für die Trickansage |
 | `app/` | Android-Hülle, lässt sich in Android Studio öffnen |
 | `rennen/` | Testversion des Rennens gegen den Computer, eine eigene App. Regeln und Gegner in `regeln.js`, veröffentlicht über `rennen.yml` als Vorabversion |
