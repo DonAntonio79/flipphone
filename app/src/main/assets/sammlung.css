@@ -11,3 +11,5 @@
 #say::after{content:"";position:absolute;left:20px;bottom:-12px;width:12px;height:12px;background:#fff;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) skew(12deg,12deg)}
 #play #say{top:auto;bottom:18px;right:8px;font-size:15px;max-width:44%}@keyframes say{from{transform:scale(.3)}}
 .up .x{margin-top:8px;display:block}.stk{margin:2px 0 10px;font-size:15px}
+button.lv{text-align:left;font:inherit;color:#fff}#hV{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-weight:700;font-size:15px;text-shadow:0 1px 4px var(--ink),0 0 2px var(--ink);pointer-events:none}#hV .rk{text-shadow:none;font-size:13px}
+#home .chip.lv span{font-size:13.5px;line-height:1.2}
