@@ -18,7 +18,7 @@ public class Main extends Activity {
     super.onCreate(b);
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     web = new WebView(this);
-    web.setBackgroundColor(0xff1f9bb0);
+    web.setBackgroundColor(0xfff5661f);
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true);
     s.setDomStorageEnabled(true);
@@ -32,7 +32,7 @@ public class Main extends Activity {
         Uri u = r.getUrl();
         if (!HOST.equals(u.getHost())) return null;
         String p = u.getPath() == null || u.getPath().equals("/") ? "index.html" : u.getPath().substring(1);
-        String t = p.endsWith(".html") ? "text/html" : p.endsWith(".js") ? "text/javascript" : p.endsWith(".css") ? "text/css" : "font/woff2";
+        String t = p.endsWith(".html") ? "text/html" : p.endsWith(".js") ? "text/javascript" : p.endsWith(".css") ? "text/css" : p.endsWith(".mp3") ? "audio/mpeg" : "font/woff2";
         try {
           return new WebResourceResponse(t, t.startsWith("text") ? "utf-8" : null, getAssets().open(p));
         } catch (IOException e) {
@@ -43,8 +43,26 @@ public class Main extends Activity {
         return !HOST.equals(r.getUrl().getHost());
       }
     });
+    web.addJavascriptInterface(new Bridge(), "KOApp");
     setContentView(web);
     web.loadUrl("https://" + HOST + "/");
+  }
+
+  /** Vom Spiel aus: Link teilen oder kopieren. */
+  class Bridge {
+    @JavascriptInterface public void share(final String text) {
+      runOnUiThread(new Runnable() { @Override public void run() {
+        Intent i = new Intent(Intent.ACTION_SEND);
+        i.setType("text/plain");
+        i.putExtra(Intent.EXTRA_TEXT, text);
+        startActivity(Intent.createChooser(i, "Einladung schicken"));
+      } });
+    }
+    @JavascriptInterface public void copy(final String text) {
+      runOnUiThread(new Runnable() { @Override public void run() {
+        ((android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(android.content.ClipData.newPlainText("König K.O.", text));
+      } });
+    }
   }
 
   @Override public void onBackPressed() {
