@@ -219,7 +219,7 @@ function fingerHint(t,a,goofy){
 const COMBO_MS={finger:1400,wurf:4500};
 const comboMul=n=>[1,1,1.2,1.4,1.6,2][Math.min(5,n)],comboCoins=n=>n<2?0:5*Math.min(4,n-1);
 /* c={n,ids}; gap = ms zwischen letzter Landung und neuem Absprung. Liefert die neue Kombo-Länge. */
-function comboStep(c,id,q,gap,inp){const ok=q>=.5,on=ok&&c.n>0&&typeof gap=='number'&&gap>-500&&gap<=COMBO_MS[inp]&&!c.ids.includes(id);
+function comboStep(c,id,q,gap,inp,x=1){const ok=q>=.5,on=ok&&c.n>0&&typeof gap=='number'&&gap>-500&&gap<=COMBO_MS[inp]*x&&!c.ids.includes(id);
   c.ids=on?[...c.ids,id]:ok?[id]:[];return c.n=c.ids.length}
 
 /* ---------- Super-Kombo: zehn vorgegebene Tricks in fester Reihenfolge ----------
@@ -242,3 +242,11 @@ const WINV=100,WINMAX=10,prv=(k,i)=>Object.hasOwn(PRV[k],i)?PRV[k][i]:0;
 const worth=b=>(b.sk?SKV[b.sk]||0:prv('pt',b.pt)+prv('gr',b.gr))+prv('wh',b.wh)+prv('tr',b.tr)+WINV*(b.w||0);
 /* Gegen Fremde nur Boards mit ähnlichem Wert: anfangs höchstens das 1,5-Fache, nach 50 s Warten höchstens das 2,5-Fache */
 const fairPair=(a,b,ms=0)=>{const x=Math.max(500,a),y=Math.max(500,b);return Math.max(x,y)/Math.min(x,y)<=Math.min(2.5,1.5+ms/50000)};
+
+/* ---------- Fähigkeiten der Sammelboards ----------
+   Fahrer a={sk,l}, Stufe l 1..5. Absichtlich klein: höchstens +10 % auf passende Tricks (Notlösungen bis +20 %), damit im Duell Können gewinnt.
+   x={q Güte, n Kombo, k Wiederholungen, sj Supersprung, v Grundwert des Tricks} */
+const ABMAX=5,abOf=(sk,l)=>typeof sk=='string'&&Object.hasOwn(SKV,sk)&&Number.isInteger(l)?{sk,l:clamp(l,1,ABMAX)}:null;
+function abGain(a,x){if(!a||!(x.q>=.5))return 0;const on={chromi:x.q>.93,lava:x.n>=3,disco:!!x.sj,kater:x.v>=500,gold:true,karton:x.k>0,bubu:x.q<.8}[a.sk];return on?a.l*({gold:.01,karton:.04,bubu:.04}[a.sk]||.02):0}
+const abPts=(a,p,x)=>Math.round(p*(1+abGain(a,x))/5)*5,abVal=(a,sk,s)=>a?.sk==sk?a.l*s:0;
+const abFill=a=>1+abVal(a,'glibber',.05),abGap=a=>1+abVal(a,'sockel',.05),abSup=a=>abVal(a,'socker',100);

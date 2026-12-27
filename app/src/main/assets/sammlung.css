@@ -13,3 +13,5 @@
 .up .x{margin-top:8px;display:block}.stk{margin:2px 0 10px;font-size:15px}
 button.lv{text-align:left;font:inherit;color:#fff}#hV{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-weight:700;font-size:15px;text-shadow:0 1px 4px var(--ink),0 0 2px var(--ink);pointer-events:none}#hV .rk{text-shadow:none;font-size:13px}
 #home .chip.lv span{font-size:13.5px;line-height:1.2}
+.facts .ab{background:#fff7d6;border:0;border-radius:14px;padding:8px 12px;margin-bottom:4px;line-height:1.35}.ab b{font:400 17px/1.2 var(--tag)}.ab .x{margin-top:7px;width:100%}.ab .x:disabled{background:#8797a1}
+@media(max-height:760px){#det #eT{font-size:15px}}

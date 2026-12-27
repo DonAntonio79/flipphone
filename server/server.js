@@ -1,6 +1,6 @@
 /* Flip-Phone-Server: Gegnersuche, Punkte, Elo, Board-Einsatz. Braucht nur Node, keine Pakete. */
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
-const core=new Function(fs.readFileSync(path.join(__dirname,'core.js'),'utf8')+';return{TRICKS,ptsFor,comboStep,COMBO_MS,superHit,SUPER,chargeAdd,sjPts,SJUMP,eloNew,cleanBoard,worth,fairPair,nameOf}')();
+const core=new Function(fs.readFileSync(path.join(__dirname,'core.js'),'utf8')+';return{TRICKS,ptsFor,comboStep,COMBO_MS,superHit,SUPER,chargeAdd,sjPts,SJUMP,eloNew,cleanBoard,worth,fairPair,abOf,abPts,abFill,abGap,abSup,nameOf}')();
 const DIR=process.env.DATA_DIR||process.env.RAILWAY_VOLUME_MOUNT_PATH||path.join(__dirname,'data'),FILE=path.join(DIR,'daten.json'),PORT=process.env.PORT||8080,SPEED=+process.env.TEST_SPEED||1;
 fs.mkdirSync(DIR,{recursive:true});
 let db={users:{}};try{db=JSON.parse(fs.readFileSync(FILE,'utf8'))}catch{}
@@ -12,7 +12,7 @@ const err=(m,c=400)=>Object.assign(Error(m),{c});
 const elo=(u,i)=>u.elo[i]??1000;
 const pub=(m,k)=>{const o=m.p[1-k],now=Date.now();return{st:'match',mid:m.id,type:m.type,inp:m.p[k].inp,startIn:m.t0-now,left:m.t0+m.len-now,len:m.len,opp:{name:o.name,elo:o.elo,board:o.board,score:o.score,combo:o.combo.n,sup:Object.values(o.sup.ok).reduce((a,x)=>a+x.length,0)},score:m.p[k].score}};
 function pair(a,b){
-  const free=!!a.code,m={id:crypto.randomUUID(),type:a.type,len:LEN[a.type],t0:Date.now()+LEAD,done:false,p:[a,b].map(q=>{const u=db.users[q.id];return{id:q.id,inp:q.inp,name:core.nameOf(u.name),elo:elo(u,q.inp),board:core.cleanBoard(q.board,free),bid:q.bid,score:0,rep:{},combo:{n:0,ids:[]},sup:{ok:{},done:0},ch:0,sju:0,at:0,n:0,end:false}})};
+  const free=!!a.code,m={id:crypto.randomUUID(),type:a.type,len:LEN[a.type],t0:Date.now()+LEAD,done:false,p:[a,b].map(q=>{const u=db.users[q.id];return{id:q.id,inp:q.inp,name:core.nameOf(u.name),elo:elo(u,q.inp),board:core.cleanBoard(q.board,free),bid:q.bid,ride:q.ride,score:0,rep:{},combo:{n:0,ids:[]},sup:{ok:{},done:0},ch:0,sju:0,at:0,n:0,end:false}})};
   matches.set(m.id,m);inMatch.set(a.id,m.id);inMatch.set(b.id,m.id);for(const q of[a,b]){const i=queue.indexOf(q);if(i>=0)queue.splice(i,1)}}
 /* Sammelboards kennt erst Version 3.5 (v>=5); ältere Apps würden ein gewonnenes als einfaches Board speichern */
 const okSk=(a,b)=>!(a.sk&&b.v<5||b.sk&&a.v<5);
@@ -32,7 +32,7 @@ const A={
   hello:(u,d)=>{if(Number.isInteger(d.name)&&d.name>=0&&d.name<12960){u.name=d.name;dirty=true}return{name:core.nameOf(u.name),elo:u.elo,w:u.w,l:u.l,d:u.d,online:new Set([...queue.map(q=>q.id),...inMatch.keys()]).size}},
   join:(u,d,id)=>{if(inMatch.has(id))return A.poll(u,d,id);const type=d.type=='board'?'board':'elo',inp=d.inp=='finger'?'finger':'wurf';let code='';
     if(d.room){code=String(d.room).toUpperCase();if(!/^[A-Z2-9]{4}$/.test(code))throw err('Ungültiger Code')}else if(d.host){do code=Array.from(crypto.randomBytes(4),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');while(queue.some(q=>q.code==code))}
-    const i=queue.findIndex(q=>q.id==id);if(i>=0)queue.splice(i,1);const cb=core.cleanBoard(d.board,true),me={id,type,inp,v:+d.v||0,sk:cb.sk,val:core.worth(cb),board:d.board,bid:String(d.bid||'').slice(0,20),t:Date.now(),seen:Date.now(),code};
+    const i=queue.findIndex(q=>q.id==id);if(i>=0)queue.splice(i,1);const cb=core.cleanBoard(d.board,true),me={id,type,inp,v:+d.v||0,ride:core.abOf(d.ride?.sk,d.ride?.l),sk:cb.sk,val:core.worth(cb),board:d.board,bid:String(d.bid||'').slice(0,20),t:Date.now(),seen:Date.now(),code};
     if(d.room){const h=queue.find(q=>q.code==code);if(!h)throw err('Kein Duell mit diesem Code gefunden',404);if(h.type!=type)throw err(h.type=='board'?'Das ist ein Board-Duell. Wähle erst Board-Duell und deinen Einsatz.':'Das ist ein Elo-Duell. Wähle erst Elo-Duell.');if(type=='board'&&!okSk(h,me))throw err('Für Duelle mit Sammelboards braucht ihr beide die neueste Version.');pair(h,me);return A.poll(u,d,id)}
     queue.push(me);matchmake();return inMatch.has(id)?A.poll(u,d,id):{st:'wait',code}},
   leave:(u,d,id)=>{const i=queue.findIndex(q=>q.id==id);if(i>=0)queue.splice(i,1);return{st:'idle'}},
@@ -42,12 +42,14 @@ const A={
     q.n++;const c=q.rep[t.id]||0;q.rep[t.id]=c+1;
     /* Pause zwischen zwei Tricks meldet die App; deutlich länger auseinander liegende Treffer sind nie eine Kombo */
     const gap=q.at&&now-q.at<core.COMBO_MS[q.inp]+5000?d.gap:NaN;q.at=now;
-    let pts=core.ptsFor(t,d.q,c,!!d.nollie,core.comboStep(q.combo,t.id,d.q,gap,q.inp));
+    const cn=core.comboStep(q.combo,t.id,d.q,gap,q.inp,core.abGap(q.ride));
+    let sj=false,pts=core.ptsFor(t,d.q,c,!!d.nollie,cn);
     /* Supersprung nur, wenn die Dose nach Zählung des Servers (fast) voll war */
     if(d.sj&&q.ch>=.85){q.ch=0;q.sju=now+(q.inp=='wurf'?60000:7000)/SPEED;q.sjn=q.inp=='wurf'?core.SJUMP.throws:8}
-    if(d.sj&&now<q.sju&&q.sjn-->0)pts=core.sjPts(pts);else q.ch=core.chargeAdd(q.ch,pts);q.score+=pts;
+    sj=!!d.sj&&now<q.sju&&q.sjn-->0;pts=core.abPts(q.ride,pts,{q:d.q,n:cn,k:c,sj,v:t.v});
+    if(sj)pts=core.sjPts(pts);else q.ch=core.chargeAdd(q.ch,pts*core.abFill(q.ride));q.score+=pts;
     /* si und sj schickt erst Version 3.3; ältere Apps spielen ohne Super-Kombo weiter */
-    if(d.si!=null&&core.superHit(q.sup,m.id,d.si,t.id,d.q))q.score+=core.SUPER.pts;return pub(m,m.p.indexOf(q))},
+    if(d.si!=null&&core.superHit(q.sup,m.id,d.si,t.id,d.q))q.score+=core.SUPER.pts+core.abSup(q.ride);return pub(m,m.p.indexOf(q))},
   ack:(u,d)=>{u.box=u.box.filter(r=>r.mid!=d.mid);dirty=true;return{ok:1}},
   top:(u,d)=>{const i=d.inp=='finger'?'finger':'wurf';return{top:Object.values(db.users).filter(x=>x.elo[i]!=null&&x.w+x.l+x.d>0).sort((a,b)=>b.elo[i]-a.elo[i]).slice(0,20).map(x=>({name:core.nameOf(x.name),elo:x.elo[i],w:x.w,l:x.l,me:x===u}))}},
 };
