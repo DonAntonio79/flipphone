@@ -1,4 +1,4 @@
-const fs=require('fs');const src=fs.readFileSync(__dirname+'/../app/src/main/assets/index.html','utf8').match(/<script id="core">([\s\S]*?)<\/script>/)[1];
+const fs=require('fs');const src=fs.readFileSync(__dirname+'/../app/src/main/assets/core.js','utf8');
 const M=new Function(src+';return{TRICKS,Detector,fakeThrow,classify,match,qm,qv,qr,qc,qn,D}')();
 const {TRICKS,Detector,fakeThrow,classify,qm,qv,qr,qc,qn,D}=M;
 console.log(TRICKS.length,'tricks, unique names',new Set(TRICKS.map(t=>t.n)).size);

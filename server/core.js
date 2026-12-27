@@ -257,3 +257,8 @@ function abGain(a,x){if(!a||!(x.q>=.5))return 0;const on={chromi:x.q>.93,lava:x.
   return Math.min(s&&!x.k?.12:.2,(on?a.l*({gold:.01,karton:.04,bubu:.04}[a.sk]||.02):0)+(x.v>=500?d*.02:0)+(s?g*.01:w*.03))}
 const abPts=(a,p,x)=>Math.round(p*(1+abGain(a,x))/5)*5,abVal=(a,sk,s)=>a?.sk==sk?a.l*s:0,tqv=(a,i)=>a?.tq[i]||0;
 const abFill=a=>1+Math.min(.3,abVal(a,'glibber',.05)+tqv(a,3)*.05),abGap=a=>1+Math.min(.3,abVal(a,'sockel',.05)+tqv(a,1)*.05),abSup=a=>abVal(a,'socker',100);
+
+/* ---------- Rennen: sec = Punkte je Sekunde Vorsprung, len = Streckenlänge, trick = Anteil der Trickpunkte ---------- */
+const RACE={sec:300,len:2300,trick:.25};
+/* Endstand aus Zeiten und Punkten beider Fahrer; Spiel und Server rechnen gleich */
+function raceEnd(ta,tb,a,b){const d=Math.abs(ta-tb),bonus=Math.round(d*RACE.sec/10)*10,A=a+(ta<tb?bonus:0),B=b+(tb<ta?bonus:0);return{ta,tb,d,bonus,first:ta<=tb?0:1,A,B,win:A==B?ta<tb:A>B,draw:A==B&&ta==tb}}

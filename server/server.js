@@ -1,6 +1,6 @@
 /* Flip-Phone-Server: Gegnersuche, Punkte, Elo, Board-Einsatz. Braucht nur Node, keine Pakete. */
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
-const core=new Function(fs.readFileSync(path.join(__dirname,'core.js'),'utf8')+';return{TRICKS,ptsFor,comboStep,COMBO_MS,superHit,SUPER,chargeAdd,sjPts,SJUMP,eloNew,cleanBoard,cleanAv,worth,fairPair,abOf,abPts,abFill,abGap,abSup,nameOf}')();
+const core=new Function(fs.readFileSync(path.join(__dirname,'core.js'),'utf8')+';return{TRICKS,ptsFor,comboStep,COMBO_MS,superHit,SUPER,chargeAdd,sjPts,SJUMP,eloNew,cleanBoard,cleanAv,worth,fairPair,abOf,abPts,abFill,abGap,abSup,nameOf,raceEnd,RACE}')();
 const DIR=process.env.DATA_DIR||process.env.RAILWAY_VOLUME_MOUNT_PATH||path.join(__dirname,'data'),FILE=path.join(DIR,'daten.json'),PORT=process.env.PORT||8080,SPEED=+process.env.TEST_SPEED||1;
 fs.mkdirSync(DIR,{recursive:true});
 let db={users:{}};try{db=JSON.parse(fs.readFileSync(FILE,'utf8'))}catch{}
@@ -56,9 +56,9 @@ const A={
   top:(u,d)=>{const i=d.inp=='finger'?'finger':'wurf';return{top:Object.values(db.users).filter(x=>x.elo[i]!=null&&x.w+x.l+x.d>0).sort((a,b)=>b.elo[i]-a.elo[i]).slice(0,20).map(x=>({name:core.nameOf(x.name),av:x.av,elo:x.elo[i],w:x.w,l:x.l,me:x===u}))}},
 };
 const hits=new Map();setInterval(()=>hits.clear(),60000).unref();
-http.createServer((q,r)=>{
+const web=http.createServer((q,r)=>{
   const out=(c,o)=>{r.writeHead(c,{'content-type':'application/json; charset=utf-8','access-control-allow-origin':'*','access-control-allow-headers':'content-type','cache-control':'no-store'});r.end(JSON.stringify(o))};
-  if(q.method=='OPTIONS')return out(200,{});if(q.method!='POST')return out(200,{ok:'Flip-Phone-Server läuft',spieler:Object.keys(db.users).length});
+  if(q.method=='OPTIONS')return out(200,{});if(q.method!='POST')return out(200,{ok:'Flip-Phone-Server läuft',spieler:Object.keys(db.users).length,duelle:matches.size,rennen:race.count()});
   let n=0;const b=[];q.on('data',c=>{n+=c.length;if(n>500000){out(413,{e:'Zu groß'});q.destroy()}else b.push(c)});
   q.on('end',()=>{if(r.writableEnded)return;try{
     let d;try{d=JSON.parse(Buffer.concat(b))}catch{throw err('Kein JSON')}
@@ -67,4 +67,7 @@ http.createServer((q,r)=>{
     let u=Object.hasOwn(db.users,d.id)?db.users[d.id]:null;if(!u){if(d.a!='hello')throw err('Unbekannter Spieler',401);u=db.users[d.id]={tok:hash(d.tok),name:0,elo:{},w:0,l:0,d:0,box:[]};dirty=true}
     if(u.tok!=hash(d.tok))throw err('Falscher Schlüssel',403);if(!Object.hasOwn(A,d.a))throw err('Unbekannte Aktion');
     out(200,A[d.a](u,d,d.id))}catch(e){if(!e.c)console.error(e);out(e.c||500,{e:e.c?e.message:'Serverfehler'})}});
-}).listen(PORT,()=>console.log('Server läuft auf Port',PORT));
+});
+/* Online-Rennen laufen über WebSocket in rennen.js und berühren Duelle und Elo nicht */
+const race=require('./rennen.js')(web,{core,speed:SPEED,user:(id,tok)=>{const u=Object.hasOwn(db.users,id)?db.users[id]:null;return u&&u.tok==hash(tok)?u:null}});
+web.listen(PORT,()=>console.log('Server läuft auf Port',PORT));

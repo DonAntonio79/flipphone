@@ -13,18 +13,19 @@ Bitte nur über Bett oder Sofa werfen und mit Hülle.
 
 | Ordner | Inhalt |
 |---|---|
-| `app/src/main/assets/index.html` | Das ganze Spiel |
-| `app/src/main/assets/graffiti.css` | Gestaltung und Schriften |
+| `app/src/main/assets/index.html` | Startseite und alle Spielarten außer dem Rennen |
+| `app/src/main/assets/core.js` | Trick-Erkennung, Punkte, Kombos, Rennwertung. `server/core.js` ist eine Kopie, beides immer zusammen ändern |
+| `app/src/main/assets/teile.js`, `schrift.css` | Board-Teile, 3D-Zeichnung und Schriften, von Spiel und Rennen genutzt |
+| `app/src/main/assets/rennen/` | Das Rennen: Regeln und Computergegner in `regeln.js`, Online in `netz.js`, Strecke in `welt.js`, Ablauf in `spiel.js` |
+| `app/src/main/assets/graffiti.css` | Gestaltung |
 | `app/src/main/assets/sammlung.js`, `sammlung.css` | Sammelboards „Die Schrägen“ und ihre Bildschirme |
 | `app/src/main/assets/bilder.js`, `bilder.css` | Profilfiguren, Comic-Motive für Boards und die Profilseite |
 | `app/src/main/assets/stimme.js` | Aufnahmen für die Trickansage |
 | `app/` | Android-Hülle, lässt sich in Android Studio öffnen |
-| `server/` | Server für Online-Duelle, siehe `server/README.md` |
+| `server/` | Server für Online-Duelle und Online-Rennen, siehe `server/README.md` |
 | `signiert/` | Die zuletzt veröffentlichte App |
 | `lizenzen/` | Lizenzen der beiden Spielschriften. Die Ansage ist mit Kokoro-82M (Apache-2.0) erzeugt. |
-| `tests/` | Prüft die Trick-Erkennung, die Fingeranleitung, Kombos und ob Server und Spiel gleich zählen |
-
-`server/core.js` ist eine Kopie des Blocks `<script id="core">` aus dem Spiel. Beides immer zusammen ändern.
+| `tests/` | Prüft die Trick-Erkennung, die Fingeranleitung, Kombos, das Rennen und ob Server und Spiel gleich zählen |
 
 ## Neue Version veröffentlichen
 
