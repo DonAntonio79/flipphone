@@ -74,7 +74,6 @@ input[type=text]{font:700 20px Roboto,sans-serif;width:100%;min-height:52px;bord
 .page .go{color:#fff;margin-top:8px;font-size:20px;min-height:58px}.go.alt{background:#1379ad;box-shadow:inset 0 -5px 0 #0b5681}#dC{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;align-items:center;margin-top:8px}#dC .go{margin:0;min-height:52px}#dI{text-transform:uppercase;text-align:center;letter-spacing:.15em}#dM{margin-top:10px;font-weight:700}#dT .me{background:#fff3c4}
 #wait h1{font-size:34px;text-shadow:0 4px 0 var(--ink)}#wC{display:block;font:400 64px/1.1 var(--head);color:var(--sun);letter-spacing:.12em;text-shadow:0 4px 0 var(--ink)}#wait::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,28,43,.85),transparent 60%)}#wait>*{position:relative}
 .it s{position:absolute;right:4px;top:4px;text-decoration:none;font:700 11px/16px Roboto,sans-serif;background:var(--sun);border-radius:8px;padding:0 5px}.it{position:relative}
-#modes{grid-template-columns:1.12fr 1.36fr .72fr .72fr}#modes button{font-size:clamp(11.5px,3.35vw,14px)}
 #ov{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
 .st{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;line-height:1.45}.st i{flex:none;width:21px;height:21px;border-radius:50%;font:700 13px/21px Roboto,sans-serif;text-align:center;background:var(--red);color:#fff}.st i.v{background:var(--sun);color:var(--ink)}#sH .st{justify-content:flex-start}li .st{display:inline}li .st i{display:inline-block;margin-right:4px}
 .sq{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center}.sq span{background:rgba(10,34,51,.85);border-radius:10px;padding:3px 10px;opacity:.65}.sq .on{background:var(--sun);color:var(--ink);opacity:1}.sq .ok{background:#2fd07f;color:var(--ink);opacity:1}
@@ -89,18 +88,19 @@ input[type=text]{font:700 20px Roboto,sans-serif;width:100%;min-height:52px;bord
  <div class="wrap top"><div class="chip lv"><b id="hL">1</b><span><span id="hX"></span><span class="xp"><i id="hB"></i></span></span></div><div class="chip coin" id="hC">0</div><button class="chip" data-go="more" aria-label="Einstellungen und Anleitung"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
  <h1>Flip<br>Phone</h1><div class="stage" data-v="home"></div>
  <div class="wrap menu">
-  <div class="modes" id="modes"><button data-v="free" aria-pressed="true">Freestyle</button><button data-v="copy" aria-pressed="false">Nachmachen</button><button data-v="duel" aria-pressed="false">Duell</button><button data-v="lern" aria-pressed="false">Üben</button></div>
-  <div class="seg one" id="inp" aria-label="Steuerung"><button data-v="wurf">Handy werfen</button><button data-v="finger">Mit Fingern</button></div>
-  <div class="seg" id="times" aria-label="Spielzeit"></div>
-  <button class="go" id="start">Los geht’s</button>
+  <button class="go play" id="start">Spielen</button>
   <div class="nav">
-   <button data-go="shop"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 9c2 3 4 3 6 3h12c2 0 4 0 6-3"/><circle cx="8.500" cy="17" r="2.600"/><circle cx="19.500" cy="17" r="2.600"/></svg>Werkstatt</button>
+   <button data-go="shop"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 9c2 3 4 3 6 3h12c2 0 4 0 6-3"/><circle cx="8.500" cy="17" r="2.600"/><circle cx="19.500" cy="17" r="2.600"/></svg>Boards</button>
    <button data-go="ort"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round" aria-hidden="true"><path d="M14 25s8.500-7.500 8.500-14a8.500 8.500 0 0 0-17 0C5.500 17.500 14 25 14 25z"/><circle cx="14" cy="11" r="3"/></svg>Orte</button>
    <button data-go="task"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l2.500 2.500L11 5.500M4 19l2.500 2.500L11 16.500M15 8.500h9M15 19.500h9"/></svg>Aufgaben<u id="tN" hidden></u></button>
-   <button data-go="book"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round" aria-hidden="true"><path d="M14 7c-3-2-6.500-2-10-1.500v16C7.500 21 11 21 14 23c3-2 6.500-2 10-1.500v-16C20.500 5 17 5 14 7zM14 7v16"/></svg>Trickbuch</button>
   </div>
  </div>
 </main>
+<div id="pickS" role="dialog" aria-modal="true" aria-labelledby="pkT" hidden><div class="bs"><div class="wrap"><div class="bh"><h2 id="pkT"></h2><button class="x" id="pkB">Zurück</button></div>
+  <div class="mc" id="who"><button data-w="solo"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="9" r="5"/><path d="M4.500 24.500c0-6 4-9 9.500-9s9.500 3 9.500 9"/></svg><span><b>Allein</b><small>Tricks machen, üben oder gegen den Computer</small></span></button><button data-w="freund"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.500" cy="10" r="4.200"/><path d="M2 23.500c0-5 3-7.500 7.500-7.500s7.500 2.500 7.500 7.500"/><circle cx="19.500" cy="8.500" r="3.600"/><path d="M20.500 14.500c3.500.300 5.500 2.700 5.500 7"/></svg><span><b>Mit Freund</b><small>Zu zweit, jeder am eigenen Handy</small></span></button><button data-w="net"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="10.500"/><path d="M3.500 14h21M14 3.500c3.500 3 4.500 6.500 4.500 10.500S17.500 21.500 14 24.500c-3.500-3-4.500-6.500-4.500-10.500S10.500 6.500 14 3.500z"/></svg><span><b>Online</b><small>Gegen einen zufälligen Gegner</small></span></button></div>
+  <div id="solo" hidden><div class="mc" id="modes"><button data-v="free"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3l3.300 7 7.700.900-5.700 5.200 1.600 7.600L14 19.900l-6.900 3.800 1.600-7.600L3 10.900l7.700-.900z"/></svg><span><b>Freestyle</b><small>Mach deine Tricks und sammle Punkte</small></span></button><button data-v="copy"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="10.500"/><circle cx="14" cy="14" r="5.500"/><circle cx="14" cy="14" r="1"/></svg><span><b>Nachmachen</b><small>Das Spiel zeigt einen Trick, du machst ihn nach</small></span></button><button data-v="bot"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="18" height="14" rx="4"/><path d="M14 9V4M10.500 15v1.500M17.500 15v1.500M11 20h6"/></svg><span><b>Gegen Computer</b><small>Ein Duell um Münzen oder Boards</small></span></button><button data-v="lern"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 11L14 5.500 25.500 11 14 16.500zM7 13.500v6c3.500 3 10.500 3 14 0v-6"/></svg><span><b>Üben</b><small>Schritt für Schritt, ohne Zeitdruck</small></span></button></div>
+  <div class="seg inp"><button data-v="finger">Mit Fingern</button><button data-v="wurf">Handy werfen</button></div></div>
+ </div></div></div>
 <section class="scr" id="play">
  <div class="wrap hud"><div><small id="lS">Punkte</small><span id="score">0</span></div><div style="text-align:right"><small id="lT">Zeit</small><span id="time">1:00</span></div></div>
  <div class="bar"><i id="barI"></i></div>
@@ -114,12 +114,12 @@ input[type=text]{font:700 20px Roboto,sans-serif;width:100%;min-height:52px;bord
  <div class="sheet"><div class="wrap"><div class="gain"><div>Münzen<b class="coin" id="rC">0</b></div><div>Erfahrung<b id="rX">0</b></div></div><div class="lvbox" id="rLv"></div><div id="rT"></div>
  <div class="two"><button class="go" id="again">Nochmal</button><button class="x" data-go="home">Menü</button></div><h2>Deine Tricks</h2><div id="rL"></div></div></div>
 </section>
-<section class="scr page" id="duel"><header><div class="wrap"><h1>Duell</h1><button class="x" data-go="home">Zurück</button></div></header><div class="wrap">
+<section class="scr page" id="duel" data-w="net"><header><div class="wrap"><h1 id="dW">Online</h1><button class="x" data-go="home">Zurück</button></div></header><div class="wrap">
  <div class="elo"><div><small id="dN"></small><b id="dE">1000</b><small id="dS"></small></div><button class="x" id="dR">Neuer Name</button></div>
+ <div class="seg inp" style="margin-bottom:12px;color:#fff"><button data-v="finger">Mit Fingern</button><button data-v="wurf">Handy werfen</button></div>
  <div class="kinds" id="dK"><button data-v="elo"><b>Elo-Duell</b><span>1 Minute. Gewinner +50 Münzen, Verlierer −50. Elo steigt oder fällt.</span></button><button data-v="board"><b>Board-Duell</b><span>3 Minuten. Wer gewinnt, bekommt das Board des anderen.</span></button></div>
  <div id="dB"></div>
- <button class="go" data-m="bot">Gegen Computer</button><button class="go alt" data-m="net">Online-Gegner suchen</button>
- <div class="two"><button class="x" data-m="host">Freund einladen</button><button class="x" data-m="room">Code eingeben</button></div>
+ <button class="go" data-m="bot">Los geht’s</button><button class="go" data-m="net">Gegner suchen</button><button class="go" data-m="host">Freund einladen</button><button class="go alt" data-m="room">Code eingeben</button>
  <div id="dC" hidden><input type="text" id="dI" maxlength="4" placeholder="Code" autocomplete="off" autocapitalize="characters" aria-label="Duell-Code"><button class="go" id="dJ">Beitreten</button></div>
  <p id="dM" role="status"></p><h2 id="dH" hidden>Online-Rangliste</h2><div id="dT"></div><br></div></section>
 <section class="scr" id="wait"><div class="wrap hd" style="text-align:center;padding-top:24px"><h1 id="wT">Suche Gegner…</h1><p id="wS"></p><b id="wC"></b></div><div class="stage" data-v="rs"></div><div class="wrap" style="padding-bottom:16px"><button class="go" id="wX">Abbrechen</button></div></section>
@@ -134,17 +134,19 @@ input[type=text]{font:700 20px Roboto,sans-serif;width:100%;min-height:52px;bord
 </section>
 <section class="scr page" id="task"><header><div class="wrap"><h1>Aufgaben</h1><button class="x" data-go="home">Zurück</button></div></header><div class="wrap"><p id="tS" style="margin-top:14px"></p><div id="tL"></div><p style="margin-top:14px">Um Mitternacht gibt es drei neue. Die Münzen bekommst du automatisch nach der Runde.</p></div></section>
 <section class="scr page" id="book"><header><div class="wrap"><h1>Trickbuch</h1><button class="x" data-go="home">Zurück</button></div></header><div class="wrap"><p style="margin-top:14px" id="bk"></p><div id="bL"></div><h2>Was das Handy nicht messen kann</h2><p>Der Sensor spürt nur, wie sich das Handy dreht. Grinds, Slides, Grabs, Footplants und Drehungen deines Körpers sieht er nicht. Ein Bigspin zählt deshalb als 360 Pop Shove-it.</p><br></div></section>
-<section class="scr page" id="more"><header><div class="wrap"><h1>Anleitung</h1><button class="x" data-go="home">Zurück</button></div></header><div class="wrap">
+<section class="scr page" id="more"><header><div class="wrap"><h1>Menü</h1><button class="x" data-go="home">Zurück</button></div></header><div class="wrap">
  <div class="warn"><b>Wirf über Bett oder Sofa.</b> Nimm eine Hülle, wirf nur 20 bis 40 cm hoch und halte Abstand zu anderen. Höhe bringt keine Punkte. Fällt das Handy runter, trägst du das Risiko selbst.</div>
+ <button class="x" data-go="book" style="width:100%;margin-top:14px">Trickbuch öffnen</button>
+ <h2>Einstellungen</h2><div id="opts"></div><h3 style="margin:14px 0 7px">Spielzeit im Freestyle und beim Nachmachen</h3><div class="seg" id="times" style="color:#fff"></div>
  <h2>So wirfst du</h2><ol><li>Halte das Handy flach, Display nach oben. Die Oberkante ist die Nose und zeigt von dir weg.</li><li>Halte es einen Moment ruhig.</li><li>Wirf es leicht hoch und gib ihm dabei die Drehung mit.</li><li>Fang es. Das Spiel sagt dir, welcher Trick es war.</li></ol>
  <h2>Die drei Drehungen</h2><ol><li>Rollen um die lange Achse: Kickflip oder Heelflip.</li><li>Flach drehen wie eine Scheibe: Shove-it.</li><li>Längs überschlagen: Impossible oder Dolphin Flip.</li></ol><p>Rollen und Drehen zusammen ergibt die Kombis, zum Beispiel den 360 Flip.</p>
- <h2>Mit Fingern spielen</h2><p>Deine zwei Finger sind deine zwei Füße. Erst arbeitet der hintere, dann der vordere, wie beim echten Ollie. Unter „Üben“ zeigt dir das Spiel jeden Trick vor.</p><ol><li><span class="st"><i>1</i></span><b>Hinten antippen:</b> Das Board springt ab.</li><li><span class="st"><i class="v">2</i></span><b>Vorn nach oben schieben:</b> Ollie.</li><li><span class="st"><i class="v">2</i></span><b>Vorn zur Seite wischen:</b> ein Flip pro Wisch.</li><li><span class="st"><i>1</i></span><b>Hinten zur Seite wischen:</b> Shove-it. Kurz sind 180°, weit sind 360°.</li><li><b>Beides zusammen</b> ergibt Tricks wie den 360 Flip.</li><li><b>Nach unten:</b> hinten Impossible, vorn Dolphin Flip.</li></ol><p>Du hast gut eine Sekunde, bis das Board landet. Caspers gibt es nur beim Werfen.</p>
+ <h2>Mit Fingern spielen</h2><p>Deine zwei Finger sind deine zwei Füße. Erst arbeitet der hintere, dann der vordere, wie beim echten Ollie. Unter „Spielen“, „Allein“, „Üben“ zeigt dir das Spiel jeden Trick vor.</p><ol><li><span class="st"><i>1</i></span><b>Hinten antippen:</b> Das Board springt ab.</li><li><span class="st"><i class="v">2</i></span><b>Vorn nach oben schieben:</b> Ollie.</li><li><span class="st"><i class="v">2</i></span><b>Vorn zur Seite wischen:</b> ein Flip pro Wisch.</li><li><span class="st"><i>1</i></span><b>Hinten zur Seite wischen:</b> Shove-it. Kurz sind 180°, weit sind 360°.</li><li><b>Beides zusammen</b> ergibt Tricks wie den 360 Flip.</li><li><b>Nach unten:</b> hinten Impossible, vorn Dolphin Flip.</li></ol><p>Du hast gut eine Sekunde, bis das Board landet. Caspers gibt es nur beim Werfen.</p>
  <h2>Kombos</h2><p>Lande verschiedene Tricks direkt hintereinander, bevor der rote Balken abläuft. Jeder weitere Trick zählt mehr, bis zu doppelt, und bringt 5 bis 20 Extra-Münzen. Dazu wächst eine Melodie, ab fünf Tricks ist sie komplett. Derselbe Trick nochmal oder eine zu lange Pause beendet die Kombo. Das gilt auch in Duellen.</p>
  <h2>Supersprung</h2><p>Jeder Trick füllt die Sprühdose links, schwere und saubere Tricks und Kombos schneller. Ist sie voll, tippst du sie an: Das Board fliegt dreimal so hoch und bleibt gut vier Sekunden in der Luft. Wische dort einen Trick nach dem anderen, ohne neu abzuspringen. Alle zählen anderthalbfach.</p><p>Beim Werfen bilden die nächsten drei Würfe zusammen den Supersprung. Das Board schwebt auf dem Bildschirm mit jedem Wurf höher, und du hörst es steigen. <b>Wirf dabei nie höher als sonst</b>, das bringt keine Punkte.</p>
  <h2>Super-Kombo</h2><p>Oben rechts siehst du im Freestyle und in Duellen einen Trick als Bild. Lande genau diesen Trick, dann kommt das nächste Bild. Nach zehn Bildern hast du die Super-Kombo: 3.000 Punkte und 100 Münzen extra. Andere Tricks dazwischen sind erlaubt, dein Fortschritt bleibt bis zum Ende der Runde. Im Duell haben beide dieselbe Reihenfolge.</p>
  <h2>Duelle</h2><p>Im Elo-Duell geht es um deine Wertung und 50 Münzen. Im Board-Duell setzt ihr beide ein Board ein. Dein Stammboard ist immer sicher. Gegen Fremde kannst du nur Boards ohne eigenes Bild und ohne Schriftzug einsetzen.</p><h2>Punkte, Level und Münzen</h2><p>Schwere und saubere Tricks zählen mehr. Wiederholst du im Freestyle denselben Trick, sinkt sein Wert auf 80, 60 und dann 40 %. Punkte werden zu Erfahrung und Münzen. Mit Leveln öffnest du neue Orte, mit Münzen kaufst du Teile für dein Board.</p><p>Nollie: Halte vor dem Wurf die Nose deutlich nach unten. Das gibt im Freestyle 20 % extra.</p>
  <h2>Tippsperre</h2><p>Beim Fangen berührst du oft das Display. Im Spiel reagieren die Knöpfe deshalb nur, wenn du sie gedrückt hältst.</p>
- <h2>Einstellungen</h2><div id="opts"></div><h2>Online-Server</h2><p>Ist schon eingerichtet. Lass das Feld leer, außer du nutzt einen eigenen Server.</p><input type="text" id="srv" inputmode="url" autocomplete="off" aria-label="Server-Adresse" placeholder="https://"><p id="srvM" role="status" style="margin-top:8px"></p><h2>Sensor</h2><p id="sens">Noch kein Signal.</p><br></div></section>
+ <h2>Online-Server</h2><p>Ist schon eingerichtet. Lass das Feld leer, außer du nutzt einen eigenen Server.</p><input type="text" id="srv" inputmode="url" autocomplete="off" aria-label="Server-Adresse" placeholder="https://"><p id="srvM" role="status" style="margin-top:8px"></p><h2>Sensor</h2><p id="sens">Noch kein Signal.</p><br></div></section>
 <section class="scr page" id="nos"><header><div class="wrap"><h1>Kein Sensor</h1><button class="x" data-go="home">Zurück</button></div></header><div class="wrap"><p style="margin-top:16px" id="nosT"></p><button class="go" id="useF">Mit Fingern spielen</button><p style="margin-top:12px">Du steuerst das Board auf dem Bildschirm. Es gibt dieselben Tricks, Level und Münzen.</p><button class="x" id="trySim" style="width:100%">Nur Testwürfe ansehen</button><p style="margin-top:12px">Testwürfe bringen keine Münzen und keine Rekorde.</p></div></section>
 <div id="show" role="dialog" aria-label="Trick ansehen"><div class="wrap"><h2 id="sN"></h2><p id="sH"></p></div><div class="stage" data-v="play"></div><div class="wrap"><button class="go" id="sP" style="margin-bottom:8px">Selbst üben</button><button class="x" id="sX" style="width:100%">Schließen</button></div></div>
 <div id="paint" role="dialog" aria-label="Deck bemalen"><div class="wrap ph"><button class="x" id="pU">Rückgängig</button><button class="x" id="pQ" hidden>Drehen</button><button class="x" id="pZ">Lupe</button><button class="x" id="pC">Leeren</button><button class="x" id="pD" style="background:var(--red)">Fertig</button></div><div id="pbox"><canvas id="pcv"></canvas></div><div class="wrap"><div class="tools" id="pT"></div><div class="pal" id="pP"></div><p id="pH" hidden style="margin:10px 0;text-align:center">Verschieb das Bild mit einem Finger. Mit zwei Fingern zoomst und drehst du.</p></div></div><input type="file" id="file" accept="image/*" hidden>
@@ -396,8 +398,8 @@ const RN=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const PATS={
  stripe:{n:'Streifen',p:0,f(g,W,H,a,b,c){for(let i=0;i<9;i++){g.fillStyle=[b,c,a][i%3];g.save();g.translate(W/2,H/2);g.rotate(-.5);g.fillRect(-W*2,-H*.32+i*H*.075,W*4,H*.045);g.restore()}}},
  graf:{n:'Graffiti',p:0,f(g,W,H,a,b,c){const r=RN(23),K=[b,c,'#ff5fa2','#37e0ff'];
-  for(let i=0;i<11;i++){const x=W*r(),y=H*(i+.5)/11,R=70+r()*110;g.fillStyle=K[i%4];for(let k=0;k<12;k++){const t=k/12*6.283;g.beginPath();g.arc(x+Math.cos(t)*R*.6,y+Math.sin(t)*R*.6,R*(.35+r()*.3),0,7);g.fill()}for(let k=0;k<22;k++){const t=r()*6.283,q=R*(1.05+r()*.7);g.beginPath();g.arc(x+Math.cos(t)*q,y+Math.sin(t)*q,2+r()*9,0,7);g.fill()}for(let k=0;k<3;k++){const dx=x+(r()-.5)*R*1.3,l=R+r()*130;g.fillRect(dx-6,y,12,l);g.beginPath();g.arc(dx,y+l,6,0,7);g.fill()}}
-  g.save();g.translate(W/2,H/2);g.rotate(-Math.PI/2-.05);g.font='400 330px Wet,"Deck Head",sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';for(const[o,l,s]of[[14,64,'#0a2233'],[0,40,'#ffffff'],[0,20,'#0a2233']]){g.lineWidth=l;g.strokeStyle=s;g.strokeText('FLIP IT',0,o)}g.fillStyle=c;g.fillText('FLIP IT',0,0);g.restore();g.fillStyle='#ffffff';crown(g,W*.5,H*.14,W*.17);star(g,W*.5,H*.87,W*.17,5,.45)}},
+  for(let i=0;i<11;i++){const x=W*r(),y=H*(i+.5)/11,R=70+r()*110;g.fillStyle=K[i%4];for(let k=0;k<12;k++){const t=k/12*6.283;g.beginPath();g.arc(x+Math.cos(t)*R*.6,y+Math.sin(t)*R*.6,R*(.35+r()*.3),0,7);g.fill()}for(let k=0;k<22;k++){const t=r()*6.283,q=R*(1.05+r()*.7);g.beginPath();g.arc(x+Math.cos(t)*q,y+Math.sin(t)*q,2+r()*9,0,7);g.fill()}}
+  g.save();g.translate(W/2,H/2);g.rotate(-Math.PI/2-.05);g.font='400 300px "Titan One","Deck Head",sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';for(const[o,l,s]of[[14,64,'#0a2233'],[0,40,'#ffffff'],[0,20,'#0a2233']]){g.lineWidth=l;g.strokeStyle=s;g.strokeText('FLIP IT',0,o)}g.fillStyle=c;g.fillText('FLIP IT',0,0);g.restore();g.fillStyle='#ffffff';crown(g,W*.5,H*.14,W*.17);star(g,W*.5,H*.87,W*.17,5,.45)}},
  check:{n:'Karo',p:150,f(g,W,H,a,b){const s=W/6;g.fillStyle=b;for(let i=0;i<6;i++)for(let j=0;j<H/s;j++)if((i+j)%2)g.fillRect(i*s,j*s,s,s)}},
  waves:{n:'Wellen',p:250,f(g,W,H,a,b,c){for(let k=0;k<8;k++){g.fillStyle=[b,c,a,'#ffffff'][k%4];g.beginPath();const y=H*(.12+k*.12);g.moveTo(0,y);for(let x=0;x<=W;x+=8)g.lineTo(x,y+Math.sin(x/W*6.28+k)*H*.028);g.lineTo(W,H);g.lineTo(0,H);g.fill()}}},
  sun:{n:'Retro-Sonne',p:300,f(g,W,H,a,b,c){const y=H*.44;g.save();g.beginPath();g.arc(W/2,y,W*.4,0,7);g.clip();const q=g.createLinearGradient(0,y-W*.4,0,y+W*.4);q.addColorStop(0,c);q.addColorStop(1,b);g.fillStyle=q;g.fillRect(0,0,W,H);g.fillStyle=a;for(let i=0;i<6;i++)g.fillRect(0,y+i*W*.07,W,4+i*5);g.restore();g.fillStyle=b;for(let i=0;i<7;i++)g.fillRect(W*.08,H*.62+i*i*9+i*22,W*.84,6+i*3)}},
@@ -692,7 +694,7 @@ const tl=t=>.75+Math.max(Math.abs(t.f),Math.abs(t.s),Math.abs(t.p))/850;
 function trickAt(t,x){const len=tl(t),u=clamp((x-.3)/len,0,1),moon=placeId=='mond'?1.25:1;let q=poseOf(t,u);const pop=x<.3?Math.sin(clamp(x/.3,0,1)*Math.PI)*.13:0;if(pop)q=qm(q,qv([1,0,0],-pop*.0+pop));return{q,z:ZR+pop*.4+1.25*moon*4*u*(1-u),done:u>=1,u}}
 function burst(cols,n,pow){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=(.5+Math.random())*pow;parts.push({p:[Math.cos(a)*.5,Math.sin(a)*1.2,.15],v:[Math.cos(a)*s,Math.sin(a)*s,1.2+Math.random()*2.6*pow],c:GL3.hex(cols[i%cols.length]),a:1,s:.09+Math.random()*.1,l:1.1+Math.random()*.7})}}
 const dust=()=>{for(let i=0;i<26;i++){const a=Math.random()*6.28,s=.6+Math.random()*1.6;parts.push({p:[Math.cos(a)*.6,Math.sin(a)*1.3,.06],v:[Math.cos(a)*s,Math.sin(a)*s,.25+Math.random()*.5],c:[.93,.92,.88],a:.5,s:.3+Math.random()*.35,l:.5+Math.random()*.35,d:1})}};
-const VIEW={home:{pit:.2,yaw:.4,w:4.1,h:3.1,z:.7},play:{pit:.56,yaw:0,w:4.5,h:3.9,z:.75},fing:{pit:1.02,yaw:0,w:3.1,h:4,z:.6},rs:{pit:.22,yaw:.6,w:4,h:2.6,z:.8},shop:{pit:.12,yaw:0,w:2.2,h:3.75,z:1.85},ort:{pit:.17,yaw:.3,w:5,h:4,z:1.1}};
+const VIEW={home:{pit:.2,yaw:.4,w:3.3,h:2.75,z:.8},play:{pit:.56,yaw:0,w:4.5,h:3.9,z:.75},fing:{pit:1.02,yaw:0,w:3.1,h:4,z:.6},rs:{pit:.22,yaw:.6,w:4,h:2.6,z:.8},shop:{pit:.12,yaw:0,w:2.2,h:3.75,z:1.85},ort:{pit:.17,yaw:.3,w:5,h:4,z:1.1}};
 let fl=[0,0,0],spin=0,spinV=.35,drag=null;
 function stageEl(){return $('show').classList.contains('on')?$('show').querySelector('.stage'):$(cur).querySelector('.stage')}
 /* ---------- Fingeranleitung über dem Board ---------- */
@@ -730,8 +732,8 @@ const addFx=(o,delay=0)=>{if(fxs.length<260)fxs.push({t0:performance.now()+delay
 function twinkle(n){const e=$('name').getBoundingClientRect(),w=Math.min(e.width,300),x=innerWidth/2,y=e.top+e.height/2;
   for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.5;addFx({k:'tw',x:x+Math.cos(a)*w*(.42+Math.random()*.14),y:y+Math.sin(a)*(e.height*.45+Math.random()*16),r:9+Math.random()*13,c:SPARK[i%3?0:1],d:360+Math.random()*260},Math.random()*260)}}
 function starburst(x,y,n,pow,delay=0,cols=SPARK){for(let i=0;i<n;i++){const a=(i+Math.random()*.7)/n*6.283,v=pow*(.45+Math.random()*.75);addFx({k:'st',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,r:7+Math.random()*13*Math.min(1.5,pow/420),c:cols[i%cols.length],w:(Math.random()-.5)*11,d:750+Math.random()*450},delay)}}
-/* gesprühter Farbklecks, dessen Farbe herunterläuft */
-function paint(x,y,r,c,delay=0){const b=[],dr=[];for(let i=0;i<9;i++){const a=i/9*6.283;b.push([Math.cos(a)*r*.6,Math.sin(a)*r*.6,r*(.3+Math.random()*.3)])}for(let i=0;i<16;i++){const a=Math.random()*6.283,q=r*(1.05+Math.random()*.8);b.push([Math.cos(a)*q,Math.sin(a)*q,1.5+Math.random()*4.5])}for(let i=0;i<3;i++)dr.push([(Math.random()-.5)*r*1.2,r*(.9+Math.random()*1.4)]);addFx({k:'blob',x,y,r,c,b,dr,d:950},delay)}
+/* gesprühter Farbklecks */
+function paint(x,y,r,c,delay=0){const b=[];for(let i=0;i<9;i++){const a=i/9*6.283;b.push([Math.cos(a)*r*.6,Math.sin(a)*r*.6,r*(.3+Math.random()*.3)])}for(let i=0;i<16;i++){const a=Math.random()*6.283,q=r*(1.05+Math.random()*.8);b.push([Math.cos(a)*q,Math.sin(a)*q,1.5+Math.random()*4.5])}addFx({k:'blob',x,y,r,c,b,d:950},delay)}
 /* Fahrtwind: Streifen rauschen nach unten, solange das Board steigt */
 function streaks(n,ms){if(calm)n>>=2;for(let i=0;i<n;i++)addFx({k:'ln',x:Math.random()*innerWidth,y:-120,v:innerHeight*(1.5+Math.random()*1.2),l:60+Math.random()*110,w:2+Math.random()*4,c:SPARK[i%4?1:3],d:900},Math.random()*ms)}
 function hypeText(s,y,size,delay=0){addFx({k:'tx',s,x:innerWidth/2,y,r:size,d:900},delay)}
@@ -749,11 +751,11 @@ function drawFx(){const T=performance.now();fxs=fxs.filter(f=>T-f.t0<f.d);
   for(const f of fxs){const t=T-f.t0;if(t<0)continue;const u=t/f.d,s=t/1000;og.fillStyle=og.strokeStyle=f.c||'#fff';
     if(f.k=='tw'){og.globalAlpha=1;star(og,f.x,f.y,f.r*Math.sin(Math.PI*u),4,.2)}
     else if(f.k=='st'){og.globalAlpha=Math.min(1,(1-u)*2);star(og,f.x+f.vx*s*(1-.35*u),f.y+f.vy*s*(1-.35*u)+260*s*s,f.r*(1-.35*u),5,.45,f.w*s)}
-    else if(f.k=='blob'){og.globalAlpha=Math.min(.9,(1-u)*3);const z=Math.min(1,u*7);og.beginPath();for(const[x,y,r]of[[0,0,f.r*.7],...f.b]){og.moveTo(f.x+x*z+r*z,f.y+y*z);og.arc(f.x+x*z,f.y+y*z,r*z,0,7)}for(const[x,l]of f.dr){const q=l*Math.min(1,u*1.6);og.roundRect(f.x+x-3.5,f.y,7,q,3.5)}og.fill()}
+    else if(f.k=='blob'){og.globalAlpha=Math.min(.9,(1-u)*3);const z=Math.min(1,u*7);og.beginPath();for(const[x,y,r]of[[0,0,f.r*.7],...f.b]){og.moveTo(f.x+x*z+r*z,f.y+y*z);og.arc(f.x+x*z,f.y+y*z,r*z,0,7)}og.fill()}
     else if(f.k=='ln'){og.globalAlpha=.55;og.lineWidth=f.w;og.lineCap='round';const y=f.y+f.v*s;og.beginPath();og.moveTo(f.x,y);og.lineTo(f.x,y+f.l);og.stroke()}
     else if(f.k=='ring'){og.globalAlpha=(1-u)*.85;og.lineWidth=14*(1-u)+1;og.beginPath();og.arc(f.x,f.y,f.r*(1-(1-u)**3)+10,0,7);og.stroke()}
     else if(f.k=='ray'){og.globalAlpha=f.a*Math.sin(Math.PI*Math.min(1,u*1.15));og.fillStyle='#fff3b0';og.beginPath();for(let i=0;i<f.n;i++){const a=i/f.n*6.283+s*.7,b=a+3.1416/f.n;og.moveTo(f.x,f.y);og.lineTo(f.x+Math.cos(a)*f.r,f.y+Math.sin(a)*f.r);og.lineTo(f.x+Math.cos(b)*f.r,f.y+Math.sin(b)*f.r)}og.fill()}
-    else{const z=u<.18?.4+u/.18*.8:1.2-.2*Math.min(1,(u-.18)/.12);og.save();og.translate(f.x,f.y-u*16);og.rotate(-.09);og.font=`400 ${f.r}px Wet,"Deck Head",sans-serif`;og.textAlign='center';og.textBaseline='middle';const q=z*Math.min(1,(innerWidth-36)/og.measureText(f.s).width/1.1);og.scale(q,q);og.globalAlpha=Math.min(1,(1-u)*3);og.lineJoin='round';og.lineWidth=20;og.strokeStyle='#0a2233';og.strokeText(f.s,3,7);og.lineWidth=12;og.strokeStyle='#fff';og.strokeText(f.s,0,0);og.lineWidth=5;og.strokeStyle='#e8352a';og.strokeText(f.s,0,0);og.fillStyle='#ffd23f';og.fillText(f.s,0,0);og.restore()}}}
+    else{const z=u<.18?.4+u/.18*.8:1.2-.2*Math.min(1,(u-.18)/.12);og.save();og.translate(f.x,f.y-u*16);og.rotate(-.09);og.font=`400 ${f.r}px "Titan One","Deck Head",sans-serif`;og.textAlign='center';og.textBaseline='middle';const q=z*Math.min(1,(innerWidth-36)/og.measureText(f.s).width/1.1);og.scale(q,q);og.globalAlpha=Math.min(1,(1-u)*3);og.lineJoin='round';og.lineWidth=20;og.strokeStyle='#0a2233';og.strokeText(f.s,3,7);og.lineWidth=12;og.strokeStyle='#fff';og.strokeText(f.s,0,0);og.lineWidth=5;og.strokeStyle='#6a3fd0';og.strokeText(f.s,0,0);og.fillStyle='#ffd23f';og.fillText(f.s,0,0);og.restore()}}}
 /* Trick als kleines Bild: mit Fingern die zwei Schritte, beim Werfen die Drehrichtungen */
 function trickPic(cv,t){
   const old=og,g=og=cv.getContext('2d');g.setTransform(3,0,0,3,0,0);g.clearRect(0,0,70,78);g.globalAlpha=1;g.fillStyle='#1c242b';g.strokeStyle='#8fa5b2';g.lineWidth=1.5;g.beginPath();g.roundRect(26,5,18,68,9);g.fill();g.stroke();g.fillStyle='#e8352a';g.beginPath();g.roundRect(27,6,16,13,[8,8,2,2]);g.fill();
@@ -770,7 +772,7 @@ let lastT=0,fr=0,ft=0;
 function render(T){
   const rd=T-lastT,dt=Math.min(.05,rd/1000||.016);lastT=T;if(rd<200&&R){ft+=rd;if(++fr==80){if(ft/fr>27&&(R.q||1)>.5)R.q=(R.q||1)*.75;fr=ft=0}} // langsame Handys: weniger Pixel
 const el=stageEl();if(!R||!bm||!el)return;needEnv();let demo=null,zones=false;
-  const r=el.getBoundingClientRect(),H=innerHeight,W=innerWidth,V=VIEW[el.dataset.v=='play'&&(fing()&&!sim||fg.st=='air')?'fing':el.dataset.v],ppu=Math.min(r.width/V.w,r.height/V.h);if(ppu<=0)return;
+  const r=el.getBoundingClientRect(),H=innerHeight,W=innerWidth,V=VIEW[el.dataset.v=='play'&&(fing()&&!sim||fg.st=='air')?'fing':el.dataset.v],ppu=Math.min(r.width/V.w,r.height/(V==VIEW.fing&&r.height<340?4.7:V.h));if(ppu<=0)return;
   const dist=8.4,fov=Math.min(1.45,2*Math.atan(H/(2*dist*ppu))),shift=1-2*(r.top+r.height/2)/H;
   let q=[1,0,0,0],z=ZR,over=[],a=T/1000,yaw=V.yaw,pit=V.pit,name=el.dataset.v;
   geo={W,cy:r.top+r.height/2,K:H/2/Math.tan(fov/2),pit,z:V.z};if(name=='play'){fg.W=Math.min(W,480);fg.mid=proj([0,-.1,.45])[1]}
@@ -843,7 +845,7 @@ async function ensureSensor(){
 }
 
 /* ---------- Bildschirme ---------- */
-let cur='home',mode='free',mins=1,G=null,showT=null,showAt=0;
+let cur='home',mode=['copy','lern'].includes(mem.mode)?mem.mode:'free',mins=[2,3].includes(mem.mins)?mem.mins:1,G=null,showT=null,showAt=0;
 function go(id){
   if(cur=='shop'&&id!='shop'){keepBoard();board={...mem.board};dress()}
   if(cur=='ort'&&id!='ort'){placeId=mem.place}
@@ -852,12 +854,23 @@ function go(id){
 const keepBoard=()=>{const b={...board};for(const k in KIND)if(!owns(k,b[k]))b[k]=mem.board[k];mem.board=b;save()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur=='shop')keepBoard()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
-window.appBack=()=>{if($('paint').classList.contains('on'))$('pD').click();else if($('show').classList.contains('on'))$('show').classList.remove('on');else if(cur=='wait')$('wX').click();else if(cur!='play'&&cur!='home')go('home')};
-function home(){const v=level();$('hL').textContent=v.l;$('hX').textContent=`${nf(v.x)} / ${nf(v.n)} XP`;$('hB').style.width=v.x/v.n*100+'%';$('hC').textContent=nf(mem.coins);const o=today().t.filter(q=>q.n<TASKS[q.id].g).length;$('tN').hidden=!o;$('tN').textContent=o;times();inpUI()}
+window.appBack=()=>{if($('paint').classList.contains('on'))$('pD').click();else if($('show').classList.contains('on'))$('show').classList.remove('on');else if(!$('pickS').hidden)pickBack();else if(cur=='wait')$('wX').click();else if(cur!='play'&&cur!='home')go('home')};
+function home(){const v=level();$('hL').textContent=v.l;$('hX').textContent=`${nf(v.x)} / ${nf(v.n)} XP`;$('hB').style.width=v.x/v.n*100+'%';$('hC').textContent=nf(mem.coins);const o=today().t.filter(q=>q.n<TASKS[q.id].g).length;$('tN').hidden=!o;$('tN').textContent=o;pickUI()}
 function times(){$('times').innerHTML=[1,2,3].map(n=>`<button data-n="${n}" aria-pressed="${n==mins}">${n} Min<small>${mem.best[mk()+n]?'Rekord '+nf(mem.best[mk()+n]):'Kein Rekord'}</small></button>`).join('')}
-const inpUI=()=>{for(const c of $('inp').children)c.setAttribute('aria-pressed',c.dataset.v==(mem.inp||'wurf'))};$('inp').onclick=e=>{const b=e.target.closest('button');if(b){mem.inp=b.dataset.v;save();inpUI();times()}};
-$('times').onclick=e=>{const b=e.target.closest('button');if(b){mins=+b.dataset.n;times()}};
-$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.v;for(const c of $('modes').children)c.setAttribute('aria-pressed',c==b);$('times').hidden=mode=='duel'||mode=='lern';times()};
+const inpUI=()=>document.querySelectorAll('.inp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==(mem.inp||'wurf')));
+for(const s of document.querySelectorAll('.inp'))s.onclick=e=>{const b=e.target.closest('button');if(b){mem.inp=b.dataset.v;save();pickUI();if(cur=='duel')duelUI()}};
+/* Spielen: erst mit wem, dann (nur allein) was. Ein Tipp auf eine Karte geht direkt weiter. */
+let duelW='net';
+const pickUI=()=>{inpUI();times()};
+function pickShow(step){$('pickS').hidden=!step;if(!step){$('start').focus({preventScroll:true});return}
+  const solo=step=='solo';$('who').hidden=solo;$('solo').hidden=!solo;$('pkT').textContent=solo?'Was machst du?':'Mit wem spielst du?';$('pickS').querySelector(solo?'#modes button':'#who button').focus({preventScroll:true})}
+const pickBack=()=>pickShow($('solo').hidden?null:'who');
+function duelGo(w){duelW=w;$('duel').dataset.w=w;$('dW').textContent={bot:'Gegen Computer',freund:'Mit Freund',net:'Online'}[w];$('dM').textContent='';delete $('dM').dataset.k;go('duel')}
+$('pkB').onclick=pickBack;$('pickS').onclick=e=>{if(e.target==$('pickS'))pickShow(null)};
+$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w=='solo')pickShow('solo');else{pickShow(null);duelGo(b.dataset.w)}};
+$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;pickShow(null);if(b.dataset.v=='bot'){duelGo('bot');return}mem.mode=mode=b.dataset.v;save();start()};
+$('home').querySelector('.stage').onclick=()=>go('shop');
+$('times').onclick=e=>{const b=e.target.closest('button');if(b){mem.mins=mins=+b.dataset.n;save();times()}};
 function tasks(){const d=today();$('tS').textContent=mem.streak&&(mem.last==d.d)?`Serie: ${mem.streak} ${mem.streak==1?'Tag':'Tage'} in Folge gespielt.`:'Spiele heute eine Runde für deinen Serien-Bonus.';
   $('tL').innerHTML=d.t.map(q=>{const T=TASKS[q.id],ok=q.n>=T.g;return`<div class="row"><i class="ck ${ok?'y':''}">${ok?'✓':''}</i><span><b>${T.t}</b><small>${nf(q.n)} von ${nf(T.g)}</small><span class="pg"><i style="width:${q.n/T.g*100}%"></i></span></span><em class="coin">${T.c}</em></div>`}).join('')}
 function book(){
@@ -936,10 +949,10 @@ async function start(){
   if(mode=='lern'||fing()&&!mem.lf){if(await ready())run(null,lessons());return} // erstes Mal mit Fingern: zuerst zeigen
   if(fing()){sim=false;run();return}
   if(!mem.seen){mem.seen=true;save();go('more');return}
-  $('start').textContent='Sensor wird geprüft…';const ok=await ensureSensor();$('start').textContent='Los geht’s';
+  $('start').textContent='Sensor wird geprüft…';const ok=await ensureSensor();$('start').textContent='Spielen';
   if(!ok){$('nosT').textContent=sensor=='nogyro'?'Dieses Gerät hat keinen Drehsensor (Gyroskop). Ohne ihn lassen sich Tricks nicht erkennen.':window.claude?.use?'Hier kommen keine Bewegungsdaten an. In der Claude-App ist der Sensor gesperrt. Nimm die installierte App oder öffne den Link in Chrome auf dem Handy.':!isSecureContext?'Der Browser sperrt den Sensor, weil die Seite nicht über https läuft. Nimm die Android-App.':'Es kommen keine Bewegungsdaten an. Prüfe, ob „Bewegungssensoren“ für diese Seite erlaubt ist.';go('nos');return}
   sim=false;run()}
-$('start').onclick=start;$('again').onclick=()=>lastDuel?go('duel'):sim?run():start();$('useF').onclick=()=>{mem.inp='finger';save();home();go('home');start()};$('trySim').onclick=()=>{audio();sim=true;run()};
+$('start').onclick=()=>{audio();pickShow('who')};$('again').onclick=()=>lastDuel?go('duel'):sim?run():start();$('useF').onclick=()=>{mem.inp='finger';save();home();go('home');start()};$('trySim').onclick=()=>{audio();sim=true;run()};
 let lock;
 /* Übungen: vom Ollie bis zur ersten Kombo */
 const lessons=()=>({list:[['0,0'],['1,0'],['-1,0'],['0,1'],['0,-1'],['1,1'],['1,2'],['p2'],['1,0','0,1'],['0,1','-1,0','1,0']].map(l=>l.map(i=>TRICKS.find(t=>t.id==i))),i:-1,back:'home'});
@@ -1048,14 +1061,14 @@ const heldBack=()=>{if(mem.held){mem.boards.push(mem.held.e);mem.held=null;save(
 function takeStake(mid){const i=mem.boards.findIndex(x=>x.id==stake);if(i<0)return;if(mem.cur==stake)pick('stamm');mem.held={mid,e:mem.boards.splice(i,1)[0]};save()}
 function duelUI(){
   if(mem.held&&!mem.held.mid)heldBack();
-  const inp=mem.inp||'wurf',el=netInfo?.elo?.[inp];$('dN').textContent=nameOf(mem.name);$('dE').textContent=el??mem.bot[inp];$('dS').textContent=(el!=null?'Elo online':'Elo gegen Computer')+(inp=='finger'?', mit Fingern':', mit Werfen');
+  inpUI();const inp=mem.inp||'wurf',el=netInfo?.elo?.[inp];$('dN').textContent=nameOf(mem.name);$('dE').textContent=duelW=='bot'?mem.bot[inp]:el??mem.bot[inp];$('dS').textContent=(el!=null&&duelW!='bot'?'Elo online':'Elo gegen Computer')+(inp=='finger'?', mit Fingern':', mit Werfen');
   for(const b of $('dK').children)b.setAttribute('aria-pressed',b.dataset.v==dk);
   const own=mem.boards.filter(b=>b.id!='stamm');if(!own.some(b=>b.id==stake))stake=own[0]?.id||'';
   $('dB').innerHTML=dk!='board'?'':own.length?`<b>Dein Einsatz</b><div class="items">${own.map(e=>`<button class="it" data-s="${e.id}" aria-pressed="${e.id==stake}"><canvas width="88" height="352"></canvas>${rank(worth(e.b))||'Board'}${e.b.art||e.b.nm?'<s>Eigen</s>':''}</button>`).join('')}</div>`:`<div class="warn" style="margin:4px 0 8px">Dein Stammboard ist sicher und kann nicht eingesetzt werden. Bau dir in der Werkstatt unter „Boards“ ein zweites für ${NEWB} Münzen.</div>`;
   own.forEach(e=>{const c=$('dB').querySelector(`[data-s="${e.id}"] canvas`);if(!c)return;drawDeck(c,e.b);if(e.b.art){const i=new Image();i.onload=()=>drawDeck(c,e.b,i);i.src=e.b.art}});
   const on=!!srvUrl();document.querySelectorAll('#duel [data-m]').forEach(b=>b.disabled=(b.dataset.m!='bot'&&!on)||(dk=='board'&&!own.length));$('dC').hidden=true;if(!$('dM').dataset.k)$('dM').textContent=on?'':'Online-Duelle starten, sobald der Server eingerichtet ist. Gegen den Computer geht es sofort.';delete $('dM').dataset.k;
-  if(on)net('hello',{name:mem.name}).then(async r=>{netInfo=r;$('dE').textContent=r.elo[inp]??1000;$('dS').textContent=`Elo online, ${r.w} Siege, ${r.l} Niederlagen`;const p=await net('poll');if(p.st=='idle'&&!G){for(const x of p.box)await applyBox(x);if(mem.held&&mem.held.mid!='bot')heldBack()}
-    const t=await net('top',{inp});$('dH').hidden=!t.top.length;$('dT').innerHTML=t.top.map((x,i)=>`<div class="row ${x.me?'me':''}"><em>${i+1}</em><span><b>${esc(x.name)}</b><small>${+x.w} Siege</small></span><em>${+x.elo}</em></div>`).join('')}).catch(e=>dMsg(e.message))}
+  if(on)net('hello',{name:mem.name}).then(async r=>{netInfo=r;if(duelW!='bot'){$('dE').textContent=r.elo[inp]??1000;$('dS').textContent=`Elo online, ${r.w} Siege, ${r.l} Niederlagen`}const p=await net('poll');if(p.st=='idle'&&!G){for(const x of p.box)await applyBox(x);if(mem.held&&mem.held.mid!='bot')heldBack()}
+    const t=await net('top',{inp});$('dH').hidden=!t.top.length;$('dT').innerHTML=t.top.map((x,i)=>`<div class="row ${x.me?'me':''}"><em>${i+1}</em><span><b>${esc(x.name)}</b><small>${+x.w} Siege</small></span><em>${+x.elo}</em></div>`).join('')}).catch(e=>{if(duelW!='bot')dMsg(e.message)})}
 const dMsg=m=>{$('dM').textContent=m;$('dM').dataset.k=1};
 $('dK').onclick=e=>{const b=e.target.closest('button');if(b){dk=b.dataset.v;duelUI()}};$('dB').onclick=e=>{const b=e.target.closest('[data-s]');if(b){stake=b.dataset.s;keep('#dB .items',duelUI)}};
 $('dR').onclick=()=>{mem.name=Math.random()*12960|0;save();duelUI()};
@@ -1072,7 +1085,7 @@ async function settleDuel(g){
     d.msg=await boardResult(d.type,d.r,o.board)}
   else{$('name').textContent='Zeit!';$('how').textContent='Warte auf das Ergebnis…';let x=null;for(let i=0;i<24&&!x;i++){try{const p=await net('poll',{end:true});x=(p.box||[]).find(b=>b.mid==d.mid);if(x)break;if(p.opp){d.opp.score=p.opp.score;vs()}}catch{}await wait(500)}
     if(x){g.score=x.score;d.opp.score=x.opp.score;d.r=x.r;d.elo=x.elo;d.de=x.de;d.coins=x.coins<0?-Math.min(50,mem.coins):x.coins;d.msg=await applyBox(x,true)}
-    else{d.r=null;d.elo=netInfo?.elo?.[g.inp||'wurf']??1000;d.de=0;d.coins=0;d.msg='Öffne später „Duell“, dann wird das Ergebnis nachgetragen.'}}
+    else{d.r=null;d.elo=netInfo?.elo?.[g.inp||'wurf']??1000;d.de=0;d.coins=0;d.msg='Öffne später „Online“, dann wird das Ergebnis nachgetragen.'}}
   save();G=g;finish()}
 async function boardResult(type,r,opp){if(type!='board')return r==1?'+50 Münzen':r?'Niemand verliert etwas':'Der andere bekommt deine Münzen';
   const h=mem.held;mem.held=null;if(r>0&&h)mem.boards.push(h.e);let m=r==1?'Das Board gehört jetzt dir!':r?'Beide behalten ihr Board':'Dein Board ist weg';if(r==1){const b=san(opp);if(mem.boards.length>=8){mem.coins+=300;m='Deine Garage ist voll. Du bekommst 300 Münzen.'}else{const e=addBoard(b,incOf(b),true);save();await pick(e.id)}}save();return m}
@@ -1093,7 +1106,7 @@ document.querySelector('#duel').addEventListener('click',async e=>{const b=e.tar
 $('dJ').onclick=async()=>{const c=$('dI').value.trim().toUpperCase();if(!/^[A-Z2-9]{4}$/.test(c)){dMsg('Der Code hat vier Zeichen.');return}if(await ready())search('room',c)};
 async function search(m,code){
   const S=mem.boards.find(x=>x.id==stake),free=m!='net';if(dk=='board'){if(!S)return;if(!free&&(S.b.art||S.b.nm)){dMsg('Gegen Fremde gehen nur Boards ohne eigenes Bild und ohne Schriftzug. Unter Freunden geht jedes.');return}}
-  const me=++seek;$('wT').textContent=m=='host'?'Dein Code':'Suche Gegner…';$('wS').textContent=m=='host'?`Dein Freund tippt auf „Code eingeben“ und wählt ebenfalls ${dk=='board'?'Board-Duell':'Elo-Duell'}.`:m=='room'?'Verbinde…':'Je länger du wartest, desto größer wird der Elo-Bereich.';$('wC').textContent='';go('wait');
+  const me=++seek;$('wT').textContent=m=='host'?'Dein Code':'Suche Gegner…';$('wS').textContent=m=='host'?`Dein Freund tippt auf „Spielen“, „Mit Freund“ und „Code eingeben“. Wählt beide das ${dk=='board'?'Board-Duell':'Elo-Duell'}.`:m=='room'?'Verbinde…':'Je länger du wartest, desto größer wird der Elo-Bereich.';$('wC').textContent='';go('wait');
   try{await net('hello',{name:mem.name});let p=await net('join',{type:dk,inp:mem.inp||'wurf',board:dk=='board'?S.b:null,bid:stake,host:m=='host',room:code});
     while(p.st=='wait'){$('wC').textContent=p.code||'';await wait(1000);if(seek!=me)return;p=await net('poll')}
     if(seek!=me)return;if(p.st!='match')throw Error('Die Suche wurde beendet. Versuch es nochmal.');if(p.type=='board')takeStake(p.mid);
@@ -1111,7 +1124,7 @@ function frame(T){
   if(cur=='play'&&G&&G.on){fg.air=placeId=='mond'?1.5:1.25;fg.tick(performance.now());botTick();comboUI();if(G&&!G.les){const e=G.len-(performance.now()-G.t0),l=Math.max(0,e),s=Math.ceil(l/1000);$('time').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0');$('barI').style.width=l/G.len*100+'%';
     if(s<=5&&s>0&&s!=G.beep){G.beep=s;tone(660,.08)}if(!l&&((det.st=='idle'&&fg.st=='idle')||e<(fg.sup?-3000:-1800))){G.on=false;finish();return}}}
   if(!$('paint').classList.contains('on')&&!(cur=='play'&&!fing()&&det.st!='idle'))render(T)} // im Flug nur messen, nicht zeichnen
-Promise.all([loadArt(board.art),document.fonts?.load('20px "Deck Head"').catch(()=>{}),document.fonts?.load('20px Wet').catch(()=>{}),document.fonts?.load('20px Tag').catch(()=>{})]).then(dress);
+Promise.all([loadArt(board.art),document.fonts?.load('20px "Deck Head"').catch(()=>{}),document.fonts?.load('20px "Titan One"').catch(()=>{}),document.fonts?.load('20px "Lilita One"').catch(()=>{})]).then(dress);
 home();if(!window.__stop)requestAnimationFrame(frame);
 window.__g={det,fg,tickOnly(){if(cur=='play'&&G&&G.on){fg.tick(performance.now());botTick();comboUI();if(G.les)return;const e=G.len-(performance.now()-G.t0);if(e<0&&(fg.st=='idle'||e<(fg.sup?-3000:-1800))){G.on=false;finish()}}},go,frame,get G(){return G},get mem(){return mem},finish,setBoard(b){Object.assign(board,b);dress()},setPlace(p){placeId=p},VIEW,setTab(t){tab=t;shop()},ok:()=>!!R,reward(){sim=false;finish()},lvl(x){mem.xp=x;home()}};
 }
