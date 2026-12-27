@@ -12,5 +12,4 @@ server/data/
 *.pem
 *.apk
 !signiert/FlipPhone.apk
-!signiert/FlipPhone-Rennen.apk
 *.idsig

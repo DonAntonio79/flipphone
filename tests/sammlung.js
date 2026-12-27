@@ -1,6 +1,6 @@
 // Sammelboards: Werte in Server und Spiel gleich, Board-Daten werden gesäubert, Paarung nach Wert ist fair.
 const fs=require('fs'),assert=require('assert'),A=__dirname+'/../app/src/main/assets/';
-const core=fs.readFileSync(__dirname+'/../server/core.js','utf8'),teile=fs.readFileSync(A+'index.html','utf8').match(/<script>(\/\* -+ Teile[\s\S]*?)<\/script>/)[1];
+const core=fs.readFileSync(__dirname+'/../server/core.js','utf8'),teile=fs.readFileSync(A+'teile.js','utf8');
 const {AVA,PATS,cleanAv,AVMAX,SKV,PRV,KIND,SKINS,SKL,FIN,PLACES,BASE,cleanBoard,worth,fairPair,backP,bookRound,lvOf,ABT,abOf,abGain,abPts,abFill,abGap,abSup,TECH,TQMAX}=new Function(core+teile+fs.readFileSync(A+'sammlung.js','utf8')+fs.readFileSync(A+'bilder.js','utf8')+';return{AVA,PATS,cleanAv,AVMAX,SKV,PRV,KIND,SKINS,SKL,FIN,PLACES,BASE,cleanBoard,worth,fairPair,backP,bookRound,lvOf,ABT,abOf,abGain,abPts,abFill,abGap,abSup,TECH,TQMAX}')();
 assert.deepEqual(Object.keys(SKINS),Object.keys(SKV));
 for(const k in KIND)assert.deepEqual(PRV[k],Object.fromEntries(Object.entries(KIND[k]).filter(([,o])=>o.p).map(([i,o])=>[i,o.p])),k);

@@ -46,6 +46,8 @@ function shoeMesh(c){const M=new GL3.Mesh(),el=(o,a,col,cut=-1)=>M.grid(14,8,(u,
   el([0,0,.07],[.62,.25,.09],[1,1,1]);el([.02,0,.11],[.58,.225,.24],HX(c),0);el([-.25,0,.12],[.32,.215,.42],HX(c),0);el([-.27,0,.44],[.19,.16,.1],[1,1,1]);el([.46,0,.12],[.17,.2,.13],[1,1,1],0);for(let i=0;i<3;i++)M.box(.05+i*.11,.1+i*.11,-.13,.13,.36-i*.035,.39-i*.035,[1,1,1]);return M}
 
 /* Ein Board mit eigenem Muster oder Gesicht */
-function dressBoard(R,b){const A=document.createElement('canvas'),G=document.createElement('canvas');A.width=G.width=512;A.height=G.height=2048;
-  const mk=m=>{const a=R.tex(),g=R.tex();drawDeck(A,b,null,m);R.setTex(a,A);drawGrip(G,b,m);if(b.sk){/* Gesicht größer und satt, damit man es im Rennen erkennt */const c=G.getContext('2d');c.setTransform(1,0,0,1,0,0);SKINS[b.sk].bg(c);c.save();c.translate(256,1010);c.scale(1.05,1.05);SKINS[b.sk].f(c,m);c.restore()}R.setTex(g,G);return[a,g]};
-  const o={m:R.up(boardMesh(b)),fin:b.sk?FIN[SKINS[b.sk].fin]||0:0,moods:{}};for(const m of b.sk?['n','h','w','s']:['n'])o.moods[m]=mk(m);return o}
+function dressBoard(R,b,art){const A=document.createElement('canvas'),G=document.createElement('canvas');A.width=G.width=512;A.height=G.height=2048;
+  const mk=m=>{const a=R.tex(),g=R.tex();drawDeck(A,b,art,m);R.setTex(a,A);drawGrip(G,b,m);if(b.sk){/* Gesicht größer und satt, damit man es im Rennen erkennt */const c=G.getContext('2d');c.setTransform(1,0,0,1,0,0);SKINS[b.sk].bg(c);c.save();c.translate(256,1010);c.scale(1.05,1.05);SKINS[b.sk].f(c,m);c.restore()}R.setTex(g,G);return[a,g]};
+  const o={m:R.up(boardMesh(b)),fin:b.sk?FIN[SKINS[b.sk].fin]||0:0,moods:{}};for(const m of b.sk?['n','h','w','s']:['n'])o.moods[m]=mk(m);
+  /* aufräumen, wenn ein anderes Board kommt */
+  o.free=()=>{for(const m in o.moods)o.moods[m].forEach(t=>R.g.deleteTexture(t));R.g.deleteBuffer(o.m.b);R.g.deleteVertexArray(o.m.a)};return o}

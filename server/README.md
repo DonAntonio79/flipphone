@@ -16,6 +16,13 @@ Nur eine Instanz laufen lassen, laufende Duelle liegen im Arbeitsspeicher.
 
     node server.js
 
+## Rennen
+
+`rennen.js` verbindet zwei Fahrer per WebSocket unter `/rennen`, per Code oder zufällig.
+Jedes Handy rechnet sein eigenes Board. Der Server gibt Strecke und Startzeit vor,
+entscheidet, wer zuerst auf einer Stange ist, und zählt am Ende Punkte und Vorsprung zusammen.
+Rennen ändern die Elo nicht und werden nicht gespeichert.
+
 ## Was gespeichert wird
 
 Zufällige Spieler-ID, verschlüsselter Zugangsschlüssel, Spielname aus einer festen
