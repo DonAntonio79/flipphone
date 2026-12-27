@@ -142,7 +142,7 @@ function cleanBoard(b,free){
   o.nm=free?s(b.nm,12).replace(/[<>&"]/g,''):'';o.art=free&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s(b.art,400000))?b.art:'';
   o.sk=typeof b.sk=='string'&&Object.hasOwn(SKV,b.sk)?b.sk:'';if(o.sk)o.nm=o.art='';
   /* Board-Pass: gewonnene Duelle und bis zu fünf Vorbesitzer als Nummern für nameOf, nie freier Text */
-  o.w=Number.isInteger(b.w)?clamp(b.w,0,WINMAX):0;o.ow=Array.isArray(b.ow)?b.ow.filter(n=>Number.isInteger(n)&&n>=0&&n<12960).slice(-5):[];return o}
+  o.w=Number.isInteger(b.w)?clamp(b.w,0,WINMAX):0;o.ow=Array.isArray(b.ow)?b.ow.filter(n=>Number.isInteger(n)&&n>=0&&n<12960).slice(-5):[];o.tq=cleanTq(b.tq);return o}
 
 /* ---------- Finger-Steuerung wie auf dem echten Board ----------
    Hinterer Finger (h) auf dem Tail: antippen = Pop, seitlich ziehen = Shove-it (kurz 180°, weit 360°), nach unten = Impossible.
@@ -238,15 +238,19 @@ function superHit(s,seed,i,id,q){if(!Number.isInteger(i)||i<0||i>=200||!(q>=.5)|
    Dazu kommen 100 je gewonnenem Board-Duell, höchstens 1.000. */
 const SKV={toast:500,gurr:700,sockel:900,karton:1200,bubu:1500,glibber:2000,chromi:2600,lava:3300,disco:4200,socker:5000,kater:7000,gold:10000};
 const PRV={pt:{check:150,waves:250,sun:300,bolt:400,flame:600,stars:500,drip:700,skull:900,galaxy:1200},gr:{line:120,check:250,rays:400,camo:500,name:350},wh:{core:150,stripe:300,gold:500,glow:900},tr:{black:200,red:300,gold:800,teal:450}};
+/* Technik: Stufe 0..3 für [Deck, Kugellager, Rollen, Achsen, Griptape]; TQP = Münzen insgesamt bis zur Stufe, zählt voll zum Wert */
+const TQN=5,TQMAX=3,TQP=[0,100,400,1100],cleanTq=a=>Array.from({length:TQN},(_,i)=>Array.isArray(a)&&Number.isInteger(a[i])?clamp(a[i],0,TQMAX):0);
 const WINV=100,WINMAX=10,prv=(k,i)=>Object.hasOwn(PRV[k],i)?PRV[k][i]:0;
-const worth=b=>(b.sk?SKV[b.sk]||0:prv('pt',b.pt)+prv('gr',b.gr))+prv('wh',b.wh)+prv('tr',b.tr)+WINV*(b.w||0);
+const worth=b=>(b.sk?SKV[b.sk]||0:prv('pt',b.pt)+prv('gr',b.gr))+prv('wh',b.wh)+prv('tr',b.tr)+WINV*(b.w||0)+(b.tq||[]).reduce((s,l)=>s+TQP[l],0);
 /* Gegen Fremde nur Boards mit ähnlichem Wert: anfangs höchstens das 1,5-Fache, nach 50 s Warten höchstens das 2,5-Fache */
 const fairPair=(a,b,ms=0)=>{const x=Math.max(500,a),y=Math.max(500,b);return Math.max(x,y)/Math.min(x,y)<=Math.min(2.5,1.5+ms/50000)};
 
 /* ---------- Fähigkeiten der Sammelboards ----------
    Fahrer a={sk,l}, Stufe l 1..5. Absichtlich klein: höchstens +10 % auf passende Tricks (Notlösungen bis +20 %), damit im Duell Können gewinnt.
    x={q Güte, n Kombo, k Wiederholungen, sj Supersprung, v Grundwert des Tricks} */
-const ABMAX=5,abOf=(sk,l)=>typeof sk=='string'&&Object.hasOwn(SKV,sk)&&Number.isInteger(l)?{sk,l:clamp(l,1,ABMAX)}:null;
-function abGain(a,x){if(!a||!(x.q>=.5))return 0;const on={chromi:x.q>.93,lava:x.n>=3,disco:!!x.sj,kater:x.v>=500,gold:true,karton:x.k>0,bubu:x.q<.8}[a.sk];return on?a.l*({gold:.01,karton:.04,bubu:.04}[a.sk]||.02):0}
-const abPts=(a,p,x)=>Math.round(p*(1+abGain(a,x))/5)*5,abVal=(a,sk,s)=>a?.sk==sk?a.l*s:0;
-const abFill=a=>1+abVal(a,'glibber',.05),abGap=a=>1+abVal(a,'sockel',.05),abSup=a=>abVal(a,'socker',100);
+const ABMAX=5,abOf=(sk,l,tq)=>{const ok=typeof sk=='string'&&Object.hasOwn(SKV,sk)&&Number.isInteger(l);return{sk:ok?sk:'',l:ok?clamp(l,1,ABMAX):0,tq:cleanTq(tq)}};
+/* Figur und Technik zusammen: höchstens +12 % auf saubere, +20 % auf wackelige oder wiederholte Tricks */
+function abGain(a,x){if(!a||!(x.q>=.5))return 0;const on={chromi:x.q>.93,lava:x.n>=3,disco:!!x.sj,kater:x.v>=500,gold:true,karton:x.k>0,bubu:x.q<.8}[a.sk],[d,,w,,g]=a.tq,s=x.q>=.8;
+  return Math.min(s&&!x.k?.12:.2,(on?a.l*({gold:.01,karton:.04,bubu:.04}[a.sk]||.02):0)+(x.v>=500?d*.02:0)+(s?g*.01:w*.03))}
+const abPts=(a,p,x)=>Math.round(p*(1+abGain(a,x))/5)*5,abVal=(a,sk,s)=>a?.sk==sk?a.l*s:0,tqv=(a,i)=>a?.tq[i]||0;
+const abFill=a=>1+Math.min(.3,abVal(a,'glibber',.05)+tqv(a,3)*.05),abGap=a=>1+Math.min(.3,abVal(a,'sockel',.05)+tqv(a,1)*.05),abSup=a=>abVal(a,'socker',100);
