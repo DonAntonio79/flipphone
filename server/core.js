@@ -143,6 +143,9 @@ function cleanBoard(b,free){
   o.sk=typeof b.sk=='string'&&Object.hasOwn(SKV,b.sk)?b.sk:'';if(o.sk)o.nm=o.art='';
   /* Board-Pass: gewonnene Duelle und bis zu fünf Vorbesitzer als Nummern für nameOf, nie freier Text */
   o.w=Number.isInteger(b.w)?clamp(b.w,0,WINMAX):0;o.ow=Array.isArray(b.ow)?b.ow.filter(n=>Number.isInteger(n)&&n>=0&&n<12960).slice(-5):[];o.tq=cleanTq(b.tq);return o}
+/* Profilbild: i = gezeichnete Figur, p = eigenes Foto. Fotos nur im Duell per Code, Fremde sehen immer die Figur. */
+function cleanAv(a,free){a=a&&typeof a=='object'?a:{};return{i:typeof a.i=='string'&&/^[a-z]{2,8}$/.test(a.i)?a.i:'mann',p:free&&typeof a.p=='string'&&a.p.length<=AVMAX&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(a.p)?a.p:''}}
+const AVMAX=40000;
 
 /* ---------- Finger-Steuerung wie auf dem echten Board ----------
    Hinterer Finger (h) auf dem Tail: antippen = Pop, seitlich ziehen = Shove-it (kurz 180°, weit 360°), nach unten = Impossible.
@@ -237,7 +240,7 @@ function superHit(s,seed,i,id,q){if(!Number.isInteger(i)||i<0||i>=200||!(q>=.5)|
    SKV: Sammelboards aus sammlung.js. PRV: Preise der Teile, gleich wie in KIND (tests/sammlung.js prüft das).
    Dazu kommen 100 je gewonnenem Board-Duell, höchstens 1.000. */
 const SKV={toast:500,gurr:700,sockel:900,karton:1200,bubu:1500,glibber:2000,chromi:2600,lava:3300,disco:4200,socker:5000,kater:7000,gold:10000};
-const PRV={pt:{check:150,waves:250,sun:300,bolt:400,flame:600,stars:500,drip:700,skull:900,galaxy:1200},gr:{line:120,check:250,rays:400,camo:500,name:350},wh:{core:150,stripe:300,gold:500,glow:900},tr:{black:200,red:300,gold:800,teal:450}};
+const PRV={pt:{check:150,waves:250,sun:300,bolt:400,flame:600,stars:500,drip:700,skull:900,galaxy:1200,kirsch:450,suess:550,wild:650,ytwok:700,neon:800,allee:900,manga:1000,mecha:1200,band:1300,drache:1500},gr:{line:120,check:250,rays:400,camo:500,name:350},wh:{core:150,stripe:300,gold:500,glow:900},tr:{black:200,red:300,gold:800,teal:450}};
 /* Technik: Stufe 0..3 für [Deck, Kugellager, Rollen, Achsen, Griptape]; TQP = Münzen insgesamt bis zur Stufe, zählt voll zum Wert */
 const TQN=5,TQMAX=3,TQP=[0,100,400,1100],cleanTq=a=>Array.from({length:TQN},(_,i)=>Array.isArray(a)&&Number.isInteger(a[i])?clamp(a[i],0,TQMAX):0);
 const WINV=100,WINMAX=10,prv=(k,i)=>Object.hasOwn(PRV[k],i)?PRV[k][i]:0;
