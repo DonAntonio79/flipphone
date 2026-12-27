@@ -139,7 +139,10 @@ function cleanBoard(b,free){
   const o={},s=(v,m)=>typeof v=='string'&&v.length<=m?v:'';b=b&&typeof b=='object'?b:{};
   for(const k of['pt','gr','wh','tr'])o[k]=/^[a-z]{2,8}$/.test(s(b[k],8))?b[k]:'';
   for(const k of['c1','c2','c3','cg','cw'])o[k]=/^#[0-9a-f]{6}$/i.test(s(b[k],7))?b[k]:'#1489c4';
-  o.nm=free?s(b.nm,12).replace(/[<>&"]/g,''):'';o.art=free&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s(b.art,400000))?b.art:'';return o}
+  o.nm=free?s(b.nm,12).replace(/[<>&"]/g,''):'';o.art=free&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s(b.art,400000))?b.art:'';
+  o.sk=typeof b.sk=='string'&&Object.hasOwn(SKV,b.sk)?b.sk:'';if(o.sk)o.nm=o.art='';
+  /* Board-Pass: gewonnene Duelle und bis zu fünf Vorbesitzer als Nummern für nameOf, nie freier Text */
+  o.w=Number.isInteger(b.w)?clamp(b.w,0,WINMAX):0;o.ow=Array.isArray(b.ow)?b.ow.filter(n=>Number.isInteger(n)&&n>=0&&n<12960).slice(-5):[];return o}
 
 /* ---------- Finger-Steuerung wie auf dem echten Board ----------
    Hinterer Finger (h) auf dem Tail: antippen = Pop, seitlich ziehen = Shove-it (kurz 180°, weit 360°), nach unten = Impossible.
@@ -229,3 +232,13 @@ function superSeq(seed,round){
 const superAt=(seed,i)=>superSeq(seed,i/SUPER.n|0)[i%SUPER.n];
 /* s={ok:{},done:0}; i = laufende Nummer des Bildes. true, wenn damit eine Super-Kombo voll ist. Reihenfolge der Meldungen egal. */
 function superHit(s,seed,i,id,q){if(!Number.isInteger(i)||i<0||i>=200||!(q>=.5)||superAt(seed,i).id!=id)return false;const r=i/SUPER.n|0,k=s.ok[r]??=[];if(k.includes(i))return false;k.push(i);if(k.length<SUPER.n)return false;s.done++;return true}
+
+/* ---------- Wert der Boards ----------
+   SKV: Sammelboards aus sammlung.js. PRV: Preise der Teile, gleich wie in KIND (tests/sammlung.js prüft das).
+   Dazu kommen 100 je gewonnenem Board-Duell, höchstens 1.000. */
+const SKV={toast:500,gurr:700,sockel:900,karton:1200,bubu:1500,glibber:2000,chromi:2600,lava:3300,disco:4200,socker:5000,kater:7000,gold:10000};
+const PRV={pt:{check:150,waves:250,sun:300,bolt:400,flame:600,stars:500,drip:700,skull:900,galaxy:1200},gr:{line:120,check:250,rays:400,camo:500,name:350},wh:{core:150,stripe:300,gold:500,glow:900},tr:{black:200,red:300,gold:800,teal:450}};
+const WINV=100,WINMAX=10,prv=(k,i)=>Object.hasOwn(PRV[k],i)?PRV[k][i]:0;
+const worth=b=>(b.sk?SKV[b.sk]||0:prv('pt',b.pt)+prv('gr',b.gr))+prv('wh',b.wh)+prv('tr',b.tr)+WINV*(b.w||0);
+/* Gegen Fremde nur Boards mit ähnlichem Wert: anfangs höchstens das 1,5-Fache, nach 50 s Warten höchstens das 2,5-Fache */
+const fairPair=(a,b,ms=0)=>{const x=Math.max(500,a),y=Math.max(500,b);return Math.max(x,y)/Math.min(x,y)<=Math.min(2.5,1.5+ms/50000)};

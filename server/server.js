@@ -1,6 +1,6 @@
 /* Flip-Phone-Server: Gegnersuche, Punkte, Elo, Board-Einsatz. Braucht nur Node, keine Pakete. */
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
-const core=new Function(fs.readFileSync(path.join(__dirname,'core.js'),'utf8')+';return{TRICKS,ptsFor,comboStep,COMBO_MS,superHit,SUPER,chargeAdd,sjPts,SJUMP,eloNew,cleanBoard,nameOf}')();
+const core=new Function(fs.readFileSync(path.join(__dirname,'core.js'),'utf8')+';return{TRICKS,ptsFor,comboStep,COMBO_MS,superHit,SUPER,chargeAdd,sjPts,SJUMP,eloNew,cleanBoard,worth,fairPair,nameOf}')();
 const DIR=process.env.DATA_DIR||process.env.RAILWAY_VOLUME_MOUNT_PATH||path.join(__dirname,'data'),FILE=path.join(DIR,'daten.json'),PORT=process.env.PORT||8080,SPEED=+process.env.TEST_SPEED||1;
 fs.mkdirSync(DIR,{recursive:true});
 let db={users:{}};try{db=JSON.parse(fs.readFileSync(FILE,'utf8'))}catch{}
@@ -14,9 +14,11 @@ const pub=(m,k)=>{const o=m.p[1-k],now=Date.now();return{st:'match',mid:m.id,typ
 function pair(a,b){
   const free=!!a.code,m={id:crypto.randomUUID(),type:a.type,len:LEN[a.type],t0:Date.now()+LEAD,done:false,p:[a,b].map(q=>{const u=db.users[q.id];return{id:q.id,inp:q.inp,name:core.nameOf(u.name),elo:elo(u,q.inp),board:core.cleanBoard(q.board,free),bid:q.bid,score:0,rep:{},combo:{n:0,ids:[]},sup:{ok:{},done:0},ch:0,sju:0,at:0,n:0,end:false}})};
   matches.set(m.id,m);inMatch.set(a.id,m.id);inMatch.set(b.id,m.id);for(const q of[a,b]){const i=queue.indexOf(q);if(i>=0)queue.splice(i,1)}}
+/* Sammelboards kennt erst Version 3.5 (v>=5); ältere Apps würden ein gewonnenes als einfaches Board speichern */
+const okSk=(a,b)=>!(a.sk&&b.v<5||b.sk&&a.v<5);
 function matchmake(){
   const now=Date.now();for(let i=queue.length-1;i>=0;i--)if(now-queue[i].seen>12000)queue.splice(i,1);
-  for(const a of[...queue]){if(a.code||!queue.includes(a))continue;const ea=elo(db.users[a.id],a.inp),c=queue.filter(b=>b!==a&&!b.code&&b.type==a.type&&b.inp==a.inp&&Math.abs(elo(db.users[b.id],b.inp)-ea)<=100+(now-Math.min(a.t,b.t))/1000*25).sort((x,y)=>Math.abs(elo(db.users[x.id],x.inp)-ea)-Math.abs(elo(db.users[y.id],y.inp)-ea))[0];if(c)pair(a,c)}}
+  for(const a of[...queue]){if(a.code||!queue.includes(a))continue;const ea=elo(db.users[a.id],a.inp),c=queue.filter(b=>b!==a&&!b.code&&b.type==a.type&&b.inp==a.inp&&(a.type!='board'||okSk(a,b)&&core.fairPair(a.val,b.val,now-Math.min(a.t,b.t)))&&Math.abs(elo(db.users[b.id],b.inp)-ea)<=100+(now-Math.min(a.t,b.t))/1000*25).sort((x,y)=>Math.abs(elo(db.users[x.id],x.inp)-ea)-Math.abs(elo(db.users[y.id],y.inp)-ea))[0];if(c)pair(a,c)}}
 function settle(m){
   if(m.done)return;m.done=true;const[a,b]=m.p,s=a.score==b.score?.5:a.score>b.score?1:0,same=a.inp==b.inp;
   m.p.forEach((q,k)=>{const u=db.users[q.id],o=m.p[1-k],r=k?1-s:s,old=elo(u,q.inp);let ne=old;if(same&&m.type=='elo')ne=core.eloNew(q.elo,o.elo,r);u.elo[q.inp]=ne;u[r==1?'w':r?'d':'l']++;
@@ -30,8 +32,8 @@ const A={
   hello:(u,d)=>{if(Number.isInteger(d.name)&&d.name>=0&&d.name<12960){u.name=d.name;dirty=true}return{name:core.nameOf(u.name),elo:u.elo,w:u.w,l:u.l,d:u.d,online:new Set([...queue.map(q=>q.id),...inMatch.keys()]).size}},
   join:(u,d,id)=>{if(inMatch.has(id))return A.poll(u,d,id);const type=d.type=='board'?'board':'elo',inp=d.inp=='finger'?'finger':'wurf';let code='';
     if(d.room){code=String(d.room).toUpperCase();if(!/^[A-Z2-9]{4}$/.test(code))throw err('Ungültiger Code')}else if(d.host){do code=Array.from(crypto.randomBytes(4),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');while(queue.some(q=>q.code==code))}
-    const i=queue.findIndex(q=>q.id==id);if(i>=0)queue.splice(i,1);const me={id,type,inp,board:d.board,bid:String(d.bid||'').slice(0,20),t:Date.now(),seen:Date.now(),code};
-    if(d.room){const h=queue.find(q=>q.code==code);if(!h)throw err('Kein Duell mit diesem Code gefunden',404);if(h.type!=type)throw err(h.type=='board'?'Das ist ein Board-Duell. Wähle erst Board-Duell und deinen Einsatz.':'Das ist ein Elo-Duell. Wähle erst Elo-Duell.');pair(h,me);return A.poll(u,d,id)}
+    const i=queue.findIndex(q=>q.id==id);if(i>=0)queue.splice(i,1);const cb=core.cleanBoard(d.board,true),me={id,type,inp,v:+d.v||0,sk:cb.sk,val:core.worth(cb),board:d.board,bid:String(d.bid||'').slice(0,20),t:Date.now(),seen:Date.now(),code};
+    if(d.room){const h=queue.find(q=>q.code==code);if(!h)throw err('Kein Duell mit diesem Code gefunden',404);if(h.type!=type)throw err(h.type=='board'?'Das ist ein Board-Duell. Wähle erst Board-Duell und deinen Einsatz.':'Das ist ein Elo-Duell. Wähle erst Elo-Duell.');if(type=='board'&&!okSk(h,me))throw err('Für Duelle mit Sammelboards braucht ihr beide die neueste Version.');pair(h,me);return A.poll(u,d,id)}
     queue.push(me);matchmake();return inMatch.has(id)?A.poll(u,d,id):{st:'wait',code}},
   leave:(u,d,id)=>{const i=queue.findIndex(q=>q.id==id);if(i>=0)queue.splice(i,1);return{st:'idle'}},
   poll:(u,d,id)=>{const m=matches.get(inMatch.get(id));if(m){const k=m.p.findIndex(q=>q.id==id);if(d.end&&Date.now()>=m.t0+m.len)m.p[k].end=true;return pub(m,k)}const q=queue.find(q=>q.id==id);if(q){q.seen=Date.now();return{st:'wait',code:q.code}}return{st:'idle',box:u.box}},

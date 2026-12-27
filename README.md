@@ -15,6 +15,7 @@ Bitte nur über Bett oder Sofa werfen und mit Hülle.
 |---|---|
 | `app/src/main/assets/index.html` | Das ganze Spiel |
 | `app/src/main/assets/graffiti.css` | Graffiti-Look und Schriften |
+| `app/src/main/assets/sammlung.js`, `sammlung.css` | Sammelboards „Die Schrägen“ und ihre Bildschirme |
 | `app/src/main/assets/stimme.js` | Aufnahmen für die Trickansage |
 | `app/` | Android-Hülle, lässt sich in Android Studio öffnen |
 | `server/` | Server für Online-Duelle, siehe `server/README.md` |
