@@ -1,0 +1,13 @@
+// Sammelboards: Werte in Server und Spiel gleich, Board-Daten werden gesäubert, Paarung nach Wert ist fair.
+const fs=require('fs'),assert=require('assert'),A=__dirname+'/../app/src/main/assets/';
+const core=fs.readFileSync(__dirname+'/../server/core.js','utf8'),teile=fs.readFileSync(A+'index.html','utf8').match(/<script>(\/\* -+ Teile[\s\S]*?)<\/script>/)[1];
+const {SKV,PRV,KIND,SKINS,SKL,FIN,PLACES,BASE,cleanBoard,worth,fairPair,backP,bookRound,lvOf}=new Function(core+teile+fs.readFileSync(A+'sammlung.js','utf8')+';return{SKV,PRV,KIND,SKINS,SKL,FIN,PLACES,BASE,cleanBoard,worth,fairPair,backP,bookRound,lvOf}')();
+assert.deepEqual(Object.keys(SKINS),Object.keys(SKV));
+for(const k in KIND)assert.deepEqual(PRV[k],Object.fromEntries(Object.entries(KIND[k]).filter(([,o])=>o.p).map(([i,o])=>[i,o.p])),k);
+SKL.forEach((s,i)=>{assert.equal(s.no,i+1);assert(!s.fin||FIN[s.fin]);for(const k of['hi','land','top','bad','win'])assert(s[k].length&&s[k].every(t=>t.length<42),s.n+' '+k);assert(backP(s.id)<=SKV[s.id]);if(i)assert(SKV[s.id]>SKV[SKL[i-1].id])});
+const b=cleanBoard({...BASE,sk:'lava',nm:'x',art:'data:image/png;base64,AA',w:99,ow:[1,'<b>',12960,2,3,4,5,6]},true);
+assert.deepEqual([b.sk,b.nm,b.art,b.w,b.ow],['lava','','',10,[2,3,4,5,6]]);assert.equal(worth(b),SKV.lava+1000);
+for(const sk of['__proto__','constructor','nix',7,null])assert.equal(cleanBoard({sk}).sk,'');assert.equal(worth(cleanBoard(null)),0);assert.equal(worth({...BASE,pt:'constructor'}),0);
+assert(fairPair(1000,1400));assert(!fairPair(1000,2000));assert(fairPair(1000,2000,30000));assert(!fairPair(500,10000,1e9));assert(fairPair(0,500));
+const m={xp:140,coins:0},o=bookRound(m,{score:3000,log:[{t:{}}],cc:0,tc:25},'2026-12-27');assert(o.ups.some(u=>u.u.join().includes('Toni Toast')));assert.equal(o.toast,25);
+console.log(SKL.length,'Sammelboards geprüft.');

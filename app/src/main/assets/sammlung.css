@@ -1,0 +1,15 @@
+/* Sammlung, Sammelboard-Ansicht, Sprechblase */
+.albT{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:16px}.albT div{background:var(--ink);color:#fff;border-radius:16px;padding:9px 11px}.albT small{display:block;font-size:13px;color:#b9d3e2}.albT b{font:400 21px/1.2 var(--head);color:var(--sun)}
+.albN{background:#e6f3f9;border-radius:16px;padding:12px 14px;margin-top:10px;line-height:1.35}.albN b{display:block}.albN .pg{background:#c3dbe7;height:10px;border-radius:5px}
+.albG{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.sk{position:relative;background:#e6f3f9;border:3px solid transparent;border-radius:18px;padding:9px 5px 10px;text-align:center;line-height:1.2;font-size:13px}.sk canvas{display:block;width:50px;height:200px;margin:0 auto 8px;border-radius:25px;box-shadow:0 5px 12px rgba(10,34,51,.28)}
+.sk b{display:block;font-size:15px}.sk em{font:400 15px/1.2 var(--head);font-style:normal}.sk em.coin{font-size:15px}.sk.own{background:#fff7d6;border-color:var(--sun)}.sk.lock canvas{filter:saturate(.25) brightness(.62)}.sk.lock b{color:#3d5a6b}
+.sk s{position:absolute;right:5px;top:5px;text-decoration:none;font:700 12px/18px Roboto,sans-serif;background:var(--ink);color:#fff;border-radius:9px;padding:0 7px}.sk.own s{background:#1f8a4c}
+.rk{display:inline-block;border-radius:9px;padding:2px 9px;font-weight:700;font-size:14px;background:#d5e4eb;color:var(--ink)}.rk.r1{background:#1489c4;color:#fff}.rk.r2{background:#8a4bd0;color:#fff}.rk.r3{background:#ff7a1a;color:var(--ink)}.rk.r4{background:linear-gradient(100deg,#ffd23f,#fff1b8 45%,#ffb52e);color:var(--ink)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin:2px 0 12px;font-size:15px}.facts div{border-bottom:1px solid #cfe0e8;padding:5px 0}.facts small{display:block;color:#3d5a6b;font-size:13px}.facts .w{grid-column:1/-1}#eT{margin:2px 0 6px;font-weight:700}#det .go{color:#fff}#det .rk{margin-right:6px}
+#say{position:absolute;right:10px;top:10px;max-width:min(58%,210px);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:7px 12px 8px;font:700 16px/1.25 Roboto,"Segoe UI",sans-serif;z-index:3;pointer-events:none;transform-origin:0 100%;animation:say .28s cubic-bezier(.2,1.6,.4,1)}
+#say::after{content:"";position:absolute;left:20px;bottom:-12px;width:12px;height:12px;background:#fff;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) skew(12deg,12deg)}
+#play #say{top:auto;bottom:18px;right:8px;font-size:15px;max-width:44%}@keyframes say{from{transform:scale(.3)}}
+.up .x{margin-top:8px;display:block}.stk{margin:2px 0 10px;font-size:15px}
+button.lv{text-align:left;font:inherit;color:#fff}#hV{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-weight:700;font-size:15px;text-shadow:0 1px 4px var(--ink),0 0 2px var(--ink);pointer-events:none}#hV .rk{text-shadow:none;font-size:13px}
+#home .chip.lv span{font-size:13.5px;line-height:1.2}

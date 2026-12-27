@@ -23,6 +23,7 @@ jobs:
       - run: node tests/server-core.js
       - run: node tests/erkennung.js
       - run: node tests/finger.js
+      - run: node tests/sammlung.js
       - run: ./gradlew --no-daemon assembleRelease
       # Legt für eine neue Version einen Entwurf an. Öffentlich wird er erst,
       # wenn die signierte App in signiert/ liegt (siehe veroeffentlichen.yml).

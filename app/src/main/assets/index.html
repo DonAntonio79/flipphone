@@ -82,11 +82,11 @@ input[type=text]{font:700 20px Roboto,sans-serif;width:100%;min-height:52px;bord
 #play.shake>.stage,#play.shake>.big{animation:shake .38s linear}@keyframes shake{0%,100%{transform:none}15%{transform:translate(-9px,5px)}35%{transform:translate(8px,-6px)}55%{transform:translate(-6px,-4px)}78%{transform:translate(4px,3px)}}
 #sup{position:absolute;right:8px;top:0;width:92px;background:rgba(10,34,51,.88);border:2px solid var(--sun);border-radius:14px;padding:5px 5px 6px;text-align:center}#sup small{display:block;font:700 11px/1.2 Roboto,sans-serif;color:var(--sun)}#sup canvas{display:block;width:70px;height:78px;margin:2px auto}#sup b{display:grid;place-items:center;font:400 12.5px/1.1 var(--head);min-height:2.2em}#sup span{display:flex;gap:2px;margin-top:4px}#sup i{flex:1;height:6px;border-radius:3px;background:#2f5670}#sup i.y{background:var(--sun)}#sup.hit{animation:hit .5s}@keyframes hit{0%{background:#2fd07f;transform:scale(1.22)}100%{transform:none}}
 #play.sup #cmb{left:10px;transform:none}
-</style><link rel="stylesheet" href="graffiti.css"></head><body>
+</style><link rel="stylesheet" href="graffiti.css"><link rel="stylesheet" href="sammlung.css"></head><body>
 <canvas id="gl"></canvas><canvas id="ov"></canvas>
 <main class="scr on" id="home">
- <div class="wrap top"><div class="chip lv"><b id="hL">1</b><span><span id="hX"></span><span class="xp"><i id="hB"></i></span></span></div><div class="chip coin" id="hC">0</div><button class="chip" data-go="more" aria-label="Einstellungen und Anleitung"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
- <h1>Flip<br>Phone</h1><div class="stage" data-v="home"></div>
+ <div class="wrap top"><button class="chip lv" data-go="alb" aria-label="Level und Sammlung"><b id="hL">1</b><span><span id="hX"></span><span class="xp"><i id="hB"></i></span></span></button><div class="chip coin" id="hC">0</div><button class="chip" data-go="more" aria-label="Einstellungen und Anleitung"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+ <h1>Flip<br>Phone</h1><div class="stage" data-v="home"><div id="hV"></div></div>
  <div class="wrap menu">
   <button class="go play" id="start">Spielen</button>
   <div class="nav">
@@ -128,6 +128,13 @@ input[type=text]{font:700 20px Roboto,sans-serif;width:100%;min-height:52px;bord
  <div class="stage" data-v="shop"></div>
  <div class="panel"><div class="wrap"><div class="tabs" id="tabs"></div><div id="tab"></div><button class="go" id="buy" hidden></button></div></div>
 </section>
+<section class="scr page" id="alb"><header><div class="wrap"><h1>Sammlung</h1><button class="x" data-go="home">Zurück</button></div></header><div class="wrap">
+ <div class="albT"><div><small>Boards</small><b id="aN"></b></div><div><small>Sammlungswert</small><b id="aW"></b></div><div><small>Münzen</small><b class="coin" id="aC"></b></div></div>
+ <div class="albN" id="aX"></div><h2>Die Schrägen</h2><div class="albG" id="aG"></div>
+ <div class="albN" id="aT"></div><p style="margin-top:14px">Mit jedem Level öffnet sich etwas Neues. Erfahrung (XP) bekommst du in jeder Runde, auch in Duellen. Verlierst du ein Sammelboard im Board-Duell, kannst du es hier zum halben Wert zurückholen.</p><br></div></section>
+<section class="scr ov" id="det"><div class="hd"><div class="wrap ph"><h1 id="eN"></h1><button class="x" data-go="alb">Zurück</button></div><div class="wrap"><span id="eR"></span></div></div>
+ <div class="stage" data-v="shop" id="eS"></div>
+ <div class="panel"><div class="wrap"><p id="eT"></p><div class="facts" id="eF"></div><button class="go" id="eB"></button></div></div></section>
 <section class="scr ov" id="ort">
  <div class="hd"><div class="wrap ph"><h1 id="oN"></h1><button class="x" data-go="home">Fertig</button></div></div><div class="stage" data-v="ort"></div>
  <div class="panel"><div class="wrap"><div class="plc" id="oL"></div><p id="oT" style="margin:0"></p></div></div>
@@ -144,7 +151,7 @@ input[type=text]{font:700 20px Roboto,sans-serif;width:100%;min-height:52px;bord
  <h2>Kombos</h2><p>Lande verschiedene Tricks direkt hintereinander, bevor der rote Balken abläuft. Jeder weitere Trick zählt mehr, bis zu doppelt, und bringt 5 bis 20 Extra-Münzen. Dazu wächst eine Melodie, ab fünf Tricks ist sie komplett. Derselbe Trick nochmal oder eine zu lange Pause beendet die Kombo. Das gilt auch in Duellen.</p>
  <h2>Supersprung</h2><p>Jeder Trick füllt die Sprühdose links, schwere und saubere Tricks und Kombos schneller. Ist sie voll, tippst du sie an: Das Board fliegt dreimal so hoch und bleibt gut vier Sekunden in der Luft. Wische dort einen Trick nach dem anderen, ohne neu abzuspringen. Alle zählen anderthalbfach.</p><p>Beim Werfen bilden die nächsten drei Würfe zusammen den Supersprung. Das Board schwebt auf dem Bildschirm mit jedem Wurf höher, und du hörst es steigen. <b>Wirf dabei nie höher als sonst</b>, das bringt keine Punkte.</p>
  <h2>Super-Kombo</h2><p>Oben rechts siehst du im Freestyle und in Duellen einen Trick als Bild. Lande genau diesen Trick, dann kommt das nächste Bild. Nach zehn Bildern hast du die Super-Kombo: 3.000 Punkte und 100 Münzen extra. Andere Tricks dazwischen sind erlaubt, dein Fortschritt bleibt bis zum Ende der Runde. Im Duell haben beide dieselbe Reihenfolge.</p>
- <h2>Duelle</h2><p>Im Elo-Duell geht es um deine Wertung und 50 Münzen. Im Board-Duell setzt ihr beide ein Board ein. Dein Stammboard ist immer sicher. Gegen Fremde kannst du nur Boards ohne eigenes Bild und ohne Schriftzug einsetzen.</p><h2>Punkte, Level und Münzen</h2><p>Schwere und saubere Tricks zählen mehr. Wiederholst du im Freestyle denselben Trick, sinkt sein Wert auf 80, 60 und dann 40 %. Punkte werden zu Erfahrung und Münzen. Mit Leveln öffnest du neue Orte, mit Münzen kaufst du Teile für dein Board.</p><p>Nollie: Halte vor dem Wurf die Nose deutlich nach unten. Das gibt im Freestyle 20 % extra.</p>
+ <h2>Duelle</h2><p>Im Elo-Duell geht es um deine Wertung und 50 Münzen. Im Board-Duell setzt ihr beide ein Board ein. Dein Stammboard ist immer sicher. Online spielst du gegen Boards mit ähnlichem Wert, und ein verlorenes Sammelboard kannst du für den halben Wert zurückholen. Gegen Fremde kannst du nur Boards ohne eigenes Bild und ohne Schriftzug einsetzen.</p><h2>Punkte, Level und Münzen</h2><p>Schwere und saubere Tricks zählen mehr. Wiederholst du im Freestyle denselben Trick, sinkt sein Wert auf 80, 60 und dann 40 %. Punkte werden zu Erfahrung und Münzen. Mit Leveln öffnest du neue Orte und Sammelboards, mit Münzen kaufst du die Boards und Teile dafür.</p><h2>Sammelboards</h2><p>Die Schrägen sind zwölf Boards mit eigenem Gesicht, Spruch, Material und Wert. Toni Toast bekommst du mit Level 2 geschenkt, eines ist geheim. Der Wert steigt mit besseren Rollen und Achsen und mit jedem gewonnenen Board-Duell. Im Board-Pass steht, wem ein Board vorher gehört hat.</p><p>Nollie: Halte vor dem Wurf die Nose deutlich nach unten. Das gibt im Freestyle 20 % extra.</p>
  <h2>Tippsperre</h2><p>Beim Fangen berührst du oft das Display. Im Spiel reagieren die Knöpfe deshalb nur, wenn du sie gedrückt hältst.</p>
  <h2>Online-Server</h2><p>Ist schon eingerichtet. Lass das Feld leer, außer du nutzt einen eigenen Server.</p><input type="text" id="srv" inputmode="url" autocomplete="off" aria-label="Server-Adresse" placeholder="https://"><p id="srvM" role="status" style="margin-top:8px"></p><h2>Sensor</h2><p id="sens">Noch kein Signal.</p><br></div></section>
 <section class="scr page" id="nos"><header><div class="wrap"><h1>Kein Sensor</h1><button class="x" data-go="home">Zurück</button></div></header><div class="wrap"><p style="margin-top:16px" id="nosT"></p><button class="go" id="useF">Mit Fingern spielen</button><p style="margin-top:12px">Du steuerst das Board auf dem Bildschirm. Es gibt dieselben Tricks, Level und Münzen.</p><button class="x" id="trySim" style="width:100%">Nur Testwürfe ansehen</button><p style="margin-top:12px">Testwürfe bringen keine Münzen und keine Rekorde.</p></div></section>
@@ -294,7 +301,10 @@ function cleanBoard(b,free){
   const o={},s=(v,m)=>typeof v=='string'&&v.length<=m?v:'';b=b&&typeof b=='object'?b:{};
   for(const k of['pt','gr','wh','tr'])o[k]=/^[a-z]{2,8}$/.test(s(b[k],8))?b[k]:'';
   for(const k of['c1','c2','c3','cg','cw'])o[k]=/^#[0-9a-f]{6}$/i.test(s(b[k],7))?b[k]:'#1489c4';
-  o.nm=free?s(b.nm,12).replace(/[<>&"]/g,''):'';o.art=free&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s(b.art,400000))?b.art:'';return o}
+  o.nm=free?s(b.nm,12).replace(/[<>&"]/g,''):'';o.art=free&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s(b.art,400000))?b.art:'';
+  o.sk=typeof b.sk=='string'&&Object.hasOwn(SKV,b.sk)?b.sk:'';if(o.sk)o.nm=o.art='';
+  /* Board-Pass: gewonnene Duelle und bis zu fünf Vorbesitzer als Nummern für nameOf, nie freier Text */
+  o.w=Number.isInteger(b.w)?clamp(b.w,0,WINMAX):0;o.ow=Array.isArray(b.ow)?b.ow.filter(n=>Number.isInteger(n)&&n>=0&&n<12960).slice(-5):[];return o}
 
 /* ---------- Finger-Steuerung wie auf dem echten Board ----------
    Hinterer Finger (h) auf dem Tail: antippen = Pop, seitlich ziehen = Shove-it (kurz 180°, weit 360°), nach unten = Impossible.
@@ -384,6 +394,16 @@ function superSeq(seed,round){
 const superAt=(seed,i)=>superSeq(seed,i/SUPER.n|0)[i%SUPER.n];
 /* s={ok:{},done:0}; i = laufende Nummer des Bildes. true, wenn damit eine Super-Kombo voll ist. Reihenfolge der Meldungen egal. */
 function superHit(s,seed,i,id,q){if(!Number.isInteger(i)||i<0||i>=200||!(q>=.5)||superAt(seed,i).id!=id)return false;const r=i/SUPER.n|0,k=s.ok[r]??=[];if(k.includes(i))return false;k.push(i);if(k.length<SUPER.n)return false;s.done++;return true}
+
+/* ---------- Wert der Boards ----------
+   SKV: Sammelboards aus sammlung.js. PRV: Preise der Teile, gleich wie in KIND (tests/sammlung.js prüft das).
+   Dazu kommen 100 je gewonnenem Board-Duell, höchstens 1.000. */
+const SKV={toast:500,gurr:700,sockel:900,karton:1200,bubu:1500,glibber:2000,chromi:2600,lava:3300,disco:4200,socker:5000,kater:7000,gold:10000};
+const PRV={pt:{check:150,waves:250,sun:300,bolt:400,flame:600,stars:500,drip:700,skull:900,galaxy:1200},gr:{line:120,check:250,rays:400,camo:500,name:350},wh:{core:150,stripe:300,gold:500,glow:900},tr:{black:200,red:300,gold:800,teal:450}};
+const WINV=100,WINMAX=10,prv=(k,i)=>Object.hasOwn(PRV[k],i)?PRV[k][i]:0;
+const worth=b=>(b.sk?SKV[b.sk]||0:prv('pt',b.pt)+prv('gr',b.gr))+prv('wh',b.wh)+prv('tr',b.tr)+WINV*(b.w||0);
+/* Gegen Fremde nur Boards mit ähnlichem Wert: anfangs höchstens das 1,5-Fache, nach 50 s Warten höchstens das 2,5-Fache */
+const fairPair=(a,b,ms=0)=>{const x=Math.max(500,a),y=Math.max(500,b);return Math.max(x,y)/Math.min(x,y)<=Math.min(2.5,1.5+ms/50000)};
 </script>
 <script>/* ---------- Teile, Muster, Aufgaben, Level ---------- */
 const WHEELS={solid:{n:'Klassisch',p:0},core:{n:'Dunkler Kern',p:150,core:'#1b2a35'},stripe:{n:'Streifen',p:300,stripe:1},gold:{n:'Goldkern',p:500,core:'#f0b429'},glow:{n:'Leuchtrollen',p:900,m:7,core:'#ffffff',lv:4}};
@@ -411,13 +431,13 @@ const PATS={
  galaxy:{n:'Galaxie',p:1200,lv:6,f(g,W,H,a,b,c){const r=RN(77);for(let i=0;i<60;i++){const u=r(),x=W*(.5+.42*Math.sin(u*7)+(r()-.5)*.3),y=H*u,R=W*(.12+r()*.3),q=g.createRadialGradient(x,y,0,x,y,R);const k=i%2?b:c;q.addColorStop(0,k+'66');q.addColorStop(1,k+'00');g.fillStyle=q;g.fillRect(x-R,y-R,2*R,2*R)}g.fillStyle='#fff';for(let i=0;i<220;i++){const s=r()**5*11+1.5;g.globalAlpha=.4+r()*.6;if(s>7)star(g,W*r(),H*r(),s*1.8,4,.18);else{g.beginPath();g.arc(W*r(),H*r(),s/2,0,7);g.fill()}}g.globalAlpha=1}},
 };
 const PAL=['#0a2233','#ffffff','#e8352a','#ff7a1a','#ffd23f','#58c04a','#0f8a6b','#19b3ad','#1489c4','#2b3fa8','#8a4bd0','#ff5fa2','#8a5a3a','#b9c6ce'];
-const BASE={pt:'stripe',c1:'#1489c4',c2:'#ffd23f',c3:'#e8352a',gr:'plain',cg:'#e8352a',wh:'solid',cw:'#fff6e0',tr:'silver',nm:'',art:''};
+const BASE={pt:'stripe',c1:'#1489c4',c2:'#ffd23f',c3:'#e8352a',gr:'plain',cg:'#e8352a',wh:'solid',cw:'#fff6e0',tr:'silver',nm:'',art:'',sk:'',w:0,ow:[]};
 const KIND={pt:PATS,gr:GRIPS,wh:WHEELS,tr:TRUCKS};
-function drawDeck(cv,b,art){const g=cv.getContext('2d'),W=cv.width,H=cv.height;g.save();g.setTransform(W/512,0,0,H/2048,0,0);g.fillStyle=b.c1;g.fillRect(0,0,512,2048);(PATS[b.pt]||PATS.stripe).f(g,512,2048,b.c1,b.c2,b.c3);
+function drawDeck(cv,b,art,m){const g=cv.getContext('2d'),W=cv.width,H=cv.height;g.save();g.setTransform(W/512,0,0,H/2048,0,0);if(b.sk){skinDeck(g,SKINS[b.sk],m);g.restore();return}g.fillStyle=b.c1;g.fillRect(0,0,512,2048);(PATS[b.pt]||PATS.stripe).f(g,512,2048,b.c1,b.c2,b.c3);
   if(art)g.drawImage(art,0,0,512,2048);
   if(b.nm){g.translate(256,1024);g.rotate(-Math.PI/2);g.font='400 200px "Deck Head","Arial Black",sans-serif';g.textAlign='center';g.textBaseline='middle';const w=g.measureText(b.nm).width,s=Math.min(1.3,1350/w);g.scale(s,s);g.lineJoin='round';g.lineWidth=36;g.strokeStyle='#0a2233';g.strokeText(b.nm,0,8);g.fillStyle='#fff';g.fillText(b.nm,0,8)}
   g.restore()}
-function drawGrip(cv,b){const g=cv.getContext('2d'),W=512,H=2048,c=b.cg;g.setTransform(cv.width/W,0,0,cv.height/H,0,0);g.fillStyle='#1c242b';g.fillRect(0,0,W,H);g.fillStyle=c;
+function drawGrip(cv,b,m){const g=cv.getContext('2d'),W=512,H=2048,c=b.cg;g.setTransform(cv.width/W,0,0,cv.height/H,0,0);g.fillStyle='#1c242b';g.fillRect(0,0,W,H);g.fillStyle=c;if(b.sk){skinGrip(g,SKINS[b.sk],m);g.fillStyle=c;g.fillRect(0,0,W,300);return}
   if(b.gr=='line'){g.save();g.translate(0,H*.3);g.rotate(-.35);g.fillRect(-200,0,1200,46);g.restore()}
   if(b.gr=='check'){const s=W/8;for(let i=0;i<8;i++)for(let j=0;j<32;j++)if((i+j)%2&&(j<9||j>22))g.fillRect(i*s,j*s,s,s)}
   if(b.gr=='rays'){for(let i=0;i<18;i+=2){g.beginPath();g.moveTo(W/2,H/2);const a=i/18*6.283;g.lineTo(W/2+Math.cos(a)*3000,H/2+Math.sin(a)*3000);g.lineTo(W/2+Math.cos(a+.349)*3000,H/2+Math.sin(a+.349)*3000);g.fill()}}
@@ -436,12 +456,12 @@ const TASKS={
 const tasksFor=k=>{let s=0;for(const c of k)s=(s*31+c.charCodeAt(0))%2147483646;const r=RN(s+1);r();r();const p=Object.keys(TASKS),o=[];while(o.length<3)o.push(p.splice(r()*p.length|0,1)[0]);return o.map(id=>({id,n:0}))};
 /* Runde verbuchen: verändert m, liefert Zusammenfassung */
 function bookRound(m,r,today=dayKey()){
-  const out={xp:Math.round(r.score/10),coins:Math.round(r.score/20),tasks:[],ups:[],streak:0,combo:r.cc||0},y=new Date(today+'T12:00');y.setDate(y.getDate()-1);
+  const out={xp:Math.round(r.score/10),coins:Math.round(r.score/20),tasks:[],ups:[],streak:0,combo:r.cc||0,toast:r.tc||0},y=new Date(today+'T12:00');y.setDate(y.getDate()-1);
   if(!m.day||m.day.d!=today)m.day={d:today,t:tasksFor(today)};
-  out.coins+=out.combo;
+  out.coins+=out.combo+out.toast;
   if(m.last!=today&&r.log.length){m.streak=m.last==dayKey(y)?(m.streak||0)+1:1;m.last=today;out.streak=20*Math.min(7,m.streak);out.coins+=out.streak}
   for(const q of m.day.t){const T=TASKS[q.id];if(q.n>=T.g)continue;const v=T.f(r);q.n=Math.min(T.g,T.one?Math.max(q.n,v):q.n+v);if(q.n>=T.g){out.coins+=T.c;out.tasks.push(T)}}
-  const a=lvOf(m.xp).l;m.xp+=out.xp;const b=lvOf(m.xp).l;for(let l=a+1;l<=b;l++){const c=100+25*l;out.coins+=c;out.ups.push({l,c,u:[...PLACES.filter(p=>p.lv==l).map(p=>'Ort: '+p.n),...Object.values(KIND).flatMap(k=>Object.values(k)).filter(i=>i.lv==l).map(i=>i.n),...(l==2?['Deck selbst bemalen']:[])]})}
+  const a=lvOf(m.xp).l;m.xp+=out.xp;const b=lvOf(m.xp).l;for(let l=a+1;l<=b;l++){const c=100+25*l;out.coins+=c;out.ups.push({l,c,u:[...PLACES.filter(p=>p.lv==l).map(p=>'Ort: '+p.n),...Object.values(KIND).flatMap(k=>Object.values(k)).filter(i=>i.lv==l).map(i=>i.n),...(l==2?['Deck selbst bemalen']:[]),...SKL.filter(s=>s.lv==l).map(s=>'Sammelboard '+s.n+(s.p?'':' geschenkt'))]})}
   m.coins+=out.coins;return out}
 
 /* ---------- Kleine 3D-Engine (WebGL2): x rechts, y nach vorn, z oben ---------- */
@@ -479,15 +499,27 @@ void main(){vec4 q=M*vec4(p,1.);w=q.xyz;N=mat3(M)*n;C=c;T=t;K=int(m+.5);S=LP*q;g
 const FS=`#version 300 es
 precision highp float;precision highp sampler2DShadow;
 in vec3 w,N,C;in vec2 T;in vec4 S;flat in int K;out vec4 o;
-uniform sampler2D A,G;uniform sampler2DShadow H;uniform vec3 eye,sun,sunC,sky,gnd,fog;uniform vec2 fd;uniform float time,glow,flat_;
+uniform sampler2D A,G;uniform sampler2DShadow H;uniform vec3 eye,sun,sunC,sky,gnd,fog;uniform vec2 fd;uniform float time,glow,flat_,fin;
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float ln(vec2 p,float s,float t){vec2 g=abs(fract(p/s-.5)-.5)*s,d=fwidth(p)*1.2;vec2 l=1.-smoothstep(vec2(t),vec2(t)+d,g);float fade=clamp(1.-max(d.x,d.y)/s*1.6,0.,1.);return max(l.x,l.y)*fade;}
+vec3 hsv(float h){return clamp(abs(fract(h+vec3(0.,.667,.333))*6.-3.)-1.,0.,1.);}
+/* Glitzer: jede Zelle hat eine eigene Neigung und blitzt nur aus einem Winkel auf */
+float spark(vec2 t,vec3 n,vec3 v,float z,float th){vec2 q=t*vec2(z,z*4.),i=floor(q);float a=h2(i),d=length(fract(q)-.5);float p=fract(a*13.7+dot(v,vec3(2.1,1.7,2.9))*1.6+time*.12);return step(th-.25,h2(i+5.))*smoothstep(th-.12,1.,1.-abs(p-.5)*1.1)*smoothstep(.48,.1,d);}
 void main(){
  vec3 n=normalize(N),v=normalize(eye-w),b=pow(C,vec3(2.2));float sp=.12,sh=24.;vec3 em=vec3(0);
  vec2 g=abs(n.z)>.6?w.xy:abs(n.x)>abs(n.y)?w.yz:w.xz;
- if(K==1){b=pow(texture(A,T).rgb,vec3(2.2));sp=.55;sh=70.;}
- else if(K==2){b=pow(texture(G,T).rgb,vec3(2.2));float q=h2(floor(T*vec2(190.,760.)));b*=.75+.5*q;sp=.04+.16*step(.97,q);sh=10.;}
+ if(K==1){b=pow(texture(A,T).rgb,vec3(2.2));sp=.55;sh=70.;
+   /* Oberflächen der Sammelboards */
+   if(fin>.5){float hi=max(max(b.r,b.g),b.b);vec3 rd=reflect(-v,n);
+    if(fin<1.5){sp=1.6;sh=140.;}
+    else if(fin<2.5){em+=(spark(T,n,v,70.,.80)+spark(T+3.7,n,v,120.,.9))*mix(vec3(1.),hsv(h2(floor(T*vec2(70.,280.)))),.55);sp=1.1;}
+    else if(fin<3.5){float s=sin(rd.y*9.+rd.x*5.+rd.z*7.);b=mix(b,b*(.55+.75*smoothstep(-.5,.9,s))+.25*pow(max(s,0.),8.),.85);sp=1.8;sh=90.;}
+    else if(fin<4.5){em+=b*smoothstep(.12,.7,b.r-b.b)*(.75+.55*sin(time*2.2+T.y*22.+ns(T*vec2(7.,28.))*5.));sp=.15;}
+    else if(fin<5.5){vec2 q=T*vec2(17.,68.),i=floor(q);float w=h2(i);float l=step(.07,fract(q.x))*step(.07,fract(q.y));vec3 tn=normalize(n+(vec3(w,h2(i+9.),h2(i+21.))-.5)*.9);float k=pow(max(dot(reflect(-v,tn),normalize(sun+vec3(sin(time*.8)*.6,0.,0.))),0.),14.);b*=.8+.35*w*l;em+=l*k*mix(vec3(1.),hsv(w+time*.08),.6)*1.3;sp=.9;}
+    else if(fin<6.5){vec3 r=hsv(fract(T.y*1.6+T.x*.5+dot(v,vec3(1.3,.7,.9))*1.7));b=mix(b,b*.7+r*r*.42,.55);em+=spark(T,n,v,90.,.93)*r;sp=1.3;}
+    else{float s=sin(rd.y*8.+rd.x*4.+rd.z*6.);b*=mix(vec3(.72,.62,.42),vec3(1.35,1.22,.85),smoothstep(-.6,.8,s));em+=spark(T,n,v,80.,.9)*vec3(1.,.85,.45);sp=2.;sh=60.;}}}
+ else if(K==2){b=pow(texture(G,T).rgb,vec3(2.2));float q=h2(floor(T*vec2(190.,760.)));b*=.75+.5*q;sp=.04+.16*step(.97,q);sh=10.;if(fin>1.5&&fin!=4.)em+=spark(T,n,v,150.,.985)*mix(vec3(1.),pow(texture(G,T).rgb,vec3(2.2))*2.,.5);}
  else if(K==3){float l=ln(g,.42,.009);b=mix(b*(.86+.26*h2(floor(g/.42))),vec3(.62,.80,.88),l*.42);sp=.3;sh=60.;}
  else if(K==4){b*=.86+.22*ns(w.xy*1.3)+.12*ns(w.xy*9.);sp=.06;}
  else if(K==5){vec2 q=g/vec2(.9,1.15),i=floor(q),f=fract(q);float r=h2(i+floor(C.xy*90.)),wn=step(.2,f.x)*step(f.x,.8)*step(.24,f.y)*step(f.y,.8);
@@ -557,7 +589,7 @@ class Renderer{
     for(const i of o.items){g.uniformMatrix4fv(this.dep.u.M,false,i.M||ID);g.bindVertexArray(i.m.a);g.drawArrays(g.TRIANGLES,0,i.m.n)}g.disable(g.POLYGON_OFFSET_FILL);
     g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,W,H);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
     const L=h=>hex(h).map(x=>x**2.2),u=this.main.u;g.useProgram(this.main.P);g.uniformMatrix4fv(u.VP,false,vp);g.uniformMatrix4fv(u.LP,false,lp);g.uniform3fv(u.eye,o.eye);g.uniform3fv(u.sun,sun);
-    g.uniform3fv(u.sunC,L(E.sunC).map(x=>x*E.sunI));g.uniform3fv(u.sky,L(E.amb).map(x=>x*E.ambI));g.uniform3fv(u.gnd,L(E.gnd).map(x=>x*E.ambI));g.uniform3fv(u.fog,L(E.hor));g.uniform2fv(u.fd,E.fog);g.uniform1f(u.time,o.t||0);g.uniform1f(u.glow,E.glow||0);g.uniform1f(u.flat_,0);
+    g.uniform3fv(u.sunC,L(E.sunC).map(x=>x*E.sunI));g.uniform3fv(u.sky,L(E.amb).map(x=>x*E.ambI));g.uniform3fv(u.gnd,L(E.gnd).map(x=>x*E.ambI));g.uniform3fv(u.fog,L(E.hor));g.uniform2fv(u.fd,E.fog);g.uniform1f(u.time,o.t||0);g.uniform1f(u.glow,E.glow||0);g.uniform1f(u.flat_,0);g.uniform1f(u.fin,this.fin||0);
     [this.tA,this.tG,this.sm].forEach((t,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t)});g.uniform1i(u.A,0);g.uniform1i(u.G,1);g.uniform1i(u.H,2);g.activeTexture(g.TEXTURE0);
     for(const i of o.items){g.uniformMatrix4fv(u.M,false,i.M||ID);g.bindVertexArray(i.m.a);g.drawArrays(g.TRIANGLES,0,i.m.n)}
     const s=this.skyP.u;g.useProgram(this.skyP.P);g.depthFunc(g.LEQUAL);g.uniformMatrix4fv(s.I,false,inv(vp));g.uniform3fv(s.eye,o.eye);g.uniform3fv(s.top,L(E.top));g.uniform3fv(s.hor,L(E.hor));g.uniform3fv(s.sun,E.disk||E.sun);g.uniform3fv(s.disc,L(E.disc));g.uniform3fv(s.cloud,L(E.cloud||'#ffffff'));g.uniform4fv(s.opt,E.opt);g.bindVertexArray(this.qv);g.drawArrays(g.TRIANGLES,0,3);g.depthFunc(g.LESS);
@@ -656,17 +688,18 @@ function arrowMesh(fn){const M=new GL3.Mesh(),N=30,c=GL3.hex('#ffd23f'),P=[...Ar
   const F=P.map((p,i)=>{const t=nz(s(P[Math.min(N,i+1)],P[Math.max(0,i-1)])),up=nz(cr(s(P[N],P[0]),s(P[N>>1],P[0]))),u=nz(cr(t,up));return{p,t,u,w:up}}),pt=(f,r,a,k=0)=>{const n=[0,1,2].map(i=>f.u[i]*Math.cos(a)+f.w[i]*Math.sin(a));return{p:f.p.map((x,i)=>x+n[i]*r+f.t[i]*k),n}};
   M.grid(N,8,(u,v)=>pt(F[Math.round(u*N)],.055,v*6.2832),c,0);const e=F[N];M.grid(1,14,(u,v)=>pt(e,u?.001:.17,v*6.2832,u?.38:0),c,0);M.grid(1,14,(u,v)=>pt(e,u?.17:.001,v*6.2832,0),c,0);return M}
 </script>
+<script src="sammlung.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>Math.round(n).toLocaleString('de-DE');
 /* ---------- Speicher (gleicher Schlüssel wie Version 1) ---------- */
-let mem={best:{},got:{},goofy:false,snd:true,voice:true,seen:false,xp:0,coins:300,own:{},board:{...BASE},place:'pool',day:null,streak:0,last:'',inp:'',boards:null,cur:'stamm',bot:{wurf:1000,finger:1000},id:'',tok:'',name:0,srv:'',held:null};
+let mem={best:{},got:{},goofy:false,snd:true,voice:true,seen:false,xp:0,coins:300,own:{},board:{...BASE},place:'pool',day:null,streak:0,last:'',inp:'',boards:null,cur:'stamm',bot:{wurf:1000,finger:1000},id:'',tok:'',name:0,srv:'',held:null,had:{},toasts:0};
 try{Object.assign(mem,JSON.parse(localStorage.getItem('flipphone')||'{}'));mem.board={...BASE,...mem.board}}catch{}
 const save=()=>{const e=mem.boards?.find(x=>x.id==mem.cur);if(e)e.b=mem.board;try{localStorage.setItem('flipphone',JSON.stringify(mem));return true}catch{return false}};
 if(!mem.boards)mem.boards=[{id:'stamm',b:mem.board,inc:{}}];
 {const c=mem.boards.find(x=>x.id==mem.cur)||mem.boards[0];mem.cur=c.id;mem.board=c.b={...BASE,...c.b}}
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghijklmnopqrstuvwxyz012345'[b%32]).join('');
 if(!mem.id){mem.id=rid(24);mem.tok=rid(40);mem.name=Math.random()*12960|0}save();
-const curB=()=>mem.boards.find(x=>x.id==mem.cur),worth=b=>Object.keys(KIND).reduce((s,k)=>s+(KIND[k][b[k]]?.p||0),0),rank=w=>w>=1800?'Legendär':w>=1000?'Episch':w>=450?'Selten':'';
+const curB=()=>mem.boards.find(x=>x.id==mem.cur),rank=w=>w>=5000?'Kult':w>=1800?'Legendär':w>=1000?'Episch':w>=450?'Selten':'';
 const level=()=>lvOf(mem.xp),owns=(k,i)=>!KIND[k][i].p||!!mem.own[k+':'+i]||curB().inc?.[k]==i;
 const today=()=>{const d=dayKey();if(!mem.day||mem.day.d!=d){mem.day={d,t:tasksFor(d)};save()}return mem.day};
 
@@ -676,8 +709,14 @@ let board={...mem.board},artImg=null,bm=null,placeId=mem.place,envM=null,envId='
 const tA=document.createElement('canvas'),tG=document.createElement('canvas');tA.width=tG.width=512;tA.height=tG.height=2048;
 let geoKey='';
 function dress(){ // Board neu einkleiden
-  if(!R)return;drawDeck(tA,board,artImg);R.setTex(R.tA,tA);drawGrip(tG,board);R.setTex(R.tG,tG);
+  if(!R)return;const g=R.g;R.own??=[R.tA,R.tG];for(const k in R.moods||{})R.moods[k].forEach(t=>g.deleteTexture(t));R.moods={};[R.tA,R.tG]=R.own;R.mood='';R.fin=FIN[SKINS[board.sk]?.fin]||0;
+  if(board.sk)setMood('n');else{drawDeck(tA,board,artImg);R.setTex(R.tA,tA);drawGrip(tG,board);R.setTex(R.tG,tG)}
   const k=[board.c1,board.c2,board.wh,board.cw,board.tr].join();if(k!=geoKey){geoKey=k;bm=R.up(boardMesh(board),bm)}}
+/* Gesichter der Sammelboards: je Stimmung einmal gezeichnet, danach nur umgeschaltet */
+function setMood(m){if(!R||!board.sk||R.mood==m)return;R.mood=m;[R.tA,R.tG]=R.moods[m]??=(()=>{const a=R.tex(),g=R.tex();drawDeck(tA,board,null,m);R.setTex(a,tA);drawGrip(tG,board,m);R.setTex(g,tG);return[a,g]})()}
+const allMoods=()=>{for(const m of['b','h','w','s','n'])setMood(m)};
+let md={m:'n',until:0};const feel=(m,ms=1500)=>{md={m,until:performance.now()+ms}};
+const wear=async b=>{board={...b};await loadArt(board.art);dress()};
 $('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();R=null});$('gl').addEventListener('webglcontextrestored',()=>{bm=envM=null;geoKey=envId='';arr={};boot();dress()});
 function loadArt(u){return new Promise(r=>{if(!u){artImg=null;return r()}const i=new Image();i.onload=()=>{artImg=i;r()};i.onerror=()=>{artImg=null;r()};i.src=u})}
 const env=()=>PLACES.find(p=>p.id==placeId)||PLACES[0];
@@ -755,6 +794,7 @@ function drawFx(){const T=performance.now();fxs=fxs.filter(f=>T-f.t0<f.d);
     else if(f.k=='ln'){og.globalAlpha=.55;og.lineWidth=f.w;og.lineCap='round';const y=f.y+f.v*s;og.beginPath();og.moveTo(f.x,y);og.lineTo(f.x,y+f.l);og.stroke()}
     else if(f.k=='ring'){og.globalAlpha=(1-u)*.85;og.lineWidth=14*(1-u)+1;og.beginPath();og.arc(f.x,f.y,f.r*(1-(1-u)**3)+10,0,7);og.stroke()}
     else if(f.k=='ray'){og.globalAlpha=f.a*Math.sin(Math.PI*Math.min(1,u*1.15));og.fillStyle='#fff3b0';og.beginPath();for(let i=0;i<f.n;i++){const a=i/f.n*6.283+s*.7,b=a+3.1416/f.n;og.moveTo(f.x,f.y);og.lineTo(f.x+Math.cos(a)*f.r,f.y+Math.sin(a)*f.r);og.lineTo(f.x+Math.cos(b)*f.r,f.y+Math.sin(b)*f.r)}og.fill()}
+    else if(f.k=='to'){if(f.al.st==1)drawToast(f,u,s)}
     else{const z=u<.18?.4+u/.18*.8:1.2-.2*Math.min(1,(u-.18)/.12);og.save();og.translate(f.x,f.y-u*16);og.rotate(-.09);og.font=`400 ${f.r}px "Titan One","Deck Head",sans-serif`;og.textAlign='center';og.textBaseline='middle';const q=z*Math.min(1,(innerWidth-36)/og.measureText(f.s).width/1.1);og.scale(q,q);og.globalAlpha=Math.min(1,(1-u)*3);og.lineJoin='round';og.lineWidth=20;og.strokeStyle='#0a2233';og.strokeText(f.s,3,7);og.lineWidth=12;og.strokeStyle='#fff';og.strokeText(f.s,0,0);og.lineWidth=5;og.strokeStyle='#6a3fd0';og.strokeText(f.s,0,0);og.fillStyle='#ffd23f';og.fillText(f.s,0,0);og.restore()}}}
 /* Trick als kleines Bild: mit Fingern die zwei Schritte, beim Werfen die Drehrichtungen */
 function trickPic(cv,t){
@@ -793,6 +833,7 @@ const el=stageEl();if(!R||!bm||!el)return;needEnv();let demo=null,zones=false;
   else if(name=='ort'){q=qv([0,0,1],-.6);yaw=V.yaw+Math.sin(a*.25)*.5}
   const c=[0,0,V.z+lift],eye=[Math.sin(yaw)*Math.cos(pit)*-dist,-Math.cos(yaw)*Math.cos(pit)*dist,c[2]+Math.sin(pit)*dist];
   parts=parts.filter(p=>{p.l-=dt;if(p.l<=0)return false;p.v[2]-=(p.d?.4:placeId=='mond'?2:7)*dt;for(let i=0;i<3;i++)p.p[i]+=p.v[i]*dt;if(p.p[2]<.03){p.p[2]=.03;p.v[2]*=-.35;p.v[0]*=.7;p.v[1]*=.7}p.a=Math.min(p.d?.4:1,p.l*(p.d?.8:2));if(p.d)p.s+=dt*.6;return true});
+  if(board.sk){const t=performance.now();setMood(md.until>t?md.m:name=='play'&&fg.st=='air'?'w':t%3900<150||t%9100>8950?'b':'n')}
   R.draw({env:name=='shop'?{...env(),sun:[-.45,-.9,.75],sunI:2,sunC:'#ffffff'}:env(),eye,at:c,fov,shift,t:a,items:[{m:envM},{m:bm,M:GL3.mat(q,[0,0,z-ZR+(name=='shop'||name=='home'||name=='rs'?ZR:0)+(name=='shop'?-ZR:.4-.0)-(name=='home'||name=='rs'?.4:0)])}],over,parts:parts.length<400?parts:parts.slice(-400)});
   drawFingers(demo,zones&&!$('show').classList.contains('on'));
 }
@@ -847,15 +888,15 @@ async function ensureSensor(){
 /* ---------- Bildschirme ---------- */
 let cur='home',mode=['copy','lern'].includes(mem.mode)?mem.mode:'free',mins=[2,3].includes(mem.mins)?mem.mins:1,G=null,showT=null,showAt=0;
 function go(id){
-  if(cur=='shop'&&id!='shop'){keepBoard();board={...mem.board};dress()}
+  if(cur=='shop'&&id!='shop'){keepBoard();board={...mem.board};dress()}if(cur=='det'&&id!='det')wear(mem.board);$('say')?.remove();
   if(cur=='ort'&&id!='ort'){placeId=mem.place}
   document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==id));cur=id;const s=$(id);s.scrollTop=0;const sh=s.querySelector('.sheet');if(sh)sh.scrollTop=0;parts=[];if(id!='play'){fxs=[];og.setTransform(1,0,0,1,0,0);og.clearRect(0,0,ov.width,ov.height)}
-  ({book,home,more:opts,shop,ort,task:tasks,duel:duelUI})[id]?.()}
+  ({book,home,alb:album,more:opts,shop,ort,task:tasks,duel:duelUI})[id]?.()}
 const keepBoard=()=>{const b={...board};for(const k in KIND)if(!owns(k,b[k]))b[k]=mem.board[k];mem.board=b;save()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur=='shop')keepBoard()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
-window.appBack=()=>{if($('paint').classList.contains('on'))$('pD').click();else if($('show').classList.contains('on'))$('show').classList.remove('on');else if(!$('pickS').hidden)pickBack();else if(cur=='wait')$('wX').click();else if(cur!='play'&&cur!='home')go('home')};
-function home(){const v=level();$('hL').textContent=v.l;$('hX').textContent=`${nf(v.x)} / ${nf(v.n)} XP`;$('hB').style.width=v.x/v.n*100+'%';$('hC').textContent=nf(mem.coins);const o=today().t.filter(q=>q.n<TASKS[q.id].g).length;$('tN').hidden=!o;$('tN').textContent=o;pickUI()}
+window.appBack=()=>{if($('paint').classList.contains('on'))$('pD').click();else if($('show').classList.contains('on'))$('show').classList.remove('on');else if(!$('pickS').hidden)pickBack();else if(cur=='wait')$('wX').click();else if(cur=='det')go('alb');else if(cur!='play'&&cur!='home')go('home')};
+function home(){const v=level();$('hL').textContent=v.l;const ns=nextSk(),lo=ns?Math.max(0,...SKL.filter(s=>s.lv<ns.lv).map(s=>xpAt(s.lv))):0;$('hX').textContent=ns?`Noch ${nf(xpTo(ns.lv))} XP bis ${ns.n}`:`${nf(v.x)} / ${nf(v.n)} XP`;$('hB').style.width=(ns?clamp((mem.xp-lo)/(xpAt(ns.lv)-lo),0,1):v.x/v.n)*100+'%';$('hV').innerHTML=`${rkTag(worth(mem.board))} ${mem.cur=='stamm'?'Stammboard, ':mem.board.sk?SKINS[mem.board.sk].n+', ':''}Wert ${nf(worth(mem.board))}`;talk('hi',.7,900);$('hC').textContent=nf(mem.coins);const o=today().t.filter(q=>q.n<TASKS[q.id].g).length;$('tN').hidden=!o;$('tN').textContent=o;pickUI()}
 function times(){$('times').innerHTML=[1,2,3].map(n=>`<button data-n="${n}" aria-pressed="${n==mins}">${n} Min<small>${mem.best[mk()+n]?'Rekord '+nf(mem.best[mk()+n]):'Kein Rekord'}</small></button>`).join('')}
 const inpUI=()=>document.querySelectorAll('.inp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==(mem.inp||'wurf')));
 for(const s of document.querySelectorAll('.inp'))s.onclick=e=>{const b=e.target.closest('button');if(b){mem.inp=b.dataset.v;save();pickUI();if(cur=='duel')duelUI()}};
@@ -893,12 +934,12 @@ let tab='bd',shopTop=false,spinFree=false;
 const TABS=[['bd','Boards'],['pt','Muster'],['art','Eigenes Bild'],['col','Farben'],['nm','Schriftzug'],['gr','Griptape'],['wh','Rollen'],['tr','Achsen']];
 const pal=(k,v)=>`<div class="pal" data-k="${k}">${PAL.map(c=>`<button data-c="${c}" style="--c:${c}" aria-label="Farbe ${c}" aria-pressed="${v==c}"></button>`).join('')}</div>`;
 function shop(){
-  $('sC').textContent=nf(mem.coins);shopTop=tab=='gr';
-  $('tabs').innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" aria-pressed="${k==tab}">${n}</button>`).join('');
+  $('sC').textContent=nf(mem.coins);const TB=board.sk?TABS.filter(([k])=>['bd','wh','tr'].includes(k)):TABS;if(!TB.some(([k])=>k==tab))tab='bd';shopTop=tab=='gr';
+  $('tabs').innerHTML=TB.map(([k,n])=>`<button data-t="${k}" aria-pressed="${k==tab}">${n}</button>`).join('');
   const K=KIND[tab],el=$('tab'),l=level().l;
   if(K){el.innerHTML=`<div class="items">${Object.entries(K).map(([i,o])=>`<button class="it" data-i="${i}" aria-pressed="${board[tab]==i}">${tab=='pt'||tab=='gr'?'<canvas width="88" height="352"></canvas>':`<span class="sw" style="background:${tab=='tr'?o.c:i=='gold'?'#f0b429':i=='core'?'#1b2a35':board.cw}"></span>`}${o.n}<br>${owns(tab,i)?'':o.lv>l?`<small>Level ${o.lv}</small>`:`<span class="coin">${o.p}</span>`}</button>`).join('')}</div>`+(tab=='gr'?`<div class="cols" style="min-height:0"><div><span>Farbe</span>${pal('cg',board.cg)}</div></div>`:tab=='wh'?`<div class="cols" style="min-height:0"><div><span>Farbe</span>${pal('cw',board.cw)}</div></div>`:'');
     el.querySelectorAll('canvas').forEach(c=>{const i=c.parentNode.dataset.i;tab=='pt'?drawDeck(c,{...board,pt:i,nm:''}):drawGrip(c,{...board,gr:i})})}
-  else if(tab=='bd'){el.innerHTML=`<div class="items">${mem.boards.map(e=>`<button class="it" data-b="${e.id}" aria-pressed="${e.id==mem.cur}"><canvas width="88" height="352"></canvas>${e.id=='stamm'?'Stammboard':rank(worth(e.b))||'Board'}${e.won?'<s>Beute</s>':''}</button>`).join('')}${mem.boards.length<8?`<button class="it" data-n="1"><span class="sw" style="background:#fff;display:grid;place-items:center;font:400 26px/1 var(--head)">+</span>Neues Board<br><span class="coin">${NEWB}</span></button>`:''}</div><p id="artM" style="margin:4px 0 0;font-size:15px">${mem.cur=='stamm'?'Dein Stammboard kannst du nie verlieren.':'Dieses Board kannst du im Board-Duell einsetzen.'}</p>`;
+  else if(tab=='bd'){el.innerHTML=`<div class="items"><button class="it" data-go="alb"><span class="sw" style="background:var(--sun);display:grid;place-items:center;font:400 26px/1 var(--head)">★</span>Zur Sammlung</button>${mem.boards.map(e=>`<button class="it" data-b="${e.id}" aria-pressed="${e.id==mem.cur}"><canvas width="88" height="352"></canvas>${e.id=='stamm'?'Stammboard':bname(e.b)}<br><small>Wert ${nf(worth(e.b))}</small>${e.won?'<s>Beute</s>':''}</button>`).join('')}${ownB().length<8?`<button class="it" data-n="1"><span class="sw" style="background:#fff;display:grid;place-items:center;font:400 26px/1 var(--head)">+</span>Neues Board<br><span class="coin">${NEWB}</span></button>`:''}</div><p id="artM" style="margin:4px 0 0;font-size:15px">${mem.cur=='stamm'?'Dein Stammboard kannst du nie verlieren.':`${curB().b.sk?'Rollen und Achsen kannst du tauschen, das erhöht den Wert. ':''}Dieses Board kannst du im Board-Duell einsetzen.`}</p>`;
     mem.boards.forEach(e=>{const c=el.querySelector(`[data-b="${e.id}"] canvas`),d=i=>drawDeck(c,e.b,i);d();if(e.b.art){const i=new Image();i.onload=()=>d(i);i.src=e.b.art}})}
   else if(tab=='col')el.innerHTML=`<div class="cols"><div><span>Grund</span>${pal('c1',board.c1)}</div><div><span>Akzent 1</span>${pal('c2',board.c2)}</div><div><span>Akzent 2</span>${pal('c3',board.c3)}</div></div>`;
   else if(tab=='nm'){el.innerHTML=`<div style="min-height:132px"><p style="margin:4px 0 10px">Dein Schriftzug auf dem Deck, bis zu 12 Zeichen.</p><input type="text" id="nm" maxlength="12" autocomplete="off" aria-label="Schriftzug"></div>`;$('nm').value=board.nm;$('nm').oninput=e=>{board.nm=e.target.value.trim();dress()}}
@@ -910,12 +951,50 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.data
 const NEWB=250;
 async function pick(id){keepBoard();const e=mem.boards.find(x=>x.id==id);mem.cur=id;mem.board=e.b;save();board={...e.b};await loadArt(board.art);dress()}
 const addBoard=(b,inc,won)=>{const e={id:rid(10),b:{...BASE,...b},inc:inc||{},won:!!won};mem.boards.push(e);return e};
-$('tab').onclick=e=>{const w=e.target.closest('[data-b]');if(w){pick(w.dataset.b).then(()=>keep('.items',shop));return}
+$('tab').onclick=e=>{if(e.target.closest('[data-go]'))return;const w=e.target.closest('[data-b]');if(w){pick(w.dataset.b).then(()=>keep('.items',shop));return}
   if(e.target.closest('[data-n]')){if(mem.coins<NEWB){$('artM').textContent=`Dir fehlen noch ${nf(NEWB-mem.coins)} Münzen.`;return}mem.coins-=NEWB;const r=()=>PAL[Math.random()*PAL.length|0],n=addBoard({...BASE,c1:r(),c2:r(),c3:r()});audio();cash();pick(n.id).then(()=>{burst([board.c1,board.c2,board.c3],40,1.4);shop()});return}
   if(e.target.id=='pG'){$('file').click();return}
   const i=e.target.closest('.it'),c=e.target.closest('[data-c]');if(i){board[tab]=i.dataset.i;keep('.items',shop);dress()}else if(c){const k=c.parentNode.dataset.k,s=`.pal[data-k=${k}]`;board[k]=c.dataset.c;const x=document.querySelector('.items')?.scrollLeft;keep(s,shop);if(x)document.querySelector('.items').scrollLeft=x;dress()}else if(e.target.id=='pO')paintOpen()};
 $('buy').onclick=()=>{const o=KIND[tab][board[tab]];if(mem.coins<o.p||o.lv>level().l)return;mem.coins-=o.p;mem.own[tab+':'+board[tab]]=1;mem.board={...mem.board,[tab]:board[tab]};save();audio();cash();burst([board.c1,board.c2,board.c3,'#ffd23f'],50,1.4);shop()};
-{const s=$('shop').querySelector('.stage');s.style.touchAction='none';s.onpointerdown=e=>{drag={x:e.clientX,s:spin};spinFree=true;s.setPointerCapture(e.pointerId)};s.onpointermove=e=>{if(drag){spin=drag.s+(e.clientX-drag.x)*.012}};s.onpointerup=s.onpointercancel=()=>drag=null}
+for(const n of['shop','det']){const s=$(n).querySelector('.stage');s.style.touchAction='none';s.onpointerdown=e=>{drag={x:e.clientX,s:spin};spinFree=true;s.setPointerCapture(e.pointerId)};s.onpointermove=e=>{if(drag){spin=drag.s+(e.clientX-drag.x)*.012}};s.onpointerup=s.onpointercancel=()=>drag=null}
+/* ---------- Sammlung ---------- */
+const ownB=()=>mem.boards.filter(e=>!e.b.sk),skB=id=>mem.boards.filter(e=>e.b.sk==id).sort((a,b)=>worth(b.b)-worth(a.b)),hasSk=id=>!!skB(id).length||mem.held?.e.b.sk==id;
+const bname=b=>b.sk?SKINS[b.sk].n:({Selten:'Seltenes Board',Episch:'Episches Board','Legendär':'Legendäres Board',Kult:'Kult-Board'})[rank(worth(b))]||'Board',rkTag=w=>{const n=rank(w);return`<span class="rk r${['','Selten','Episch','Legendär','Kult'].indexOf(n)}">${n||'Normal'}</span>`};
+const newSk=id=>{const s=SKINS[id];mem.had[id]=1;return addBoard({sk:id,c1:s.c[0],c2:s.c[1],c3:s.c[2],cg:s.c[0]})};
+const xpAt=l=>{let s=0;for(let i=1;i<l;i++)s+=need(i);return s},xpTo=l=>Math.max(0,xpAt(l)-mem.xp),openSk=s=>!!mem.had[s.id]||s.lv>0&&level().l>=s.lv,skOf=id=>SKL.find(s=>s.id==id),nextSk=()=>SKL.find(s=>s.lv>level().l&&!mem.had[s.id]);
+/* Geschenke: Toni Toast mit Level 2, der Goldene Toast nach 25 gefangenen Toasts. Liefert die neuen Boards. */
+function gifts(){const o=[];if(level().l>=2&&!mem.had.toast)o.push('toast');if(mem.toasts>=TOASTS&&!mem.had.gold)o.push('gold');o.forEach(newSk);if(o.length)save();return o}
+function pairUp(){if(mem.pair||!hasSk('sockel')||!hasSk('socker'))return false;mem.pair=1;mem.coins+=500;save();return true}
+const nextLine=()=>{const s=nextSk();if(!s)return'';const l=lvOf(mem.xp);return`<b>Nächstes Sammelboard: ${s.n}</b><small>Ab Level ${s.lv}, noch ${nf(xpTo(s.lv))} XP</small><span class="pg"><i style="width:${100-100*xpTo(s.lv)/Math.max(1,xpTo(s.lv)+mem.xp)}%"></i></span>`};
+function album(){const n=SKL.filter(s=>hasSk(s.id)).length;$('aN').textContent=`${n}/${SKL.length}`;$('aW').textContent=nf(mem.boards.reduce((a,e)=>a+worth(e.b),0)+(mem.held?worth(mem.held.e.b):0));$('aC').textContent=nf(mem.coins);
+  const nl=nextLine();$('aX').hidden=!nl;$('aX').innerHTML=nl;const l=level().l;
+  $('aG').innerHTML=SKL.map(s=>{const c=skB(s.id).length,own=hasSk(s.id),op=openSk(s),sec=s.id=='gold'&&!mem.had.gold;return`<button class="sk ${own?'own':op?'':'lock'}" data-det="${s.id}"><canvas width="100" height="400"></canvas>${own?`<s>${c>1?c+'×':'✓'}</s>`:''}<b>${sec?'???':s.n}</b>${own?`<em>${nf(worth(skB(s.id)[0]?.b||mem.held.e.b))}</em>`:op?`<em class="coin">${nf(mem.had[s.id]?backP(s.id):s.p)}</em>`:sec?'Geheim':'Ab Level '+s.lv}</button>`}).join('');
+  $('aG').querySelectorAll('.sk').forEach(b=>{const id=b.dataset.det,c=b.querySelector('canvas');if(id=='gold'&&!mem.had.gold){const g=c.getContext('2d');g.fillStyle='#0a2233';g.fillRect(0,0,100,400);g.fillStyle='#ffd23f';g.font='400 76px "Deck Head",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',50,204)}else drawDeck(c,{...BASE,sk:id},null,hasSk(id)?'h':'n')});
+  $('aT').innerHTML=`<b>Toast-Alarm: ${nf(Math.min(TOASTS,mem.toasts))} von ${TOASTS} gefangen</b><small>${mem.had.gold?'Das geheime Board gehört dir.':'Im Freestyle fällt einmal pro Runde ein Toast vom Himmel. Lande schnell einen Trick, bevor er unten ist. Wer 25 fängt, bekommt das geheime Board.'}</small><span class="pg"><i style="width:${Math.min(1,mem.toasts/TOASTS)*100}%"></i></span>`}
+let detId='';
+function detail(id,gift){const s=skOf(id);if(id=='gold'&&!mem.had.gold){$('aT').scrollIntoView({block:'center',behavior:'smooth'});return}
+  detId=id;const o=skB(id)[0]||(mem.held?.e.b.sk==id?mem.held.e:null),b=o?o.b:{...BASE,sk:id,c1:s.c[0],c2:s.c[1],c3:s.c[2],cg:s.c[0]},w=worth(b),op=openSk(s),pr=mem.had[id]?backP(id):s.p,btn=$('eB');
+  if(cur!='det')go('det');spinFree=false;spin=0;shopTop=false;wear(b).then(()=>{if(cur=='det')talk('hi',1,400)});
+  $('eN').textContent=s.n;$('eR').innerHTML=`${rkTag(w)}<b>Wert ${nf(w)}</b>`;$('eT').textContent=(gift?'Geschenk für dich! ':'')+s.story;
+  $('eF').innerHTML=`<div class="${o?'w':''}"><small>Material</small>${s.mat}</div>`+(o?`<div><small>Gewonnene Duelle</small>${b.w||0}${b.w?`, Wert +${nf(b.w*WINV)}`:''}</div><div><small>Vorbesitzer</small>${b.ow?.length?b.ow.map(nameOf).join(', '):'Keine, Erstbesitz'}</div>`:`<div><small>${op?'Preis':'Noch bis Level '+s.lv}</small>${op?nf(pr)+' Münzen':nf(xpTo(s.lv))+' XP'}</div>`);
+  const c=o&&o.id==mem.cur;btn.disabled=c||!o&&(!op||mem.coins<pr)||o&&o==mem.held?.e;btn.textContent=c?'Fährst du gerade':o?'Dieses Board fahren':!op?`Ab Level ${s.lv}`:mem.coins<pr?`Noch ${nf(pr-mem.coins)} Münzen nötig`:`${mem.had[id]?'Zurückholen':'Kaufen'} für ${nf(pr)} Münzen`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-det]');if(b){audio();detail(b.dataset.det)}});
+$('eB').onclick=async()=>{const s=skOf(detId);audio();let o=skB(detId)[0];
+  if(!o){const pr=mem.had[detId]?backP(detId):s.p;if(!openSk(s)||mem.coins<pr)return;mem.coins-=pr;o=newSk(detId);const two=pairUp();board={...mem.board};await pick(o.id);detail(detId);cash();burst([...s.c,'#ffffff'],80,1.7);feel('h',2200);talk('top',1,500);if(two)$('eT').textContent='Das Paar ist wieder zusammen! Dafür gibt es 500 Münzen.';return}
+  board={...mem.board};await pick(o.id);go('home')};
+/* ---------- Persönlichkeit: Sprechblase und Gebrabbel ---------- */
+let sayT=0;
+function babble([f,ty],s,v=.05){if(!mem.snd||!ac)return;const n=Math.min(9,Math.ceil(s.length/3.2));for(let i=0;i<n;i++)tone(f*(.85+Math.random()*.45)*(i==n-1&&/[?!]/.test(s)?1.35:1),.075,ty,v*(ty=='sine'?2.4:ty=='triangle'?2:1),i*.082)}
+/* k = Anlass, p = Wahrscheinlichkeit */
+function talk(k,p=1,delay=0){const s=SKINS[board.sk],id=board.sk;if(!s||Math.random()>p)return;clearTimeout(sayT);sayT=setTimeout(()=>{const el=stageEl();if(!el||board.sk!=id)return;$('say')?.remove();const d=document.createElement('div'),t=s[k][Math.random()*s[k].length|0];d.id='say';d.textContent=t;el.append(d);babble(s.vo,t);sayT=setTimeout(()=>d.remove(),1700+t.length*28)},delay)}
+/* ---------- Toast-Alarm: einmal pro Freestyle-Runde ---------- */
+const toastN=()=>mem.had.gold||mem.toasts>TOASTS?`Insgesamt ${nf(mem.toasts)}`:`${mem.toasts} von ${TOASTS}`;
+function toastTick(){const g=G,a=g?.al;if(!a||!g.on)return;const t=performance.now();
+  if(!a.st&&t-g.t0>a.at&&fg.st=='idle'&&det.st=='idle'&&!g.t3){a.st=1;a.t=t;a.d=g.inp=='finger'?8000:12000;addFx({k:'to',al:a,d:a.d});show('Toast-Alarm!','Lande einen Trick, bevor er unten ist');tone(1568,.5,'sine',.25);tone(2093,.7,'sine',.2,.12);buzz([30,40,30])}
+  else if(a.st==1&&t-a.t>a.d){a.st=3;if(fg.st=='idle'&&det.st=='idle')show('','Platsch. Butterseite unten.');tone(160,.2,'sine',.3);tone(90,.3,'sine',.3,.1)}}
+function toastCatch(quiet){const a=G.al;if(a?.st!=1)return;a.st=2;mem.toasts++;G.tc=(G.tc||0)+25;save();const r=$('play').querySelector('.stage').getBoundingClientRect(),x=innerWidth/2,y=r.top+r.height/2;starburst(x,y,calm?10:30,460,120,['#ffd23f','#fff1b8','#ff7a1a']);hypeText('BUTTER-',y-30,56,260);hypeText('SEITE!',y+30,56,260);[784,988,1175,1568].forEach((f,i)=>tone(f,.13,'square',.09,.25+i*.08));if(!quiet)show($('pts').firstChild?.textContent||'',`Toast gefangen! ${toastN()}, +25 Münzen`)}
+function drawToast(f,u,s){const r=$('play').querySelector('.stage').getBoundingClientRect(),x=innerWidth*.8+Math.sin(s*2.1)*20,y0=Math.min(r.bottom-70,$('sup').getBoundingClientRect().bottom+108),y=y0+(r.bottom-15-y0)*u;og.save();og.globalAlpha=Math.min(1,s*4);og.translate(x,y);og.rotate(Math.sin(s*2.1+.6)*.18);og.scale(.15,.15);
+  og.lineWidth=9;og.strokeStyle=INK;for(const k of[-1,-.35,.35,1]){og.beginPath();og.moveTo(k*250,-470);og.lineTo(k*90,-200);og.stroke()}og.beginPath();og.moveTo(-262,-460);og.bezierCurveTo(-240,-760,240,-760,262,-460);for(let i=0;i<4;i++)og.quadraticCurveTo(262-65.5-i*131,-520,262-131*(i+1),-460);og.closePath();inkd(og,'#e8352a',15);og.beginPath();og.moveTo(-70,-486);og.quadraticCurveTo(-80,-640,0,-684);og.quadraticCurveTo(80,-640,70,-486);og.quadraticCurveTo(0,-512,-70,-486);og.fillStyle='#fff';og.fill();toastBody(og,u>.7?'w':Math.sin(s*2)>.96?'b':'n');og.restore()}
 /* Malen */
 const art=document.createElement('canvas');const AW=384,AH=1536,AK=1.5;art.width=AW;art.height=AH;const ag=art.getContext('2d',{willReadFrequently:true}),baseC=document.createElement('canvas');baseC.width=256;baseC.height=1024;
 let tool='b2',pcol='#e8352a',hist=[],zoom=0;const pcv=$('pcv'),pg=pcv.getContext('2d');
@@ -961,14 +1040,14 @@ async function run(duel,les){
   if(les&&fing()){mem.lf=true;save()}duel=duel?.type?duel:null;lastDuel=duel;const mins_=duel?(duel.type=='board'?3:1):mins,mode_=duel?'free':les?'copy':mode;
   if(location.protocol!='file:')try{await Promise.race([document.documentElement.requestFullscreen?.(),wait(600)]);screen.orientation?.lock?.('portrait')?.catch?.(()=>{})}catch{}
   try{navigator.wakeLock?.request('screen').then(l=>lock=l,()=>{})}catch{}
-  const me=G={score:0,log:[],succ:0,on:false,target:null,last:null,lastAt:0,rep:{},len:duel?.len||mins_*60000,mode:mode_,duel,les,inp:mem.inp,seq:[],si:0,combo:{n:0,ids:[]},land:-1e9,bestC:0,cc:0,ch:0,sjN:0,sjP:0,sjs:0,sup:mode_=='free'?{seed:duel?.mid||rid(12),i:0,ok:{},done:0}:null};fxs=[];loadVoice();
+  const me=G={score:0,log:[],succ:0,on:false,target:null,last:null,lastAt:0,rep:{},len:duel?.len||mins_*60000,mode:mode_,duel,les,inp:mem.inp,seq:[],si:0,combo:{n:0,ids:[]},land:-1e9,bestC:0,cc:0,ch:0,sjN:0,sjP:0,sjs:0,al:mode_=='free'&&!duel&&!sim?{st:0,at:(duel?.len||mins_*60000)*(.3+Math.random()*.3)}:null,sup:mode_=='free'?{seed:duel?.mid||rid(12),i:0,ok:{},done:0}:null};fxs=[];loadVoice();if(board.sk)allMoods();
   $('score').textContent='0';$('time').textContent=mins_+':00';$('pad').hidden=!fing()||sim;fg.reset();$('barI').style.width='100%';for(const i of['pts','want','how'])$(i).textContent='';$('name').textContent='Wirf!';
   $('sj').hidden=mode_!='free';supUI();$('skip').hidden=mode_!='copy'||!!les?.loop;$('cmb').hidden=true;$('lS').textContent=les?'Übung':'Punkte';$('lT').textContent=les?'Gelandet':'Zeit';
   $('sim').hidden=!sim;go('play');$('play').className='scr on';
   if(les){$('count').hidden=true;$('score').textContent='';$('time').textContent='0';me.len=Infinity;det.reset();me.on=true;me.t0=performance.now();next();return}
-  $('count').hidden=false;$('ct').textContent=(duel?`Gegen ${duel.opp.name} (${duel.opp.elo}). `:'')+(sim?'Tippe gleich auf „Testwurf“.':fing()?'Erst hinten antippen, dann vorn wischen.':'Handy flach halten, Oberkante von dir weg');vs();
+  $('count').hidden=false;$('ct').textContent=(duel?`Gegen ${duel.opp.name} (${duel.opp.elo}). ${duel.type=='board'&&duel.opp.board?`Es geht um: ${bname(duel.opp.board)}, Wert ${nf(worth(duel.opp.board))}. `:''}`:'')+(sim?'Tippe gleich auf „Testwurf“.':fing()?'Erst hinten antippen, dann vorn wischen.':'Handy flach halten, Oberkante von dir weg');vs();
   for(const n of[3,2,1]){$('cn').textContent=n;tone(440,.1);if(duel?.net&&n==3)await wait(Math.max(0,duel.at-performance.now()-2400));await wait(800);if(G!=me)return}
-  $('count').hidden=true;tone(880,.25);det.reset();me.on=true;me.t0=performance.now();if(duel?.net)netLoop(me);if(mode_=='copy')next();else hint()}
+  $('count').hidden=true;tone(880,.25);talk('hi',.7,500);det.reset();me.on=true;me.t0=performance.now();if(duel?.net)netLoop(me);if(mode_=='copy')next();else hint()}
 const hint=()=>{$('name').textContent=fing()?'Los!':'Wirf!';$('how').textContent=fing()?'Hinten antippen, dann vorn wischen. Rechts siehst du den nächsten Trick für die Super-Kombo.':'Kurz ruhig halten, dann werfen.'};
 function vs(){const d=G?.duel;$('want').innerHTML=d?`<span class="vs">${esc(d.opp.name)}: ${nf(d.opp.score||0)}${d.oc>1?` · Kombo ${d.oc}`:''}${d.os?` · ★ ${d.os%SUPER.n||SUPER.n}/${SUPER.n}`:''}</span>`:''}
 function next(){
@@ -1012,6 +1091,7 @@ function onThrow(r){
     $('name').textContent=n;$('how').textContent=`${word(c.q)}${G.t3?`, Wurf ${G.t3.n} von ${SJUMP.throws}`:r.sj?', im Supersprung':G.inp=='finger'?'':`, ${r.air.toFixed(2).replace('.',',')} s in der Luft`}${rep<1?`, Wiederholung ${rep*100} %`:''}`;
     show('+'+nf(p),full?`Super-Kombo! +${SUPER.coins+cc} Münzen`:sh?`Super-Kombo ${S.i%SUPER.n} von ${SUPER.n}${cn>1?`, Kombo ${cn}`:''}`:cn>1?`Kombo ${cn}: +${cc} Münzen`:'');G.log.push({n,p:tp,q:c.q,t:c.t});mark(c.t);say(id,cn,full);beat(full?9:cn);celebrate(cn,full);
     if(full)jingle(7);else if(cn>1){jingle(cn);burst(['#ffd23f','#ffffff',board.c3],14*Math.min(6,cn),1.5)}else good(c.q);if(sh&&!full)tone(880*2**((si%SUPER.n)/12),.16,'triangle',.16,.3);buzz(cn>1?[40,40,40]:40);G.last=c.t;G.lastQ=c.q;G.landed=0;G.lastAt=now-(G.inp=='finger'?9e4:0);
+    if(c.q<.5){feel('s');talk('bad',.6,300)}else{feel('h',c.q>.93||cn>3?2000:1100);if(!full&&G.al?.st!=1)talk(c.q>.93||cn>3?'top':'land',cn>3?.5:.3,650);toastCatch(full)}
   }else{
     if(G.wait)return;const T=G.target,m=match(r,T)*(r.k??1),ok=match(r,T)>=.5,me=G,multi=G.seq.length>1,L=G.les;
     if(ok){p=L?0:Math.round(T.v*1.5*m/5)*5;G.parts.push({n:T.n,p,q:m,t:T});mark(T);buzz(40);if(multi&&G.si<G.seq.length-1)say(T.id,2);
@@ -1023,23 +1103,23 @@ function onThrow(r){
       G.wait=true;if(L)$('time').textContent=G.succ;setTimeout(()=>{me.wait=false;if(G==me&&me.on)next()},multi?2100:1500)}
     else{show('Nochmal',fing()&&!sim?`Das war: ${c.t.n}\nTipp: ${fingerHint(T,fg.last,mem.goofy)}`:`Das war: ${c.t.n}`);badS();buzz([60,60,60]);
       G.si=0;G.parts=[];aim(1300);setTimeout(()=>{if(G==me&&me.on&&!me.wait)$('play').className='scr on'},900)}
-    $('play').className='scr on '+(ok?'ok':'no')}
+    $('play').className='scr on '+(ok?'ok':'no');feel(ok?'h':'s');talk(ok?m>.93?'top':'land':'bad',.35,400)}
   G.score+=p;if(!G.les)$('score').textContent=nf(G.score);if(G.mode=='free'&&!r.sj&&wurf()&&G.ch>=1)setTimeout(startThrows,1100)}
 function show(a,b){$('pts').textContent=a;if(b){const s=document.createElement('small');s.textContent=b;$('pts').append(s)}}
 function mark(t){if(sim)return;mem.got[t.id]=(mem.got[t.id]||0)+1;save()}
 function finish(){
   const g=G;if(g.duel&&!g.duel.done){settleDuel(g);return}G=null;fg.reset();fxs=[];try{lock?.release()?.catch?.(()=>{})}catch{}try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}
-  if(g.les){go(g.les.back);return}
+  if(g.duel?.type=='board')wear(mem.board);if(g.les){go(g.les.back);return}
   const k=(g.inp=='finger'?'f-':'')+g.mode+g.len/60000,old=mem.best[k]||0,rec=!sim&&!g.duel&&g.score>old,du=g.duel;if(rec)mem.best[k]=g.score;
   if(du){mem.coins=Math.max(0,mem.coins+du.coins)}
-  const a=lvOf(mem.xp),o=sim?{xp:0,coins:0,tasks:[],ups:[],streak:0,combo:0}:bookRound(mem,g);save();
+  const a=lvOf(mem.xp),o=sim?{xp:0,coins:0,tasks:[],ups:[],streak:0,combo:0,toast:0}:bookRound(mem,g),got=sim?[]:gifts();save();
   $('rTop').textContent=`${g.mode=='free'?'Freestyle':'Nachmachen'}, ${g.len/60000} Min`;$('rS').textContent=nf(g.score);
   $('rB').textContent=sim?'Testlauf ohne Belohnung':rec?'Neuer Rekord!':old?'Rekord: '+nf(old):'Kein Trick gelandet';$('rC').textContent=(o.coins+(du?.coins||0)<0?'−':'+')+nf(Math.abs(o.coins+(du?.coins||0)));$('rX').textContent='+'+nf(o.xp)+' XP';
   $('again').textContent=du?'Neues Duell':'Nochmal';if(du){$('rTop').textContent=`${nf(g.score)} : ${nf(du.opp.score)} gegen ${du.opp.name}`;$('rS').textContent=du.r==null?'Noch offen':['Verloren','Remis','Gewonnen'][du.r*2];$('rB').textContent=du.msg}$('rS').style.fontSize=du?'clamp(36px,12vw,56px)':'';
-  const b=lvOf(mem.xp);$('rLv').innerHTML=`<h2>Level ${b.l}</h2><span class="xp"><i style="width:${(o.ups.length?0:a.x/a.n)*100}%"></i></span><small>${nf(b.x)} von ${nf(b.n)} XP</small>`+o.ups.map(u=>`<div class="up"><b>Level ${u.l} erreicht!</b>+${u.c} Münzen${u.u.length?'. Neu: '+u.u.join(', '):''}</div>`).join('');
-  $('rT').innerHTML=(du?`${du.type=='elo'?`<div class="row"><span><b>${du.net?'Elo online':'Elo gegen Computer'}</b></span><em>${du.elo} (${du.de<0?'−':'+'}${Math.abs(du.de)})</em></div>`:''}${du.coins?`<div class="row"><span><b>Einsatz</b></span><em class="coin">${du.coins<0?'−':'+'}${Math.abs(du.coins)}</em></div>`:''}`:'')+(g.sup?.done?`<div class="row"><i class="ck y">★</i><span><b>Super-Kombo${g.sup.done>1?` ${g.sup.done}×`:''} geschafft</b></span><em>+${nf(g.sup.done*SUPER.pts)}</em></div>`:'')+(g.sjs?`<div class="row"><i class="ck y">↑</i><span><b>Supersprünge</b></span><em>${g.sjs}</em></div>`:'')+(g.bestC>1||g.cc?`<div class="row"><span><b>Beste Kombo: ${g.bestC} ${g.bestC>1?'Tricks':'Trick'}</b><small>Extra-Münzen aus allen Kombos</small></span><em class="coin">${o.combo}</em></div>`:'')+(o.streak?`<div class="row"><span><b>Serien-Bonus, Tag ${mem.streak}</b></span><em class="coin">${o.streak}</em></div>`:'')+o.tasks.map(T=>`<div class="row"><i class="ck y">✓</i><span><b>${T.t}</b></span><em class="coin">${T.c}</em></div>`).join('');
+  const b=lvOf(mem.xp);$('rLv').innerHTML=`<h2>Level ${b.l}</h2><span class="xp"><i style="width:${(o.ups.length?0:a.x/a.n)*100}%"></i></span><small>${nf(b.x)} von ${nf(b.n)} XP</small>`+o.ups.map(u=>`<div class="up"><b>Level ${u.l} erreicht!</b>+${u.c} Münzen${u.u.length?'. Neu: '+u.u.join(', '):''}${SKL.filter(s=>s.lv==u.l).map(s=>`<button class="x" data-det="${s.id}">${s.n} ansehen</button>`).join('')}</div>`).join('')+(got.includes('gold')?`<div class="up"><b>Geheimes Board!</b>25 Toasts gefangen. Der Goldene Toast gehört dir.<button class="x" data-det="gold">Ansehen</button></div>`:'')+(nextLine()?`<div class="albN">${nextLine()}</div>`:'');
+  $('rT').innerHTML=(du?`${du.type=='elo'?`<div class="row"><span><b>${du.net?'Elo online':'Elo gegen Computer'}</b></span><em>${du.elo} (${du.de<0?'−':'+'}${Math.abs(du.de)})</em></div>`:''}${du.coins?`<div class="row"><span><b>Einsatz</b></span><em class="coin">${du.coins<0?'−':'+'}${Math.abs(du.coins)}</em></div>`:''}`:'')+(g.sup?.done?`<div class="row"><i class="ck y">★</i><span><b>Super-Kombo${g.sup.done>1?` ${g.sup.done}×`:''} geschafft</b></span><em>+${nf(g.sup.done*SUPER.pts)}</em></div>`:'')+(g.tc?`<div class="row"><i class="ck y">✓</i><span><b>Toast gefangen</b><small>${toastN()}${mem.had.gold?'':' bis zum geheimen Board'}</small></span><em class="coin">${g.tc}</em></div>`:'')+(g.sjs?`<div class="row"><i class="ck y">↑</i><span><b>Supersprünge</b></span><em>${g.sjs}</em></div>`:'')+(g.bestC>1||g.cc?`<div class="row"><span><b>Beste Kombo: ${g.bestC} ${g.bestC>1?'Tricks':'Trick'}</b><small>Extra-Münzen aus allen Kombos</small></span><em class="coin">${o.combo}</em></div>`:'')+(o.streak?`<div class="row"><span><b>Serien-Bonus, Tag ${mem.streak}</b></span><em class="coin">${o.streak}</em></div>`:'')+o.tasks.map(T=>`<div class="row"><i class="ck y">✓</i><span><b>${T.t}</b></span><em class="coin">${T.c}</em></div>`).join('');
   $('rL').innerHTML=g.log.length?g.log.slice().sort((x,y)=>y.p-x.p).map(x=>`<div class="row"><span><b>${esc(x.n)}</b><small>${word(x.q)}</small></span><em>${nf(x.p)}</em></div>`).join(''):'<p>Diesmal keiner. Schau in die Anleitung, wie du wirfst.</p>';
-  go('rs');setTimeout(()=>{const i=$('rLv').querySelector('.xp i');if(i)i.style.width=b.x/b.n*100+'%'},250);
+  go('rs');feel(du&&du.r===0?'s':'h',4000);if(g.log.length)talk(du?du.r==1?'win':du.r===0?'bad':'land':rec?'top':'land',1,700);setTimeout(()=>{const i=$('rLv').querySelector('.xp i');if(i)i.style.width=b.x/b.n*100+'%'},250);
   for(const i of[0,1,2])tone([523,659,784][i],.2,'square',.1,i*.13);if(o.ups.length||rec||du?.r==1){burst([board.c1,board.c2,board.c3,'#ffd23f','#ffffff'],90,1.8);if(o.ups.length)setTimeout(cash,500)}}
 function hold(b,fn){let t;const off=()=>{clearTimeout(t);b.classList.remove('h')};b.addEventListener('pointerdown',()=>{b.classList.add('h');t=setTimeout(()=>{off();fn()},750)});for(const e of['pointerup','pointercancel','pointerleave'])b.addEventListener(e,off);b.addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.repeat)fn()})}
 hold($('quit'),()=>{if(G&&G.on){G.on=false;finish()}});hold($('skip'),()=>{if(G&&G.on&&!G.wait)next()});
@@ -1054,19 +1134,21 @@ const SRV='https://duell-server-production.up.railway.app',srvUrl=()=>(mem.srv||
 async function net(a,d={}){if(!srvUrl())throw Error('Der Online-Server ist noch nicht eingerichtet.');let r;const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
   try{r=await fetch(srvUrl()+'/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a,id:mem.id,tok:mem.tok,...d}),signal:c.signal})}catch{throw Error('Keine Verbindung zum Server.')}finally{clearTimeout(t)}
   const j=await r.json().catch(()=>({e:'Antwort vom Server unlesbar.'}));if(!r.ok)throw Error(j.e||'Serverfehler');return j}
-const san=b=>{const c=cleanBoard(b,true),o={...BASE};for(const k in KIND)if(Object.hasOwn(KIND[k],c[k]))o[k]=c[k];for(const k of['c1','c2','c3','cg','cw','nm','art'])o[k]=c[k];return o};
+const san=b=>{const c=cleanBoard(b,true),o={...BASE};for(const k in KIND)if(Object.hasOwn(KIND[k],c[k]))o[k]=c[k];for(const k of['c1','c2','c3','cg','cw','nm','art','sk','w','ow'])o[k]=c[k];return o};
+/* so geht das Board ins Duell: mit mir als letztem Vorbesitzer im Board-Pass */
+const offer=b=>({...b,ow:[...(b.ow||[]),mem.name].slice(-5)});
 const incOf=b=>Object.fromEntries(Object.keys(KIND).map(k=>[k,b[k]]));
 /* Einsatz liegt während des Duells im Treuhandfach mem.held */
 const heldBack=()=>{if(mem.held){mem.boards.push(mem.held.e);mem.held=null;save()}};
-function takeStake(mid){const i=mem.boards.findIndex(x=>x.id==stake);if(i<0)return;if(mem.cur==stake)pick('stamm');mem.held={mid,e:mem.boards.splice(i,1)[0]};save()}
+function takeStake(mid){const i=mem.boards.findIndex(x=>x.id==stake);if(i<0)return;if(mem.cur==stake){mem.cur='stamm';mem.board=mem.boards.find(x=>x.id=='stamm').b}mem.held={mid,e:mem.boards.splice(i,1)[0]};save();wear(mem.held.e.b)}
 function duelUI(){
   if(mem.held&&!mem.held.mid)heldBack();
   inpUI();const inp=mem.inp||'wurf',el=netInfo?.elo?.[inp];$('dN').textContent=nameOf(mem.name);$('dE').textContent=duelW=='bot'?mem.bot[inp]:el??mem.bot[inp];$('dS').textContent=(el!=null&&duelW!='bot'?'Elo online':'Elo gegen Computer')+(inp=='finger'?', mit Fingern':', mit Werfen');
   for(const b of $('dK').children)b.setAttribute('aria-pressed',b.dataset.v==dk);
-  const own=mem.boards.filter(b=>b.id!='stamm');if(!own.some(b=>b.id==stake))stake=own[0]?.id||'';
-  $('dB').innerHTML=dk!='board'?'':own.length?`<b>Dein Einsatz</b><div class="items">${own.map(e=>`<button class="it" data-s="${e.id}" aria-pressed="${e.id==stake}"><canvas width="88" height="352"></canvas>${rank(worth(e.b))||'Board'}${e.b.art||e.b.nm?'<s>Eigen</s>':''}</button>`).join('')}</div>`:`<div class="warn" style="margin:4px 0 8px">Dein Stammboard ist sicher und kann nicht eingesetzt werden. Bau dir in der Werkstatt unter „Boards“ ein zweites für ${NEWB} Münzen.</div>`;
+  const own=mem.boards.filter(b=>b.id!='stamm').sort((a,b)=>worth(a.b)-worth(b.b));if(!own.some(b=>b.id==stake))stake=own.find(b=>!b.b.sk)?.id||'';const sb=own.find(b=>b.id==stake); // Sammelboards nie von selbst einsetzen
+  $('dB').innerHTML=dk!='board'?'':own.length?`<b>Dein Einsatz</b><div class="items">${own.map(e=>`<button class="it" data-s="${e.id}" aria-pressed="${e.id==stake}"><canvas width="88" height="352"></canvas>${bname(e.b)}<br><small>Wert ${nf(worth(e.b))}</small>${e.b.art||e.b.nm?'<s>Eigen</s>':''}</button>`).join('')}</div><p class="stk">${sb?`Du setzt „${bname(sb.b)}“ ein, Wert ${nf(worth(sb.b))}. Verlierst du, ist es weg. Gewinnst du, steigt sein Wert um ${WINV}.`:'Tippe auf das Board, das du einsetzen willst.'}</p>`:`<div class="warn" style="margin:4px 0 8px">Dein Stammboard ist sicher und kann nicht eingesetzt werden. Hol dir ein Sammelboard oder bau dir in der Werkstatt unter „Boards“ ein zweites für ${NEWB} Münzen.</div>`;
   own.forEach(e=>{const c=$('dB').querySelector(`[data-s="${e.id}"] canvas`);if(!c)return;drawDeck(c,e.b);if(e.b.art){const i=new Image();i.onload=()=>drawDeck(c,e.b,i);i.src=e.b.art}});
-  const on=!!srvUrl();document.querySelectorAll('#duel [data-m]').forEach(b=>b.disabled=(b.dataset.m!='bot'&&!on)||(dk=='board'&&!own.length));$('dC').hidden=true;if(!$('dM').dataset.k)$('dM').textContent=on?'':'Online-Duelle starten, sobald der Server eingerichtet ist. Gegen den Computer geht es sofort.';delete $('dM').dataset.k;
+  const on=!!srvUrl();document.querySelectorAll('#duel [data-m]').forEach(b=>b.disabled=(b.dataset.m!='bot'&&!on)||(dk=='board'&&!sb));$('dC').hidden=true;if(!$('dM').dataset.k)$('dM').textContent=on?'':'Online-Duelle starten, sobald der Server eingerichtet ist. Gegen den Computer geht es sofort.';delete $('dM').dataset.k;
   if(on)net('hello',{name:mem.name}).then(async r=>{netInfo=r;if(duelW!='bot'){$('dE').textContent=r.elo[inp]??1000;$('dS').textContent=`Elo online, ${r.w} Siege, ${r.l} Niederlagen`}const p=await net('poll');if(p.st=='idle'&&!G){for(const x of p.box)await applyBox(x);if(mem.held&&mem.held.mid!='bot')heldBack()}
     const t=await net('top',{inp});$('dH').hidden=!t.top.length;$('dT').innerHTML=t.top.map((x,i)=>`<div class="row ${x.me?'me':''}"><em>${i+1}</em><span><b>${esc(x.name)}</b><small>${+x.w} Siege</small></span><em>${+x.elo}</em></div>`).join('')}).catch(e=>{if(duelW!='bot')dMsg(e.message)})}
 const dMsg=m=>{$('dM').textContent=m;$('dM').dataset.k=1};
@@ -1074,7 +1156,7 @@ $('dK').onclick=e=>{const b=e.target.closest('button');if(b){dk=b.dataset.v;duel
 $('dR').onclick=()=>{mem.name=Math.random()*12960|0;save();duelUI()};
 $('srv').onchange=async e=>{let v=e.target.value.trim();if(v&&!/^https?:\/\//.test(v))v='https://'+v;mem.srv=v;e.target.value=v;save();netInfo=null;if(!v){$('srvM').textContent='';return}$('srvM').textContent='Prüfe…';try{await net('hello',{name:mem.name});$('srvM').textContent='Verbunden. Online-Duelle sind bereit.'}catch(x){$('srvM').textContent=x.message}};
 /* Computergegner */
-function botBoard(w){const o={...BASE},r=()=>PAL[Math.random()*PAL.length|0];let best=null;for(let i=0;i<40;i++){const c={...o,c1:r(),c2:r(),c3:r(),cg:r(),cw:r()};for(const k in KIND){const a=Object.keys(KIND[k]).filter(x=>x!='name');c[k]=a[Math.random()*a.length|0]}if(c.c1==c.c2||c.c1==c.c3||c.c2==c.c3)continue;const d=Math.abs(worth(c)-w);if(!best||d<best.d)best={d,c}}return best?.c||o}
+function botBoard(w,sk){if(sk&&Math.random()<.6){const l=SKL.filter(s=>s.id!='gold'&&SKV[s.id]>=w*.7&&SKV[s.id]<=w*1.5);if(l.length){const s=l[Math.random()*l.length|0];return{...BASE,sk:s.id,c1:s.c[0],c2:s.c[1],c3:s.c[2],cg:s.c[0],ow:[Math.random()*12960|0]}}}const o={...BASE},r=()=>PAL[Math.random()*PAL.length|0];let best=null;for(let i=0;i<40;i++){const c={...o,c1:r(),c2:r(),c3:r(),cg:r(),cw:r()};for(const k in KIND){const a=Object.keys(KIND[k]).filter(x=>x!='name');c[k]=a[Math.random()*a.length|0]}if(c.c1==c.c2||c.c1==c.c3||c.c2==c.c3)continue;const d=Math.abs(worth(c)-w);if(!best||d<best.d)best={d,c}}return best?.c||o}
 function botPlan(elo,len){const s=clamp((elo-600)/1100,.05,1.5),P=[],rep={};let t=3000,n=0,ids=[];while(t<len-800){const L=LADDER.filter(x=>x.id[0]!='c'),i=Math.min(L.length-1,Math.floor((Math.random()**1.3)*(6+s*20))),q=clamp(.45+s*.35+Math.random()*.35,0,1);if(Math.random()<.82+s*.1){const k=rep[L[i].id]||0;rep[L[i].id]=k+1;const go=n&&Math.random()<.25+s*.35&&!ids.includes(L[i].id);ids=go?[...ids,L[i].id]:[L[i].id];n=ids.length;P.push([t,ptsFor(L[i],q,k,false,n),n])}else{n=0;ids=[]}t+=(5400-1700*s)*(.7+Math.random()*.6)}return P}
 function botTick(){const d=G.duel;if(!d||d.net)return;const t=performance.now()-G.t0;let ch=false;while(d.plan.length&&d.plan[0][0]<=t){{const x=d.plan.shift();d.opp.score+=x[1];d.oc=x[2]}ch=true}if(ch)vs()}
 /* Ergebnis verbuchen */
@@ -1088,7 +1170,7 @@ async function settleDuel(g){
     else{d.r=null;d.elo=netInfo?.elo?.[g.inp||'wurf']??1000;d.de=0;d.coins=0;d.msg='Öffne später „Online“, dann wird das Ergebnis nachgetragen.'}}
   save();G=g;finish()}
 async function boardResult(type,r,opp){if(type!='board')return r==1?'+50 Münzen':r?'Niemand verliert etwas':'Der andere bekommt deine Münzen';
-  const h=mem.held;mem.held=null;if(r>0&&h)mem.boards.push(h.e);let m=r==1?'Das Board gehört jetzt dir!':r?'Beide behalten ihr Board':'Dein Board ist weg';if(r==1){const b=san(opp);if(mem.boards.length>=8){mem.coins+=300;m='Deine Garage ist voll. Du bekommst 300 Münzen.'}else{const e=addBoard(b,incOf(b),true);save();await pick(e.id)}}save();return m}
+  const h=mem.held;mem.held=null;board={...mem.board};if(r>0&&h){if(r==1)h.e.b={...h.e.b,w:Math.min(WINMAX,(h.e.b.w||0)+1)};mem.boards.push(h.e)}let m=r==1?`„${bname(san(opp))}“ gehört jetzt dir! Wert ${nf(worth(san(opp)))}`:r?'Beide behalten ihr Board':h?`„${bname(h.e.b)}“ ist weg.${h.e.b.sk&&!hasSk(h.e.b.sk)?` In der Sammlung kannst du es für ${nf(backP(h.e.b.sk))} Münzen zurückholen.`:''}`:'Dein Board ist weg';if(r==1){const b=san(opp);if(b.sk)mem.had[b.sk]=1;if(b.sk?mem.boards.length-ownB().length>=24:ownB().length>=8){mem.coins+=300;m='Deine Garage ist voll. Du bekommst 300 Münzen.'}else{const e=addBoard(b,incOf(b),true);save();await pick(e.id);if(pairUp())m+='. Das Sockenpaar ist komplett: +500 Münzen'}}save();return m}
 /* Ergebnis vom Server, auch nachträglich nach Verbindungsabbruch; done verhindert Doppelbuchung */
 async function applyBox(x,live){mem.done??=[];if(mem.done.includes(x.mid)){net('ack',{mid:x.mid}).catch(()=>{});return''}mem.done=[...mem.done,x.mid].slice(-30);
   const h=mem.held,mine=h&&x.type=='board'&&h.e.id==x.bid;if(!mine)mem.held=null;const m=await boardResult(x.type,x.r,x.won);if(!mine)mem.held=h;
@@ -1100,14 +1182,14 @@ let seek=0;
 async function ready(){audio();if(!mem.seen){mem.seen=true;save()}sim=false;if(fing())return true;if(await ensureSensor())return true;$('nosT').textContent='Es kommen keine Bewegungsdaten an. Du kannst Duelle auch mit den Fingern spielen.';go('nos');return false}
 document.querySelector('#duel').addEventListener('click',async e=>{const b=e.target.closest('[data-m]');if(!b||b.disabled)return;const m=b.dataset.m;
   if(m=='room'){$('dC').hidden=false;$('dI').value='';$('dI').focus();return}if(!await ready())return;
-  if(m=='bot'){const i=mem.inp||'wurf',el=Math.max(300,Math.round(mem.bot[i]+(Math.random()-.5)*160)),S=mem.boards.find(x=>x.id==stake),D0={type:dk,opp:{name:nameOf(Math.random()*12960|0)+' (Computer)',elo:el,score:0,board:dk=='board'?botBoard(Math.max(200,worth(S.b)*(.8+Math.random()*.6))):null}};
+  if(m=='bot'){const i=mem.inp||'wurf',el=Math.max(300,Math.round(mem.bot[i]+(Math.random()-.5)*160)),S=mem.boards.find(x=>x.id==stake),D0={type:dk,opp:{name:nameOf(Math.random()*12960|0)+' (Computer)',elo:el,score:0,board:dk=='board'?botBoard(Math.max(200,worth(S.b)*(.8+Math.random()*.6)),!!S.b.sk):null}};
     D0.plan=botPlan(el,dk=='board'?180000:60000);if(dk=='board')takeStake('bot');run(D0);return}
   search(m)});
 $('dJ').onclick=async()=>{const c=$('dI').value.trim().toUpperCase();if(!/^[A-Z2-9]{4}$/.test(c)){dMsg('Der Code hat vier Zeichen.');return}if(await ready())search('room',c)};
 async function search(m,code){
   const S=mem.boards.find(x=>x.id==stake),free=m!='net';if(dk=='board'){if(!S)return;if(!free&&(S.b.art||S.b.nm)){dMsg('Gegen Fremde gehen nur Boards ohne eigenes Bild und ohne Schriftzug. Unter Freunden geht jedes.');return}}
-  const me=++seek;$('wT').textContent=m=='host'?'Dein Code':'Suche Gegner…';$('wS').textContent=m=='host'?`Dein Freund tippt auf „Spielen“, „Mit Freund“ und „Code eingeben“. Wählt beide das ${dk=='board'?'Board-Duell':'Elo-Duell'}.`:m=='room'?'Verbinde…':'Je länger du wartest, desto größer wird der Elo-Bereich.';$('wC').textContent='';go('wait');
-  try{await net('hello',{name:mem.name});let p=await net('join',{type:dk,inp:mem.inp||'wurf',board:dk=='board'?S.b:null,bid:stake,host:m=='host',room:code});
+  const me=++seek;$('wT').textContent=m=='host'?'Dein Code':'Suche Gegner…';$('wS').textContent=m=='host'?`Dein Freund tippt auf „Spielen“, „Mit Freund“ und „Code eingeben“. Wählt beide das ${dk=='board'?'Board-Duell':'Elo-Duell'}.`:m=='room'?'Verbinde…':dk=='board'?'Gesucht wird ein Board mit ähnlichem Wert. Je länger du wartest, desto größer darf der Unterschied sein.':'Je länger du wartest, desto größer wird der Elo-Bereich.';$('wC').textContent='';go('wait');
+  try{await net('hello',{name:mem.name});let p=await net('join',{type:dk,inp:mem.inp||'wurf',v:5,board:dk=='board'?offer(S.b):null,bid:stake,host:m=='host',room:code});
     while(p.st=='wait'){$('wC').textContent=p.code||'';await wait(1000);if(seek!=me)return;p=await net('poll')}
     if(seek!=me)return;if(p.st!='match')throw Error('Die Suche wurde beendet. Versuch es nochmal.');if(p.type=='board')takeStake(p.mid);
     run({type:p.type,net:true,mid:p.mid,len:p.len,at:performance.now()+p.startIn,opp:{...p.opp,score:0,name:String(p.opp.name),elo:+p.opp.elo}})}
@@ -1121,11 +1203,11 @@ let sT=0;
 function frame(T){
   if(!window.__stop)requestAnimationFrame(frame);
   if(cur=='more'&&T-sT>300){sT=T;$('sens').textContent=sensor=='ok'?`Aktiv. Lage: ${raw.map(x=>x.toFixed(1).replace('.',',')).join(' / ')} m/s²`:sensor=='nogyro'?'Beschleunigung ja, aber kein Gyroskop. Tricks lassen sich nicht erkennen.':'Noch kein Signal. Starte einmal ein Spiel und erlaube den Zugriff.'}
-  if(cur=='play'&&G&&G.on){fg.air=placeId=='mond'?1.5:1.25;fg.tick(performance.now());botTick();comboUI();if(G&&!G.les){const e=G.len-(performance.now()-G.t0),l=Math.max(0,e),s=Math.ceil(l/1000);$('time').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0');$('barI').style.width=l/G.len*100+'%';
+  if(cur=='play'&&G&&G.on){fg.air=placeId=='mond'?1.5:1.25;fg.tick(performance.now());botTick();comboUI();toastTick();if(G&&!G.les){const e=G.len-(performance.now()-G.t0),l=Math.max(0,e),s=Math.ceil(l/1000);$('time').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0');$('barI').style.width=l/G.len*100+'%';
     if(s<=5&&s>0&&s!=G.beep){G.beep=s;tone(660,.08)}if(!l&&((det.st=='idle'&&fg.st=='idle')||e<(fg.sup?-3000:-1800))){G.on=false;finish();return}}}
   if(!$('paint').classList.contains('on')&&!(cur=='play'&&!fing()&&det.st!='idle'))render(T)} // im Flug nur messen, nicht zeichnen
 Promise.all([loadArt(board.art),document.fonts?.load('20px "Deck Head"').catch(()=>{}),document.fonts?.load('20px "Titan One"').catch(()=>{}),document.fonts?.load('20px "Lilita One"').catch(()=>{})]).then(dress);
-home();if(!window.__stop)requestAnimationFrame(frame);
-window.__g={det,fg,tickOnly(){if(cur=='play'&&G&&G.on){fg.tick(performance.now());botTick();comboUI();if(G.les)return;const e=G.len-(performance.now()-G.t0);if(e<0&&(fg.st=='idle'||e<(fg.sup?-3000:-1800))){G.on=false;finish()}}},go,frame,get G(){return G},get mem(){return mem},finish,setBoard(b){Object.assign(board,b);dress()},setPlace(p){placeId=p},VIEW,setTab(t){tab=t;shop()},ok:()=>!!R,reward(){sim=false;finish()},lvl(x){mem.xp=x;home()}};
+home();if(gifts().includes('toast'))document.fonts?.ready.then(()=>{if(cur=='home')detail('toast',true)});if(!window.__stop)requestAnimationFrame(frame);
+window.__g={det,fg,tickOnly(){if(cur=='play'&&G&&G.on){fg.tick(performance.now());botTick();comboUI();toastTick();if(G.les)return;const e=G.len-(performance.now()-G.t0);if(e<0&&(fg.st=='idle'||e<(fg.sup?-3000:-1800))){G.on=false;finish()}}},go,frame,get G(){return G},get mem(){return mem},finish,setBoard(b){Object.assign(board,b);dress()},setPlace(p){placeId=p},VIEW,setTab(t){tab=t;shop()},ok:()=>!!R,reward(){sim=false;finish()},lvl(x){mem.xp=x;home()},detail,talk,feel,setMood,allMoods,gifts,newSk};
 }
 </script></body></html>
